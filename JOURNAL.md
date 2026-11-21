@@ -211,6 +211,27 @@ Chronological record of milestones, architectural decisions, user steering, and 
    - Updated `TESTING.md` (Section 6) with gotchas for `full_page=True` distortion, `content/posts/*.md` root allowlist checks, and `uv.lock` `--frozen` usage.
 3. **Version, Build, Merge & Push**: Incremented version to `0.8.05.04` in `pyproject.toml`, `uv.lock`, `pelicanconf.py`, `PLANNING.md`, and `JOURNAL.md`; verified `pelican` build and `29` passing `pytest` checks; committed on `feature/project-root-urls`; merged `--no-ff` into `main`; and pushed `main` to `origin`.
 
+---
+
+## 2026-11-21 — Obsidian Image Embeds (`pelican-obsidian`), Nested Post Tests & Website Deploy (v0.8.05.05)
+
+> [!NOTE] User Instructions & Guidance:
+> - *"check the photo link in ai-metronome.md, it shows in obsidian but not the generated site. i've installed an obsidican-pelican plug in check that config first (don't read source code) debug using docs, config, tests and ask me if needed"*
+> - *"#1"* (move pasted images into `content/media/images/` and update `.obsidian/app.json`)
+> - *"ok update the tests, i deleted the extra line, rerun content, merge to main, push site to origin, update website"*
+
+### Problem & Diagnosis
+1. `.obsidian/app.json` set `"attachmentFolderPath": "draft/attachments"`, saving pasted PNGs outside Pelican's `PATH = "content"`. `pelican-obsidian` (`PLUGINS = ["obsidian"]`) could not locate them under `content/` and omitted `![[...]]` embeds from generated HTML.
+2. `pelican-obsidian` was installed in `.venv` but missing from `pyproject.toml`, which would cause GitHub Actions `uv sync` to fail during deployment.
+3. Moving posts into `content/posts/projects/` and `content/posts/galleries/` caused `test_no_unauthored_or_corrupt_pages` in `tests/test_pelican_e2e.py` to fail because `glob("*.md")` did not traverse subdirectories.
+
+### Solution & Standard Procedure
+1. **Obsidian Attachments Alignment**: Moved `Pasted image 20261121150657.png` and `Pasted image 20261121150803.png` from `draft/attachments/` into `content/media/images/` and updated `.obsidian/app.json` `"attachmentFolderPath"` to `"content/media/images"`.
+2. **Dependency Declaration**: Added `pelican-obsidian` (`git+https://github.com/jonathan-s/pelican-obsidian.git`) to `pyproject.toml` and `uv.lock` via `uv add`.
+3. **Recursive Post Discovery in E2E Test**: Updated `tests/test_pelican_e2e.py` (`pages_dir.rglob("*.md")`, `posts_dir.rglob("*.md")`).
+4. **Build, Verify, Merge & Deploy**: Rebuilt static output via `pelican`, verified all `29` tests pass in `pytest`, bumped version to `0.8.05.05`, merged `feature/obsidian-images-update` into `main`, and pushed `main` to `origin` (`jimcollinsworth/outofmylane`) and `root-pages` (`jimcollinsworth/jimcollinsworth.github.io`).
+
+
 
 
 

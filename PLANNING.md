@@ -91,6 +91,13 @@ Active backlog and task tracking for `outofmylane`.
 - [x] Persist `/learn` rules and skill notes to `AGENTS.md`, `.agents/agent_rules.md`, `.agents/skills/pelican-site-manager/SKILL.md`, and `TESTING.md`
 - [x] Bump version to `0.8.05.04` in `pyproject.toml`, `uv.lock`, `pelicanconf.py`, `PLANNING.md`, and `JOURNAL.md`, merge `feature/project-root-urls` into `main`, and push `main` to `origin`
 
+## Active Sprint: Obsidian Image Embeds, Nested Post Discovery & Deploy (v0.8.05.05)
+
+- [x] Move pasted PNG attachments from `draft/attachments/` into `content/media/images/` and point `.obsidian/app.json` `"attachmentFolderPath"` to `"content/media/images"`
+- [x] Add `pelican-obsidian` (`git+https://github.com/jonathan-s/pelican-obsidian.git`) to `pyproject.toml` and `uv.lock` for GitHub Actions `uv sync`
+- [x] Update `tests/test_pelican_e2e.py` to use `rglob("*.md")` so nested posts (`content/posts/projects/`, `content/posts/galleries/`) are recognized
+- [x] Rebuild Pelican, verify `29` passing `pytest` checks, bump version to `0.8.05.05`, merge `feature/obsidian-images-update` to `main`, and push to `origin` and `root-pages` (`jimcollinsworth.github.io`)
+
 ---
 
 ## Near-Term Backlog

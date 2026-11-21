@@ -13,7 +13,10 @@ save_as: ai-metronome.html
 status: published
 ---
 
-`ai-metronome` is an embedded acoustic-synchronizing companion for mechanical metronomes ([jimcollinsworth/ai-metronome](https://github.com/jimcollinsworth/ai-metronome)). Placed on or inside a physical metronome enclosure, the firmware listens to mechanical escapement clicks through an onboard pulse-density modulation (PDM) digital MEMS microphone, locks onto the tempo with a Phase-Locked Loop (PLL) beat clock, and drives RGB LED visual timing feedback without screens or external buttons.
+`ai-metronome` is an embedded acoustic-synchronizing companion for mechanical metronomes ([jimcollinsworth/ai-metronome](https://github.com/jimcollinsworth/ai-metronome)). Placed on or inside a physical metronome enclosure, the firmware listens to mechanical escapement clicks through an onboard microphone, locks onto the tempo with a Phase-Locked Loop (PLL) beat clock, and drives RGB LED visual timing feedback without screens or external buttons.
+
+
+![[Pasted image 20261121150803.png]]
 
 ## Target Hardware & Signal Processing
 
@@ -38,8 +41,4 @@ Upon gesture detection, the device emits a 350 ms white LED burst (all RGB diode
 
 ## Hardware-in-the-Loop Tooling (`xiao-cli`)
 
-The repository provides `xiao-cli` (`tools/xiao_cli.py`) to discover mounted `CIRCUITPY` USB drives and serial COM ports at 115200 baud:
 
-- `uv run xiao-cli status`: Reports drive mount path, `boot_out.txt` runtime build info, COM port, and USB VID/PID.
-- `uv run xiao-cli deploy --test`: Copies firmware to flash and runs the 6-point on-device verification suite (`POWER_DIAG`, `MIC_POWER`, `MIC_DMA_STREAM`, `IMU_BUS`, `IMU_ACCEL`, `CAL_AND_READY`).
-- `uv run xiao-cli monitor`: Streams live serial telemetry including click detections, noise floor shifts, BPM calculations, and IMU gesture events.

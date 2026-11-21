@@ -29,8 +29,8 @@ def test_no_unauthored_or_corrupt_pages():
     content_dir = REPO_ROOT / "content"
     pages_dir = content_dir / "pages"
     posts_dir = content_dir / "posts"
-    authored_pages = {f"{p.stem}.html" for p in pages_dir.glob("*.md")} if pages_dir.exists() else set()
-    authored_posts = {f"{p.stem}.html" for p in posts_dir.glob("*.md")} if posts_dir.exists() else set()
+    authored_pages = {f"{p.stem}.html" for p in pages_dir.rglob("*.md")} if pages_dir.exists() else set()
+    authored_posts = {f"{p.stem}.html" for p in posts_dir.rglob("*.md")} if posts_dir.exists() else set()
     standard_entry_points = {"index.html", "lanes.html", "tags.html", "404.html"}
     expected_root_html = authored_pages | authored_posts | standard_entry_points
 

@@ -1,6 +1,6 @@
 [project]
 name = "outofmylane"
-version = "0.8.05.04"
+version = "0.8.05.05"
 description = "Pelican static site pipeline for outofmylane"
 readme = "README.md"
 requires-python = ">=3.12"
@@ -8,6 +8,7 @@ dependencies = [
     "jinja2>=3.1.6",
     "markdown>=3.11",
     "pelican>=4.12.0",
+    "pelican-obsidian",
     "pillow>=12.3.0",
     "pyyaml>=6.0.3",
 ]
@@ -23,3 +24,8 @@ dev = [
 pythonpath = ["."]
 testpaths = ["tests"]
 python_files = ["test_*.py"]
+
+[tool.uv.sources]
+pelican-obsidian = { git = "https://github.com/jonathan-s/pelican-obsidian.git" }
+
+
