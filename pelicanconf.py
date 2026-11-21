@@ -2,7 +2,7 @@
 pelicanconf.py — Pelican Static Site Generator Configuration
 for out of my lane (outofmylane)
 Author: Jim Collinsworth & LLM-Gemini3.8, LLM-Argon
-Version: 0.8.05.04
+Version: 0.8.05.05
 """
 
 from pathlib import Path
@@ -76,6 +76,9 @@ AUTHOR_FEED_RSS = None
 DEFAULT_PAGINATION = False
 RELATIVE_URLS = True
 
+# special ignores due to obsidian/git use
+IGNORE_FILES = ['.#*', '.obsidian']
+
 # Content template shortcodes and labels
 TYPE_METADATA = {
     'post': {'code': 'POST', 'label': 'Post', 'icon': 'feather'},
@@ -90,6 +93,10 @@ TYPE_METADATA = {
     'spec': {'code': 'SPEC', 'label': 'Specification', 'icon': 'file-text'},
     'wip': {'code': 'WIP', 'label': 'Work In Progress', 'icon': 'clock'},
 }
+
+PLUGINS = [
+    "obsidian",
+]
 
 def merge_lane_and_tag_metadata(generator):
     """

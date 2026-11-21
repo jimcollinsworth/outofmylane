@@ -8,3 +8,8 @@ wheels/
 
 # Virtual environments
 .venv
+
+# obsidian/blog related
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+

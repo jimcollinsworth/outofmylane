@@ -61,7 +61,8 @@
   </header>
 
   <div class="post-content wip-content">
-    <p><code>ai-metronome</code> is an embedded acoustic-synchronizing companion for mechanical metronomes (<a href="https://github.com/jimcollinsworth/ai-metronome">jimcollinsworth/ai-metronome</a>). Placed on or inside a physical metronome enclosure, the firmware listens to mechanical escapement clicks through an onboard pulse-density modulation (PDM) digital MEMS microphone, locks onto the tempo with a Phase-Locked Loop (PLL) beat clock, and drives RGB LED visual timing feedback without screens or external buttons.</p>
+    <p><code>ai-metronome</code> is an embedded acoustic-synchronizing companion for mechanical metronomes (<a href="https://github.com/jimcollinsworth/ai-metronome">jimcollinsworth/ai-metronome</a>). Placed on or inside a physical metronome enclosure, the firmware listens to mechanical escapement clicks through an onboard microphone, locks onto the tempo with a Phase-Locked Loop (PLL) beat clock, and drives RGB LED visual timing feedback without screens or external buttons.</p>
+<p><img alt="Pasted image 20261121150803.png" src="./media/images/Pasted image 20261121150803.png"></p>
 <h2>Target Hardware &amp; Signal Processing</h2>
 <ul>
 <li><strong>Microcontroller</strong>: Seeed Studio XIAO nRF52840 Sense (<code>src/xiao_nrf52840_sense/circuitpython/code.py</code>).</li>
@@ -83,12 +84,6 @@
 <li><strong>Mode 4 — 3/4 Meter (Green)</strong>: Emits a green flash on Beat 1 (downbeat) and remains dark on Beats 2 and 3. Resets to Beat 1 after 2 seconds of silence.</li>
 </ul>
 <h2>Hardware-in-the-Loop Tooling (<code>xiao-cli</code>)</h2>
-<p>The repository provides <code>xiao-cli</code> (<code>tools/xiao_cli.py</code>) to discover mounted <code>CIRCUITPY</code> USB drives and serial COM ports at 115200 baud:</p>
-<ul>
-<li><code>uv run xiao-cli status</code>: Reports drive mount path, <code>boot_out.txt</code> runtime build info, COM port, and USB VID/PID.</li>
-<li><code>uv run xiao-cli deploy --test</code>: Copies firmware to flash and runs the 6-point on-device verification suite (<code>POWER_DIAG</code>, <code>MIC_POWER</code>, <code>MIC_DMA_STREAM</code>, <code>IMU_BUS</code>, <code>IMU_ACCEL</code>, <code>CAL_AND_READY</code>).</li>
-<li><code>uv run xiao-cli monitor</code>: Streams live serial telemetry including click detections, noise floor shifts, BPM calculations, and IMU gesture events.</li>
-</ul>
   </div>
 
   <footer class="post-footer">

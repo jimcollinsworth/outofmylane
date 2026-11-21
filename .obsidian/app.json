@@ -1,0 +1,16 @@
+{
+  "userIgnoreFilters": [
+    "^\\.venv/",
+    "^output/",
+    "__pycache__/"
+  ],
+  "newFileLocation": "folder",
+  "newFileFolderPath": "draft",
+  "attachmentFolderPath": "content/media/images",
+  "showUnsupportedFiles": true,
+  "defaultViewMode": "preview",
+  "livePreview": false,
+  "readableLineLength": false,
+  "foldIndent": false,
+  "foldHeading": false
+}
