@@ -98,6 +98,14 @@ Active backlog and task tracking for `outofmylane`.
 - [x] Update `tests/test_pelican_e2e.py` to use `rglob("*.md")` so nested posts (`content/posts/projects/`, `content/posts/galleries/`) are recognized
 - [x] Rebuild Pelican, verify `29` passing `pytest` checks, bump version to `0.8.05.05`, merge `feature/obsidian-images-update` to `main`, and push to `origin` and `root-pages` (`jimcollinsworth.github.io`)
 
+## Active Sprint: Reads Page & Read Post Template (v0.8.06)
+
+- [x] Create `content/pages/reads.md` (`template: reads`, `status: published`) with placeholder intro
+- [x] Add `themes/lakefront/templates/reads.html`, `themes/lakefront/templates/read.html`, and `read` book SVG icon in `category_icon.html`
+- [x] Add `Reads` (`/reads.html`) to `MENUITEMS` in `pelicanconf.py`
+- [x] Update `tests/test_pelican_e2e.py` and `tests/test_playwright_responsive.py` for `reads.html`
+- [x] Run Pelican build (`0.54s`), `pytest` (`31 passed in 7.62s`), and capture browser-framed 3×2 viewport contact sheet (`reads_3x2_summary.png`)
+
 ---
 
 ## Near-Term Backlog

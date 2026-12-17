@@ -1,0 +1,66 @@
+{#
+read.html — Lakefront theme reading note / review template
+Author: Jim Collinsworth, LLM-Hydrogen
+#}
+{% extends "base.html" %}
+{% from "category_icon.html" import article_icons %}
+
+{% block title %}{{ article.title }} &mdash; {{ SITENAME }}{% endblock %}
+
+{% block content %}
+<article class="post-body read-body">
+  <header class="post-header-full">
+    <div class="post-header-row">
+      <div class="post-header-left">
+        <a href="{{ SITEURL }}/reads.html" class="post-back-arrow" title="Back to Reads" aria-label="Back to Reads">&larr;</a>
+        {{ article_icons(article) }}
+        <h1 class="post-title">
+          {% if article.external_url %}
+          <a href="{{ article.external_url }}" target="_blank" rel="noopener" class="external-title-link">{{ article.title }} <span class="external-arrow">&nearr;</span></a>
+          {% else %}
+          {{ article.title }}
+          {% endif %}
+        </h1>
+      </div>
+      <div class="post-header-right">
+        <span class="post-type">{{ TYPE_METADATA.get('read', {}).get('code', 'READ') }}</span>
+        <time datetime="{{ article.date.strftime('%Y-%m-%d') }}">{{ article.date.strftime('%b %y')|upper }}</time>
+      </div>
+    </div>
+    {% if article.original_author or article.isbn or (article.author and article.author != AUTHOR) %}
+    <div class="post-meta-sub">
+      {% if article.original_author %}<span class="original-author">Source / Author: {{ article.original_author }}</span>{% endif %}
+      {% if article.isbn %}<span class="book-isbn">ISBN: {{ article.isbn }}</span>{% endif %}
+      {% if article.author and article.author != AUTHOR %}<span class="post-author">By {{ article.author }}</span>{% endif %}
+    </div>
+    {% endif %}
+  </header>
+
+  <div class="post-content read-content">
+    {% if article.photo_url or article.featured_image %}
+    <figure class="single-photo-figure">
+      <img src="{{ SITEURL }}/{{ article.photo_url or article.featured_image }}" alt="{{ article.title }}" loading="lazy" class="single-photo-img">
+      {% if article.caption %}
+      <figcaption class="photo-caption">{{ article.caption }}</figcaption>
+      {% endif %}
+    </figure>
+    {% endif %}
+    {{ article.content }}
+  </div>
+
+  {% if article.category or article.tags %}
+  <footer class="post-footer">
+    {% if article.category %}
+    <span class="post-lane-tag">Lane: <a href="{{ SITEURL }}/lanes/{{ article.category.slug }}.html">{{ article.category.name }}</a></span>
+    {% endif %}
+    {% if article.tags %}
+    <span class="post-tags-list">
+      {% for tag in article.tags %}
+      <a href="{{ SITEURL }}/tags/{{ tag.slug }}.html" class="tag-badge">#{{ tag.name }}</a>
+      {% endfor %}
+    </span>
+    {% endif %}
+  </footer>
+  {% endif %}
+</article>
+{% endblock %}

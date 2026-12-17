@@ -1,8 +1,8 @@
 """
 pelicanconf.py — Pelican Static Site Generator Configuration
 for out of my lane (outofmylane)
-Author: Jim Collinsworth & LLM-Gemini3.8, LLM-Argon
-Version: 0.8.05.05
+Author: Jim Collinsworth & LLM-Gemini3.8, LLM-Argon, LLM-Hydrogen
+Version: 0.8.06
 """
 
 from pathlib import Path
@@ -30,9 +30,10 @@ DEFAULT_METADATA = {
 TIMEZONE = 'America/Chicago'
 DEFAULT_LANG = 'en'
 
-# Navigation Menu Configuration — strictly Home and About
+# Navigation Menu Configuration
 MENUITEMS = (
     ('Home', '/index.html', 'index.html'),
+    ('Reads', '/reads.html', 'reads'),
     ('About', '/about.html', 'about'),
 )
 
