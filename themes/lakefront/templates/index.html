@@ -2,6 +2,7 @@
 {% from "category_icon.html" import article_icons, type_icon, provenance_icon %}
 
 {% block content %}
+<div class="home-layout{% if not featured_items %} home-layout-no-featured{% endif %}">
 {% if featured_items %}
 <section class="featured-section" aria-label="Featured content">
   <div class="featured-grid">
@@ -47,6 +48,7 @@
 
 {% set stream_articles = articles|rejectattr('slug', 'in', featured_slugs or [])|list %}
 {% if stream_articles %}
+<section class="stream-section" aria-label="Posts">
 <div class="posts-container responsive-columns">
   <ul class="post-list">
     {% for article in stream_articles %}
@@ -73,9 +75,11 @@
     {% endfor %}
   </ul>
 </div>
+</section>
 {% elif not featured_items %}
 <div class="empty-posts-state">
   <p class="empty-notice"><em>[No posts published yet.]</em></p>
 </div>
 {% endif %}
+</div>
 {% endblock %}

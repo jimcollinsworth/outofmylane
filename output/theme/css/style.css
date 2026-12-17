@@ -424,8 +424,11 @@ img, picture, video, canvas {
   }
   .site-title-badge,
   .site-tagline {
-    font-size: 0.9rem;
-    color: var(--text-muted);
+    font-size: 1.2rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    color: var(--text);
     margin-left: auto;
     white-space: nowrap;
   }
@@ -684,10 +687,10 @@ header.site-header {
 .site-title-badge,
 .site-tagline {
   font-family: var(--font-sans);
-  font-size: 1.15rem;
+  font-size: 1.65rem;
   font-weight: 700;
   color: var(--text);
-  letter-spacing: -0.01em;
+  letter-spacing: -0.02em;
   margin: 0;
   line-height: 1.2;
   text-align: right;
@@ -3603,6 +3606,201 @@ li .category-badge {
   background-color: var(--bg-subtle);
   padding: 0.15rem 0.45rem;
   border-radius: 3px;
+}
+
+/* ==========================================================================
+   3-Tier Responsive Layouts & Mobile Hamburger Navigation (v0.8.07)
+   ========================================================================== */
+
+/* Tier 1: Phone Portrait (<= 640px, vertical) — single-line header + tight shaded list */
+@media (max-width: 640px) and (orientation: portrait) {
+  body {
+    padding: 0.5rem 0.65rem 1.5rem;
+    font-size: 0.94rem;
+    line-height: 1.45;
+  }
+  .site-container {
+    padding: 0.35rem 0.4rem;
+  }
+  header.site-header {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.45rem;
+    margin-bottom: 0.75rem;
+    padding-bottom: 0.45rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .header-main-row {
+    display: contents;
+  }
+  .author-brand {
+    order: 1;
+    flex-shrink: 0;
+  }
+  .author-brand .author-name {
+    font-size: 1.05rem;
+  }
+  .header-nav-row {
+    display: contents;
+  }
+  nav.site-nav {
+    order: 2;
+    width: auto;
+    gap: 0;
+  }
+  nav.site-nav .desktop-nav-link {
+    display: none;
+  }
+  .mobile-nav-dropdown {
+    display: inline-block;
+  }
+  .mobile-nav-summary {
+    padding: 0.25rem 0.4rem;
+    min-height: 34px;
+  }
+  .mobile-nav-menu {
+    left: 0;
+    right: auto;
+  }
+  .site-title-badge {
+    order: 3;
+    margin-left: auto;
+    font-size: 1.05rem;
+    flex-shrink: 0;
+  }
+  .featured-section {
+    background: var(--bg-subtle);
+    padding: 0.55rem;
+    border-radius: 6px;
+    border-bottom: none;
+    margin-bottom: 0.65rem;
+  }
+  .featured-photo-wrapper,
+  .featured-img {
+    max-height: 145px;
+  }
+  .posts-container.responsive-columns .post-list {
+    gap: 0.45rem;
+  }
+  .post-item {
+    border-bottom: none;
+    border-radius: 6px;
+    padding: 0.55rem 0.65rem;
+    margin-bottom: 0;
+  }
+  .post-item:nth-child(odd) {
+    background: var(--bg-subtle);
+  }
+}
+
+/* Tier 2: Phone Landscape (<= 500px height) — single-line header + 50/50 two-up split */
+@media (orientation: landscape) and (max-height: 500px) {
+  header.site-header {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 0.75rem !important;
+    margin-bottom: 0.75rem !important;
+    padding-bottom: 0.45rem !important;
+    border-bottom: 1px solid var(--border) !important;
+  }
+  .header-main-row {
+    display: contents !important;
+  }
+  .author-brand {
+    order: 1;
+    flex-shrink: 0;
+  }
+  .author-brand .author-name {
+    font-size: 1.05rem !important;
+  }
+  .header-nav-row {
+    order: 2;
+    width: auto !important;
+    margin: 0 !important;
+  }
+  nav.site-nav .desktop-nav-link {
+    display: inline-flex;
+    font-size: 0.85rem;
+  }
+  .site-title-badge {
+    order: 3;
+    margin-left: auto !important;
+    font-size: 1.05rem !important;
+    flex-shrink: 0;
+  }
+  .home-layout:not(.home-layout-no-featured) {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    align-items: start;
+  }
+  .featured-section {
+    background: var(--bg-subtle);
+    padding: 0.75rem;
+    border-radius: 6px;
+    border-bottom: none;
+    margin-bottom: 0;
+  }
+  .featured-photo-wrapper,
+  .featured-img {
+    max-height: 195px;
+  }
+  .posts-container.responsive-columns .post-list {
+    gap: 0.5rem;
+  }
+  .stream-section .post-item {
+    background: var(--bg-subtle);
+    border-bottom: none;
+    border-radius: 6px;
+    padding: 0.6rem 0.75rem;
+    margin-bottom: 0;
+  }
+}
+
+/* Tier 3A: Tablet (>= 768px) — Shaded left featured column + right post stream */
+@media (min-width: 768px) and (min-height: 501px) {
+  .home-layout:not(.home-layout-no-featured) {
+    display: grid;
+    grid-template-columns: minmax(270px, 42%) 1fr;
+    gap: 1.75rem;
+    align-items: start;
+  }
+  .featured-section {
+    background: var(--bg-subtle);
+    padding: 1.15rem;
+    border-radius: 8px;
+    border-bottom: none;
+    margin-bottom: 0;
+  }
+  .posts-container.responsive-columns .post-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+  }
+  .stream-section .post-item {
+    background: var(--bg-subtle);
+    border-bottom: none;
+    border-radius: 8px;
+    padding: 0.95rem 1.1rem;
+    margin-bottom: 0;
+  }
+}
+
+/* Tier 3B: Desktop / Large Display (>= 1200px) — Shaded left featured + 2-column post stream */
+@media (min-width: 1200px) and (min-height: 501px) {
+  .home-layout:not(.home-layout-no-featured) {
+    grid-template-columns: minmax(340px, 38%) 1fr;
+    gap: 2.25rem;
+  }
+  .posts-container.responsive-columns .post-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.15rem;
+  }
 }
 
 

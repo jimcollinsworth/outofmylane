@@ -26,14 +26,29 @@
       </div>
       <div class="header-nav-row">
         <nav class="site-nav" aria-label="Main Navigation">
-            <a href="./index.html" class="active" aria-current="page">Home</a>
-            <a href="./reads.html">Reads</a>
-            <a href="./about.html">About</a>
+          <details class="mobile-nav-dropdown">
+            <summary class="mobile-nav-summary" aria-label="Toggle navigation menu">
+              <svg class="hamburger-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="3" y1="6" x2="21" y2="6"></line>
+                <line x1="3" y1="12" x2="21" y2="12"></line>
+                <line x1="3" y1="18" x2="21" y2="18"></line>
+              </svg>
+            </summary>
+            <div class="mobile-nav-menu">
+                <a href="./index.html" class="active" aria-current="page">Home</a>
+                <a href="./reads.html">Reads</a>
+                <a href="./about.html">About</a>
+            </div>
+          </details>
+            <a href="./index.html" class="desktop-nav-link" aria-current="page">Home</a>
+            <a href="./reads.html" class="desktop-nav-link">Reads</a>
+            <a href="./about.html" class="desktop-nav-link">About</a>
         </nav>
       </div>
     </header>
 
     <main id="main-content" tabindex="-1">
+<div class="home-layout">
 <section class="featured-section" aria-label="Featured content">
   <div class="featured-grid">
     <article class="featured-item featured-photo-item">
@@ -63,6 +78,7 @@
   </div>
 </section>
 
+<section class="stream-section" aria-label="Posts">
 <div class="posts-container responsive-columns">
   <ul class="post-list">
     <li class="post-item">
@@ -114,6 +130,8 @@
       </p>
     </li>
   </ul>
+</div>
+</section>
 </div>
     </main>
 

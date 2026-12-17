@@ -265,6 +265,27 @@ Chronological record of milestones, architectural decisions, user steering, and 
 2. **Removed Visible Featured Badge**: Removed `<span class="featured-tag">FEATURED</span>` from `themes/lakefront/templates/index.html` while keeping `collect_featured_items` selection in `pelicanconf.py`.
 3. **Versioning**: Incremented version to `0.8.06.01` in `pyproject.toml`, `pelicanconf.py`, `PLANNING.md`, and `JOURNAL.md`.
 
+---
+
+## 2026-12-17 — 3-Tier Responsive Layouts & Mobile Hamburger Navigation (v0.8.07)
+
+> [!NOTE] User Instructions & Guidance:
+> - *"make jim collinsworth the same font as out of."*
+> - *"i should see obvious differences in the 3 layouts, we purposely want to utilitize space and think of user model - vertical mobile - hamberger menu/icon, one line title/menu, small text, min white space, consise tight lists, color but small photos or bars, landscape mobile photo viewing/two up split. tablet - two column, more stuff, bigger lists, more whitespace but not much on bigger screens.  two column might mean two of text or a list, or could be tags/stuff on left, posts on right, or two photos, or one photo and text.   can also consider split half on vertical too - like 2 columns except rows. Can use shading to differenenciate columns instead of lines too."*
+> - *"lets do A although i can see using different options based on page/lane/... consider that later."*
+
+### Problem & Diagnosis
+1. `.site-title-badge` used `1.15rem` / `0.9rem` while `.author-brand .author-name` used `1.65rem` / `1.2rem`.
+2. `index.html` stacked `.featured-section` vertically above `.posts-container` at all viewports, leaving Tablet and Desktop with single-column top bands and Phone Portrait with a two-row header and full-height photo block.
+
+### Solution & Standard Procedure
+1. **Header Font Parity & Mobile Hamburger**: Matched `.site-title-badge` / `.site-title-text` to `.author-brand .author-name` (`var(--font-sans)`, `font-weight: 700`, `letter-spacing: -0.02em`), added `<details class="mobile-nav-dropdown">` inside `nav.site-nav` in `base.html`, and collapsed the Phone Portrait header onto a single top row.
+2. **3-Tier Shaded Layouts (`style.css`)**:
+   - **Phone Portrait (`<= 640px`, portrait)**: Minimal padding, `0.94rem` text, compact photo (`max-height: 150px`), and shaded alternating post rows (`var(--bg-subtle)`).
+   - **Phone Landscape (`max-height: 500px`, landscape)**: Single-line header with inline links and `50% / 50%` two-up split (left shaded photo/summary, right compact post list).
+   - **Tablet (`>= 768px`) & Desktop (`>= 1200px`)**: Option A shaded left featured column (`var(--bg-subtle)`) + right post stream (1-column on Tablet, 2-column grid on Desktop `>= 1200px`).
+3. **Versioning**: Bumped version to `0.8.07` in `pyproject.toml`, `pelicanconf.py`, `PLANNING.md`, and `JOURNAL.md`.
+
 
 
 
