@@ -410,20 +410,24 @@ img, picture, video, canvas {
     display: flex;
     justify-content: space-between;
     align-items: baseline;
+    flex-wrap: nowrap;
+    gap: 0.5rem;
     width: 100%;
     margin-bottom: 0.35rem;
   }
   .author-brand .author-name,
   .site-title {
-    font-size: 1.35rem;
+    font-size: 1.2rem;
     line-height: 1.2;
     margin: 0;
+    white-space: nowrap;
   }
   .site-title-badge,
   .site-tagline {
-    font-size: 0.95rem;
+    font-size: 0.9rem;
     color: var(--text-muted);
     margin-left: auto;
+    white-space: nowrap;
   }
   .header-nav-row,
   .site-nav-row {
@@ -651,7 +655,7 @@ header.site-header {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   gap: 1rem;
   margin-bottom: 0.5rem;
 }
@@ -681,8 +685,8 @@ header.site-header {
 .site-tagline {
   font-family: var(--font-sans);
   font-size: 1.15rem;
-  font-weight: 400;
-  color: var(--text-muted);
+  font-weight: 700;
+  color: var(--text);
   letter-spacing: -0.01em;
   margin: 0;
   line-height: 1.2;
@@ -691,7 +695,8 @@ header.site-header {
 }
 
 .site-title-text {
-  color: var(--text-muted);
+  color: var(--text);
+  font-weight: 700;
 }
 
 .header-nav-row,

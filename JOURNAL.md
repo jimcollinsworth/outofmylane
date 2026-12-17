@@ -248,6 +248,23 @@ Chronological record of milestones, architectural decisions, user steering, and 
 2. **Icon & Navigation**: Added the `read` book SVG icon to `themes/lakefront/templates/category_icon.html` and added `('Reads', '/reads.html', 'reads')` to `MENUITEMS` in `pelicanconf.py`.
 3. **Tests & Versioning**: Updated `tests/test_pelican_e2e.py` and `tests/test_playwright_responsive.py` for `reads.html`, and bumped version to `0.8.06` in `pyproject.toml`, `pelicanconf.py`, `PLANNING.md`, and `JOURNAL.md`.
 
+---
+
+## 2026-12-17 — Swap Header Branding & Remove Visible `FEATURED` Label (v0.8.06.01)
+
+> [!NOTE] User Instructions & Guidance:
+> - *"switch outofmylane and jim collinsworth on top line, both bold, but out of left flush and jim collinsworht right flush."*
+> - *"don't display 'featured' label on the page for user, just used for internal selection of posts on the page, no need to make it 'special or featured' to the user."*
+
+### Problem & Diagnosis
+1. `base.html` rendered `{{ AUTHOR }}` on the left and `{{ SITENAME }}` on the right with `font-weight: 400` and `color: var(--text-muted)` on `.site-title-badge`.
+2. `index.html` rendered `<span class="featured-tag">FEATURED</span>` on top-positioned items.
+
+### Solution & Standard Procedure
+1. **Header Swap & Bold Weight**: Swapped `{{ SITENAME }}` (left-flush) and `{{ AUTHOR }}` (right-flush) in `themes/lakefront/templates/base.html`, and updated `.site-title-badge` and `.site-title-text` in `themes/lakefront/static/css/style.css` to `font-weight: 700` and `color: var(--text)`.
+2. **Removed Visible Featured Badge**: Removed `<span class="featured-tag">FEATURED</span>` from `themes/lakefront/templates/index.html` while keeping `collect_featured_items` selection in `pelicanconf.py`.
+3. **Versioning**: Incremented version to `0.8.06.01` in `pyproject.toml`, `pelicanconf.py`, `PLANNING.md`, and `JOURNAL.md`.
+
 
 
 

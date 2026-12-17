@@ -106,6 +106,13 @@ Active backlog and task tracking for `outofmylane`.
 - [x] Update `tests/test_pelican_e2e.py` and `tests/test_playwright_responsive.py` for `reads.html`
 - [x] Run Pelican build (`0.54s`), `pytest` (`31 passed in 7.62s`), and capture browser-framed 3×2 viewport contact sheet (`reads_3x2_summary.png`)
 
+## Active Sprint: Header Swap & Featured Label Removal (v0.8.06.01)
+
+- [x] Swap `Out of My Lane` (left-flush) and `Jim Collinsworth` (right-flush) in `themes/lakefront/templates/base.html`, both set to `font-weight: 700` in `style.css`
+- [x] Remove visible `FEATURED` badge from `themes/lakefront/templates/index.html` while keeping internal `featured` selection
+- [x] Bump version to `0.8.06.01` in `pyproject.toml`, `pelicanconf.py`, `PLANNING.md`, and `JOURNAL.md`
+- [x] Run Pelican build (`0.09s`), `pytest` (`31 passed in 5.45s`), capture 3×2 viewport contact sheet (`header_3x2_summary.png`), and commit on `feature/header-swap-no-featured`
+
 ---
 
 ## Near-Term Backlog
