@@ -33,6 +33,7 @@ def browser_context():
     "page_name",
     [
         "index.html",
+        "reads.html",
         "about.html",
         "ai-metronome.html",
         "sensor-net.html",

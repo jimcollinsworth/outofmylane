@@ -14,6 +14,7 @@ OUTPUT_DIR = REPO_ROOT / "output"
 def test_core_pages_exist():
     """Verify essential pages are generated in output/."""
     assert (OUTPUT_DIR / "index.html").exists(), "index.html must exist"
+    assert (OUTPUT_DIR / "reads.html").exists(), "reads.html must exist"
     assert (OUTPUT_DIR / "about.html").exists(), "about.html must exist"
     assert (OUTPUT_DIR / "ai-metronome.html").exists(), "ai-metronome.html must exist at root"
     assert (OUTPUT_DIR / "sensor-net.html").exists(), "sensor-net.html must exist at root"

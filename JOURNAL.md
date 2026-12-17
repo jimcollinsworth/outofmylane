@@ -231,6 +231,23 @@ Chronological record of milestones, architectural decisions, user steering, and 
 3. **Recursive Post Discovery in E2E Test**: Updated `tests/test_pelican_e2e.py` (`pages_dir.rglob("*.md")`, `posts_dir.rglob("*.md")`).
 4. **Build, Verify, Merge & Deploy**: Rebuilt static output via `pelican`, verified all `29` tests pass in `pytest`, bumped version to `0.8.05.05`, merged `feature/obsidian-images-update` into `main`, and pushed `main` to `origin` (`jimcollinsworth/outofmylane`) and `root-pages` (`jimcollinsworth/jimcollinsworth.github.io`).
 
+---
+
+## 2026-12-17 — Add Reads Page & Read Post Template (v0.8.06)
+
+> [!NOTE] User Instructions & Guidance:
+> - *"ok lets add a books review page - will have intro section/photo like all main pages should, and then list of all book review posts. My reviews will be short, a few photos. thinking more about naming, maybe each book post name should just start with book-title/auth, and projects with proj, apps with app or site, idea, read... either that or just catchy url/title and let the frontmatter/tags define what. thoughts?"*
+> - *"yes option B. what is feature/books-page? isn't it just pages/books.md and html? lets make it all reads, not books, could be articles and sites, not just books"*
+
+### Problem & Diagnosis
+1. No `reads` index page (`content/pages/reads.md` / `themes/lakefront/templates/reads.html`) or `read` article template (`themes/lakefront/templates/read.html`) existed in `outofmylane`.
+2. `category_icon.html` had no `read` book icon, and `MENUITEMS` in `pelicanconf.py` listed only `Home` and `About`.
+
+### Solution & Standard Procedure
+1. **Reads Page & Templates**: Created `content/pages/reads.md` (`template: reads`, `status: published`, placeholder intro `[Reads page intro in progress]`), `themes/lakefront/templates/reads.html` (intro photo + intro body + filtered list of `template: read` / `type: read` posts), and `themes/lakefront/templates/read.html` (individual review/reading note layout with `original_author`, `isbn`, `external_url`, and optional photo).
+2. **Icon & Navigation**: Added the `read` book SVG icon to `themes/lakefront/templates/category_icon.html` and added `('Reads', '/reads.html', 'reads')` to `MENUITEMS` in `pelicanconf.py`.
+3. **Tests & Versioning**: Updated `tests/test_pelican_e2e.py` and `tests/test_playwright_responsive.py` for `reads.html`, and bumped version to `0.8.06` in `pyproject.toml`, `pelicanconf.py`, `PLANNING.md`, and `JOURNAL.md`.
+
 
 
 

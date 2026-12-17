@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% from "category_icon.html" import article_icons %}
+
+{% block title %}{{ page.title }} &mdash; {{ SITENAME }}{% endblock %}
+
+{% block content %}
+<article class="page-body reads-page-body">
+  <header class="lane-header">
+    <div class="lane-title-row">
+      <h1 class="lane-title">{{ page.title }}</h1>
+    </div>
+  </header>
+
+  {% if page.photo_url or page.featured_image %}
+  <figure class="single-photo-figure">
+    <img src="{{ SITEURL }}/{{ page.photo_url or page.featured_image }}" alt="{{ page.title }}" loading="lazy" class="single-photo-img">
+    {% if page.caption %}
+    <figcaption class="photo-caption">{{ page.caption }}</figcaption>
+    {% endif %}
+  </figure>
+  {% endif %}
+
+  <div class="reads-intro">
+    {{ page.content }}
+  </div>
+
+  {% set read_articles = [] %}
+  {% for art in articles %}
+    {% if (art.template|default('')|lower == 'read') or (art.type|default('')|lower == 'read') %}
+      {% set _ = read_articles.append(art) %}
+    {% endif %}
+  {% endfor %}
+
+  {% if read_articles %}
+  <div class="posts-container responsive-columns">
+    <ul class="post-list">
+      {% for article in read_articles %}
+      <li class="post-item">
+        <div class="post-header-row">
+          <div class="post-header-left">
+            {{ article_icons(article) }}
+            <h2 class="post-title"><a href="{{ SITEURL }}/{{ article.url }}">{{ article.title }}</a></h2>
+          </div>
+          <div class="post-header-right">
+            <span class="post-type">{{ TYPE_METADATA.get('read', {}).get('code', 'READ') }}</span>
+            <time datetime="{{ article.date.strftime('%Y-%m-%d') }}">{{ article.date.strftime('%b %y')|upper }}</time>
+          </div>
+        </div>
+        {% if article.original_author %}
+        <p class="post-meta">{{ article.original_author }}</p>
+        {% endif %}
+        {% if article.summary %}
+        <p class="post-teaser">
+          {{ article.summary|striptags }}
+        </p>
+        {% endif %}
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+  {% else %}
+  <div class="empty-posts-state">
+    <p class="empty-notice"><em>[No reads published yet.]</em></p>
+  </div>
+  {% endif %}
+</article>
+{% endblock %}
