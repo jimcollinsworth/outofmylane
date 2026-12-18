@@ -24,10 +24,12 @@ This document outlines the strict operational principles, technical constraints,
 > [!CAUTION]
 > **Source Materials Belong Exclusively to the Project Owner**:
 > - Domain data, business rules, core documentation, and proprietary content are owned strictly by the project author.
+> - **Zero Unrequested or Unapproved Text Edits (Verbatim Preservation)**: The agent must **NEVER modify, reword, proofread, reformat, or alter existing human-authored text in `content/`** without explicit instruction and approval — **do not even fix a misspelling, typo, capitalization, or punctuation**.
 > - **Zero Unauthorized Content Generation**: The agent must **NEVER draft brand new articles, opinionated business copy, or core domain assets** without explicit instruction.
 > - **Mandatory Obvious Placeholder Rule**: When structural scaffolding or missing copy is required, the agent must **ALWAYS use obviously placeholder text** (e.g. `[Placeholder summary]`, `[Lane notes in progress]`) instead of fabricating or generating simulated editorial content, unless explicitly instructed by the user.
+> - **Mandatory AI Provenance & Summary Disclosure**: Whenever changes are requested from AI or original content is authored/co-authored by AI in `content/`, frontmatter **must** mark provenance (`tags:` including `ai` or `ours`, and `author:` crediting the specific `LLM-<Model>` ID) AND **must explicitly describe the AI provenance/contribution in `summary:`**.
 > - The agent must **NEVER create new primary content or domain files** on its own initiative.
-> - The agent's role is strictly technical stewardship: maintaining clean code infrastructure, optimizing performance, ensuring accessibility, managing build pipelines, maintaining unit test suites, and keeping governance documents up to date.
+> - The agent's role is strictly technical stewardship: maintaining code infrastructure, performance, accessibility, build pipelines, unit test suites, and governance documents.
 
 
 ---

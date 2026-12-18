@@ -1,184 +1,69 @@
 ﻿---
 name: pelican-site-manager
 description: >-
-  Manage, configure, build, and maintain a static site using the Pelican Python
-  static site generator. Use when setting up or modifying pelicanconf.py,
-  building HTML from content/, configuring themes, testing builds, or publishing to GitHub Pages.
+  Manage, configure, build, test, and deploy the outofmylane Pelican static site and Lakefront theme while enforcing strict human-text immutability and AI provenance rules. Use when modifying pelicanconf.py, Lakefront templates/CSS, running builds/tests, or deploying to GitHub Pages.
 ---
 
-# Pelican Site Manager
+# Pelican Site Manager (`outofmylane`)
 
-This skill guides the setup, configuration, local testing, and maintenance of static websites powered by **Pelican**, the mature Python-based static site generator.
-
----
-
-## 1. Architecture & Directory Layout
-
-A standard, clean Pelican layout for this repository:
-
-```text
-├── content/                    # Source Markdown files (Obsidian vault drop)
-│   ├── posts/                  # Blog posts and deep dives
-│   ├── pages/                  # Static pages (about, reads, gallery)
-│   ├── lanes/                  # Category / Lane Markdown definitions and intro copy
-│   └── media/                  # Images, audio, video (media/images/)
-├── themes/                     # Theme directory
-│   └── lakefront/              # Active Lakefront theme templates & CSS
-│       ├── templates/          # Jinja2 templates (base.html, index.html, page.html)
-│       └── static/css/         # Stylesheets (theme/css/style.css)
-├── pelicanconf.py              # Local development configuration
-├── publishconf.py              # Production / GitHub Pages configuration
-└── output/                     # Generated static HTML
-```
+Operational guide and guardrails for building, theming, testing, and deploying `outofmylane` (`https://jimcollinsworth.com/`).
 
 ---
 
-## 2. Core Pelican Configuration (`pelicanconf.py`)
-
-When configuring Pelican, always adhere to the site's **Zero-JS policy** and **pure HTML5/CSS design system**:
-
-```python
-AUTHOR = 'Jim Collinsworth'
-SITENAME = 'Out of My Lane'
-SITESUBTITLE = 'Jim Collinsworth'
-SITEURL = ''
-
-PATH = 'content'
-TIMEZONE = 'America/Chicago'
-DEFAULT_LANG = 'en'
-
-# URL structure
-ARTICLE_URL = 'posts/{slug}.html'
-ARTICLE_SAVE_AS = 'posts/{slug}.html'
-PAGE_URL = '{slug}.html'
-PAGE_SAVE_AS = '{slug}.html'
-CATEGORY_URL = 'lanes/{slug}.html'
-CATEGORY_SAVE_AS = 'lanes/{slug}.html'
-CATEGORIES_URL = 'lanes.html'
-CATEGORIES_SAVE_AS = 'lanes.html'
-
-# Content paths
-ARTICLE_PATHS = ['posts']
-PAGE_PATHS = ['pages']
-STATIC_PATHS = ['media', 'extra']
-
-# Default all articles and pages to draft status
-DEFAULT_METADATA = {
-    'status': 'draft',
-}
-
-# Navigation Menu Configuration — strictly Home and About
-MENUITEMS = (
-    ('Home', '/index.html', 'index.html'),
-    ('About', '/about.html', 'about'),
-)
-
-# Custom Theme
-THEME = 'themes/lakefront'
-
-# Feeds disabled for development
-FEED_ALL_ATOM = None
-CATEGORY_FEED_ATOM = None
-TRANSLATION_FEED_ATOM = None
-AUTHOR_FEED_ATOM = None
-AUTHOR_FEED_RSS = None
-
-DEFAULT_PAGINATION = False
-RELATIVE_URLS = True
-```
-
----
-
-## 3. Standard CLI Commands (Reproducible)
-
-Per the project's **Command Line Standards**, always use clean, standard commands that can be run directly in the terminal via `uv`:
-
-### Install Dependencies
-```bash
-uv sync
-```
-
-### Build the Site (Development)
-```bash
-uv run pelican content -s pelicanconf.py -o output -d
-```
-
-### Local Live Preview
-Start Pelican's built-in local web server with auto-regeneration:
-```bash
-uv run pelican --listen
-```
-Open `http://localhost:8000` in the browser.
-
-### Production Build
-```bash
-uv run pelican content -s publishconf.py -o output -d
-```
-
----
-
-## 4. Strict Content Boundary & Placeholder Rule
+## 1. Hard Content & Provenance Guardrails (Strict)
 
 > [!CAUTION]
-> **Zero Unauthorized Content Generation & Mandatory Placeholder Rule**:
-> - **100% Human Content in `content/`**: Everything in `content/` is authored exclusively by Jim. The agent must NEVER draft brand-new articles, opinionated business copy, or fabricate editorial content.
-> - **Mandatory Obvious Placeholder Rule**: When structural scaffolding or missing copy is required, the agent must **ALWAYS use obviously placeholder text** (e.g., `[Placeholder summary]`, `[No posts published yet.]`, `[Lane notes in progress]`) instead of fabricating or generating simulated editorial content.
+> 1. **Never Alter Existing Human Text**: Do **NOT** edit, reword, reformat, or proofread human-authored text in `content/` without explicit request and approval — **do not even fix a misspelling, typo, capitalization, or punctuation**.
+> 2. **Bracketed Placeholders Only**: Never fabricate editorial copy. Use bracketed placeholders (`[Placeholder summary]`, `[Reads page intro in progress]`, `[No reads published yet.]`) for scaffolding and empty template states.
+> 3. **Mandatory AI Provenance & `summary` Disclosure**: Whenever AI edits are requested or original content is generated by AI in `content/`, frontmatter **must**:
+>    - Include `ai` (or `ours`, or `ai, mine`) in `tags:`.
+>    - Credit the exact `LLM-<Model>` ID in `author:` (e.g., `author: Jim Collinsworth, LLM-Carbon`).
+>    - **Explicitly describe the AI provenance/contribution in `summary:`**.
+> 4. **Zero Client-Side JavaScript**: Zero `<script>` tags on published editorial HTML pages (`tests/test_accessibility.py::test_zero_js_policy`).
 
-### Scaffolding Template
-```markdown
----
-title: [Post Title]
-date: 2026-10-05
-category: taichi
-tags: mine, practice
-slug: post-slug
-summary: "[Placeholder summary]"
-status: draft
-template: post
 ---
 
-[Post content in progress]
+## 2. Architecture, Routing & Templates
+
+```text
+├── .obsidian/                  # Vault config (attachmentFolderPath: content/media/images)
+├── content/
+│   ├── posts/                  # Subfolders (projects/, galleries/, reads/) -> posts/{slug}.html
+│   ├── pages/                  # Standalone pages (about.md -> about.html, reads.md -> reads.html)
+│   ├── lanes/                  # Authored Lanes (<slug>.md -> lanes/{slug}.html & lanes.html)
+│   ├── tags/                   # Optional tag prose (<slug>.md -> tags/{slug}.html)
+│   └── media/                  # Static assets <= 500 KB (images/, audio/, video/, docs/)
+├── themes/lakefront/
+│   ├── static/css/style.css    # Zero-JS theme toggles & 3-tier shaded responsive grids
+│   └── templates/              # base, index, page, reads, article, project, wip, read, photo, link, idea, chat, category, categories, tag, tags, category_icon, 404
+├── pelicanconf.py              # Dev config (draft default, obsidian plugin, lane/featured/project hooks)
+├── publishconf.py              # Prod config (SITEURL, RELATIVE_URLS = True)
+└── output/                     # Compiled static HTML
 ```
 
----
+### Template & Signal Mechanics (`pelicanconf.py`)
+- **`MENUITEMS`**: `Home` (`/index.html`), `Reads` (`/reads.html`), `About` (`/about.html`). Header shows `Out of My Lane` left-flush and `Jim Collinsworth` right-flush in matching bold sans-serif (`font-weight: 700`).
+- **Lanes (`merge_lane_and_tag_metadata`)**: Merges frontmatter + Markdown prose from `content/lanes/*.md` into Pelican `Category` objects (`cat.slug` must be reassigned after `cat.name`), prunes any category without an authored file in `content/lanes/`, and clears `article.category = None` on unassigned articles to prevent 404s.
+- **Top Showcase (`collect_featured_items`)**: Collects up to 3 items with `featured: true` (or numeric order) across articles/pages/lanes/tags for the top slot of `index.html`. Do **not** render a visible `FEATURED` label in the UI; `featured` is strictly an internal placement selector.
+- **Root Project Routing (`route_projects_to_root`)**: Any `Article` in `content/posts/` with `type: project` or `template: project` defaults `override_url` and `override_save_as` to `{slug}.html` at the site root while remaining in article streams and tag indexes.
+- **Reads Page (`reads.html` + `read.html`)**: `content/pages/reads.md` (`template: reads`) renders an optional intro photo (`photo_url` / `featured_image`), intro prose, and all published articles where `template == 'read'` or `type == 'read'`.
 
-## 5. Discovered Pelican Patterns, Tips & Tricks
-
-1. **Pelican Category Internals & Content-Driven Taxonomy**:
-   - Assigning `cat.name = title` causes Pelican's `URLWrapper` internal setter to overwrite `_slug` via `slugify()`. In signal handlers (`article_generator_finalized`), `cat.slug = slug` must be explicitly assigned alongside `cat.name = title`.
-   - To prevent ghost categories from being emitted, prune `generator.categories` against authored Markdown files in `content/lanes/*.md`, and clear orphaned article pointers (`article.category = None`) for any category lacking an authored file to prevent 404 links.
-
-2. **Post-Driven Featured Showcase vs Dedicated Home Intro Scaffolding**:
-   - Universal `featured: true` (or numeric priority) metadata on posts/articles allows arbitrary content to headline the home index without requiring an artificial `home.md` hook.
-   - The Jinja template cleanly separates `featured_items` (top showcase grid) from `stream_articles` (chronological list) using `articles|rejectattr('slug', 'in', featured_slugs)`.
-
-3. **Pure CSS Zero-JS Accessibility Controls**:
-   - High-contrast mode, dark/light theme, and text size scaling toggles can be implemented with zero client-side JavaScript by placing hidden checkbox inputs (`#theme-toggle`, `#contrast-toggle`, `#text-size-toggle`) at the top of `base.html` and styling with CSS sibling selectors (`#contrast-toggle:checked ~ .site-container`).
-
-4. **Strict Media Path Architecture**:
-   - Consolidate all images, audio, video, and documents under `content/media/` (`media/images/`, `media/audio/`, `media/video/`) with `STATIC_PATHS = ["media", "extra"]`. This guarantees clean mirroring to `output/media/` and predictable Markdown image pathing (`media/images/photo.jpg`).
-
-5. **Resilient Jinja2 Logic for Empty Article Lists**:
-   - Always guard article indexing in templates with `{% if standard_articles %}` or `{% if stream_articles %}` to prevent `UndefinedError` on newly initialized sites or sites with 0 articles.
-
-6. **Automated Intra-Site Link & Wikilink Resolution**:
-   - Inheriting from `pelican.readers.MarkdownReader` allows automatic translation of Obsidian `[[wikilinks]]` and relative `.md` links into Pelican `{filename}` references (`{filename}/pages/about.md` or `{filename}/posts/...`), preventing broken links on static output pages.
-
-7. **Pure CSS Zero-JS Sticky Slide-Cover**:
-   - Stack pinned background header (`position: sticky; top: 0; z-index: 1`) behind scrolling body container (`position: relative; z-index: 2; background-color: var(--bg)`). Use `@media (max-height: 500px) and (orientation: landscape)` to automatically hide the sticky header on small landscape smartphones.
-
-8. **Theme Reusability & Modular Pathing**:
-   - Configure modular theme paths via `THEME = 'themes/lakefront'` for instant deployment across multiple sites.
-
-9. **Root-Level Project Routing from `content/posts/`**:
-   - Project entries stored in `content/posts/` with `type: project` (or `template: project`) and/or `url: <slug>.html` + `save_as: <slug>.html` retain article tags, dates, and index stream listing, while `route_projects_to_root` (`signals.content_object_init` in `pelicanconf.py`) defaults `override_url` and `override_save_as` to `{slug}.html` at the site root.
+### 3-Tier Shaded Responsive Layout (`index.html` & `style.css`)
+- **Phone Portrait (`<= 640px`, portrait)**: Single-line header with `<details class="mobile-nav-dropdown">` hamburger inside `nav.site-nav` (keeping `nav.site-nav` visible for Playwright checks), compact `145px` max photo height, `0.94rem` text, and shaded alternating post rows (`var(--bg-subtle)`).
+- **Phone Landscape (`max-height: 500px`, landscape)**: Single-line inline nav header + `50% / 50%` two-up split (left shaded photo/summary, right shaded post cards).
+- **Tablet (`>= 768px`) & Desktop (`>= 1200px`)**: Shaded left featured column + right shaded post cards (1 column on Tablet, 2-column grid on Desktop `>= 1200px`).
 
 ---
 
-## 6. Verification Checklist
+## 3. Reproducible CLI & Release Checklist
 
-After executing a static build:
-1. **Targeted Smoke Run**: `uv run pytest tests/test_accessibility.py -k test_html_lang_attribute`
-2. **Zero-JS Check**: Verify no unauthorized `<script>` tags were introduced into editorial content.
-3. **Link & Asset Integrity**: Ensure relative internal links and referenced images resolve.
-4. **Browser & Responsive Check**: Capture **viewport-only (`full_page=False`)** Playwright screenshots across **3 screen-size/orientation variations** (e.g., `390x844`, `1180x820` or `844x390`, `1920x1080`) for **2 representative pages**, framed with proportional aspect ratios (`object-fit: contain`) on a composite contact sheet.
+```powershell
+uv sync                                                           # Sync dependencies (includes pelican-obsidian)
+uv run --no-sync pelican content -s pelicanconf.py -o output -d   # Build local static site without churning uv.lock
+uv run --no-sync pelican --listen -r                              # Local preview at http://localhost:8000
+uv run --no-sync pytest -v                                        # Run all 31 Tier 1-3 verification tests
+```
+
+1. **Branching**: Develop on `feature/*` or `bug/*`; merge and push `main` (`jimcollinsworth/outofmylane`, serving `https://jimcollinsworth.com/`) **only** when explicitly instructed by Jim.
+2. **Versioning**: Increment version in `pyproject.toml` and `pelicanconf.py` on every commit set, and update `PLANNING.md` and `JOURNAL.md`.
+3. **Visual Verification**: For UI/layout edits, capture **viewport-only (`full_page=False`)** Playwright screenshots across 3+ viewport variations (e.g., `390x844`, `844x390` / `1180x820`, `1920x1080`) for 2 pages, framed with browser headers (`object-fit: contain`) on a composite contact sheet before merging to `main`.

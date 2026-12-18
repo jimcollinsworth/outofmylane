@@ -23,12 +23,13 @@ This document outlines the operational principles, technical constraints, design
 
 > [!CAUTION]
 > **Content Belongs Exclusively to Jim**:
-> - Everything in `content/` (`content/posts/`, `content/pages/`) is authored exclusively by Jim.
-> - **Zero AI Content in `content/`**: No file inside `content/` contains AI-generated text, AI drafts, or AI summaries.
+> - Everything in `content/` (`content/posts/`, `content/pages/`, `content/lanes/`, `content/tags/`) is owned exclusively by Jim.
+> - **Zero Unrequested or Unapproved Text Edits (Verbatim Preservation)**: The agent must **NEVER modify, reword, proofread, reformat, or alter existing human-authored text in `content/`** without explicit instruction and approval — **do not even fix a misspelling, typo, capitalization, or punctuation**.
+> - **Zero Unauthorized AI Content in `content/`**: Never draft essays, articles, posts, or personal notes without explicit instruction.
 > - **Mandatory Obvious Placeholder Rule**: When structural scaffolding or missing copy is required, the agent must **ALWAYS use obviously placeholder text** (e.g. `[Placeholder summary]`, `[Lane notes in progress]`) instead of fabricating or generating simulated editorial content, unless explicitly instructed by Jim.
-> - The agent must **NEVER draft content documents, essays, articles, posts, or personal notes** for Jim.
+> - **Mandatory AI Provenance & Summary Disclosure**: Whenever AI edits are requested or original content is authored/co-authored by AI in `content/`, frontmatter **must** mark provenance (`tags:` including `ai` or `ours`, and `author:` crediting the specific `LLM-<Model>` ID) AND **must explicitly describe the AI provenance/contribution in `summary:`**.
 > - The agent must **NEVER create new content files** on its own initiative.
-> - The agent's role is strictly technical stewardship: maintaining clean HTML/CSS infrastructure, ensuring responsive layouts, verifying link integrity, managing assets, and maintaining governance documents.
+> - The agent's role is strictly technical stewardship: maintaining HTML/CSS infrastructure, responsive layouts, link integrity, assets, and governance documents.
 
 
 ---

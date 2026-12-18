@@ -286,6 +286,23 @@ Chronological record of milestones, architectural decisions, user steering, and 
    - **Tablet (`>= 768px`) & Desktop (`>= 1200px`)**: Option A shaded left featured column (`var(--bg-subtle)`) + right post stream (1-column on Tablet, 2-column grid on Desktop `>= 1200px`).
 3. **Versioning**: Bumped version to `0.8.07` in `pyproject.toml`, `pelicanconf.py`, `PLANNING.md`, and `JOURNAL.md`.
 
+---
+
+## 2026-12-17 — `/learn` Maintainer `README`, `ROADMAP`, and Content Provenance Guardrails (v0.8.07.01)
+
+> [!NOTE] User Instructions & Guidance:
+> - *"/learn update readme, roadmap etc.  reduce content by 50% in readme but increase the unique concepts covered, focus for readme is for the content developer and site maintainer, including ai agent - il use obsidian primarily on the repo content directory. Explain the flow, pelican, tags/categories, page authoring, how templates live and work. need a skills document for the site so agents can  help - hard solid gardrails to avoide any un-requested or unapproved text changes, don't even fix a misspelling. when changes are requested or original content from ai, the content providence must always be marked, and described in summary. then commit, push, deploy"*
+
+### Problem & Diagnosis
+1. `README.md` (171 lines) contained legacy references (`content/attachments/`, `content/categories/`, `home.md`) while omitting `.obsidian/app.json`, `pelican-obsidian`, `content/posts/` subfolders, root project routing, silent `featured` placement, `reads.html` / `read.html`, and 3-tier shaded layouts.
+2. `.agents/skills/pelican-obsidian-bridge/SKILL.md` still referenced `content/images/` and `content/attachments/` and lacked explicit text-immutability and `summary` provenance disclosure rules.
+
+### Solution & Standard Procedure
+1. **Condensed Maintainer `README.md`**: Reduced `README.md` from 171 lines to 81 lines (-52.6%) covering the Obsidian -> `pelican-obsidian` -> Pelican -> `pytest` -> GitHub Pages flow, Lanes/Tags/Pages/Posts routing, Lakefront template mapping, 3-tier shaded CSS grids, and strict provenance rules.
+2. **Updated `ROADMAP.md`**: Documented per-page/per-lane layout variants (Option B sidebar, photo/prose splits, vertical half-splits), shipped vs. planned templates, and Pixeltable/MIDI pipeline items.
+3. **Hard Guardrails in Rules & Skills**: Updated `AGENTS.md`, `.agents/agent_rules.md`, `.agents/skills/pelican-obsidian-bridge/SKILL.md`, and `.agents/skills/pelican-site-manager/SKILL.md` to forbid any unrequested/unapproved human text edit (including misspellings/punctuation) and require `tags` (`ai`/`ours`), `author` (`LLM-<Model>`), and `summary` provenance disclosure whenever AI edits or authors content.
+4. **Release (`v0.8.07.01`)**: Verified Pelican build and 31 `pytest` checks, committed on `feature/header-swap-no-featured`, merged into `main`, pushed `origin/main`, deleted the working branch, and verified GitHub Actions deployment.
+
 
 
 

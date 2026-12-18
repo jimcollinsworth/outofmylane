@@ -1,60 +1,47 @@
 # `ROADMAP.md` — Long-Term Vision & Feature Backlog
 
-Strategic proposals, future template explorations, and architectural ideas for `outofmylane`.
+Feature backlog, layout proposals, and pipeline explorations for `outofmylane`.
 
 ---
 
-## 1. Vision & Core Philosophy
+## 1. Core Principles
 
-`outofmylane` is an intellectual workshop and personal garden representing 50+ years of curiosity across technology, art, music, somatics, and AI. The platform prioritizes:
-1. **Longevity & Independence**: Pure static files, standard Markdown, zero proprietary lock-in.
-2. **Performance & Sustainability**: Zero unnecessary client-side JavaScript, minimal network payloads, fast load times.
-3. **Transparent Provenance**: Clear attribution for thoughts, experiments, human craftsmanship, and AI collaboration.
-
----
-
-## 2. Future Template Proposals
-
-### A. Dedicated Gallery Template (`gallery.html`)
-* **Concept**: Interactive photo mosaic / study viewer for photography, woodworking projects, and tai chi postures.
-* **Requirements**: Keyboard navigation (arrow keys), EXIF metadata display (focal length, aperture, film simulation), and direct links to full-resolution Google Photos / cloud storage.
-* **Deferred from v0.8.02**: Intentionally postponed until single-photo post workflow and asset storage conventions mature.
-
-### B. Interactive Application Showcase (`apps.html` / `project.html`)
-* **Concept**: Showcase standalone data pipelines, interactive widgets, and generative models (e.g. Hugging Face Spaces embeds, Pixeltable demonstrations).
-* **Requirements**: Responsive sandbox container, lazy loading, fallback previews, data schema inspectors.
-* **Deferred from v0.8.02**: Kept separate from core publishing flow to maintain the zero-JS constraint for editorial content.
+1. **Static & Local-First**: Markdown authored in Obsidian (`content/`), compiled by Pelican to static HTML/CSS without proprietary lock-in.
+2. **Zero Client-Side JavaScript**: Published editorial pages ship zero `<script>` tags; theme controls and responsive menus use HTML5 (`<input type="checkbox">`, `<details>`) and CSS (`:has()`, Grid, media queries).
+3. **Explicit Provenance**: Verbatim human text ownership with frontmatter tags (`me`, `mine`, `ai`, `ours`, `theirs`), `LLM-<Model>` author attribution, and `summary` disclosure whenever AI contributes.
 
 ---
 
-## 3. Platform & Pipeline Enhancements
+## 2. Responsive Layout & Template Backlog
 
-1. **Pelican Engine**: Mature Python static site generator (`pelican`), clean and extensible via custom readers (`pelicanconf.py`).
-2. **Obsidian Content Pipeline**: Direct editing in `/content/` vault, resolving wikilinks and image attachments seamlessly into compiled static HTML.
-3. **Automated Asset Optimization**: Build-time WebP/AVIF generation and image resizing via Pillow in `pelicanconf.py`.
-4. **Automated Link Checker**: CI action to continuously audit external links in bookmarks and book notes.
+### A. Per-Page & Per-Lane Layout Variants
+- **Option B Sidebar Split**: Shaded left column (`~26%`, `var(--bg-subtle)`) displaying active Lanes and topic/provenance tags paired with a right content stream (`~74%`), selectable per page or Lane via frontmatter (`layout: sidebar`).
+- **Media & Vertical Splits**: Two-photo side-by-side comparison blocks, photo-left / prose-right editorial blocks, and vertical half-split shaded row bands.
+
+### B. Remaining Content Templates
+- **Shipped**: `page.html`, `reads.html`, `article.html` (`post`), `project.html` (`APP`), `wip.html` (`WIP`), `read.html` (`READ`), `photo.html` (`PHOTO`), `link.html` (`LINK`), `idea.html` (`IDEA`), `chat.html` (`CHAT`), `404.html`.
+- **Planned**:
+  - `til.html` (`TIL`), `view.html` (`VIEW`), `spec.html` (`SPEC`).
+  - `gallery.html`: Multi-photo mosaic viewer with EXIF fields and links to external full-resolution albums.
+  - Interactive `apps` sandbox: Isolated iframe/embed container for standalone tools, kept separate from zero-JS editorial templates.
 
 ---
 
-## 4. Architectural Exploration Proposals
+## 3. Content & Data Pipeline Enhancements
 
-### A. Zero-JS Email & Form Commenting Pipeline
-* **Concept**: Allow reader feedback and inline post comments without introducing client-side JavaScript or third-party tracking scripts.
-* **Architecture**:
-  1. **HTML5 Form**: Standard `<form method="POST" action="https://script.google.com/macros/s/.../exec">` embedded at the bottom of posts and contact pages.
-  2. **Google Apps Script & Sheets**: Form submits directly to a Google Apps Script webhook that appends responses to a private Google Sheet.
-  3. **LLM Spam & Content Filter**: A build-time Python script (`tools/sync_comments.py`) fetches new rows from Google Sheets, runs spam validation, and formats approved reader comments into static HTML callouts during static site generation.
+1. **Pixeltable & Data-File Integration**: Expose structured JSON/YAML sidecar data (`content/data/*.json`, synced from `pipeline-tools` / Pixeltable) to Jinja2 templates for photo telemetry and tag lookups.
+2. **Audio & MIDI Playback**: HTML5 `<audio>` support for MP3 posts and static notation/MIDI download blocks for music and `.obsidian/plugins/midi-logger` sessions.
+3. **Build-Time Image Processing**: Automated WebP/AVIF derivative generation and `<= 500 KB` size checks via Pillow in `pelicanconf.py`.
+4. **Feeds & Search**: Atom/RSS feed activation once post count grows, and optional static search index generation.
 
-### B. Website Usage Tracking Analysis (Zero JavaScript)
-* **Requirement**: Track visitor traffic, popular pages, and referrer trends without adding client-side JavaScript tags (Google Analytics disallowed under Zero-JS policy).
-* **Option 1: GitHub Pages + GitHub Traffic API (Default for GitHub Hosting)**
-  - **Mechanism**: GitHub repository Traffic Insights (`Insights` $\rightarrow$ `Traffic`) and REST API (`/repos/{owner}/{repo}/traffic/views`).
-  - **Pros**: 100% Zero-JS out of the box, zero client payload, zero tracking cookies, privacy-respecting.
-  - **Cons**: Retains granular daily data for 14 days only. Requires a periodic Python task (`tools/fetch_github_traffic.py`) to archive daily metrics into `content/data/traffic.json` for long-term trends.
-* **Option 2: GoDaddy Web Hosting + Server Access Logs (Default for GoDaddy Hosting)**
-  - **Mechanism**: Native Apache/Nginx HTTP access server logs analyzed via cPanel tools (AWStats, Webalizer) or raw log inspection.
-  - **Pros**: 100% Zero-JS (server-side HTTP request logging), captures full request paths, referrers, bandwidth, and HTTP status codes indefinitely without client overhead.
-  - **Cons**: Requires self-hosted GoDaddy server instance; log analysis requires cPanel access or log fetching script.
-* **Recommendation**:
-  - If hosted on **GitHub Pages**: Use GitHub Traffic API + periodic Python archiver script.
-  - If hosted on **GoDaddy**: Use native server access logs (AWStats) for permanent HTTP request analytics.
+---
+
+## 4. Zero-JS Reader Feedback & Traffic Proposals
+
+### A. Build-Time Form Commenting (Zero Client JS)
+1. **HTML5 `<form method="POST">`**: Posts reader comments to a Google Apps Script webhook writing to a private Google Sheet.
+2. **Build-Time Sync (`tools/sync_comments.py`)**: Filters spam and renders approved comments as static HTML blocks on rebuild.
+
+### B. Zero-JS Traffic Archiving
+- **GitHub Pages**: Periodic Python script (`tools/fetch_github_traffic.py`) archiving 14-day GitHub REST API traffic views (`/repos/{owner}/{repo}/traffic/views`) into `content/data/traffic.json`.
+- **Self-Hosted Server Option**: HTTP server access log analysis (AWStats) if mirrored outside GitHub Pages.
