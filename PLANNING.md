@@ -106,6 +106,27 @@ Active backlog and task tracking for `outofmylane`.
 - [x] Update `tests/test_pelican_e2e.py` and `tests/test_playwright_responsive.py` for `reads.html`
 - [x] Run Pelican build (`0.54s`), `pytest` (`31 passed in 7.62s`), and capture browser-framed 3×2 viewport contact sheet (`reads_3x2_summary.png`)
 
+## Active Sprint: Header Swap & Featured Label Removal (v0.8.06.01)
+
+- [x] Swap `Out of My Lane` (left-flush) and `Jim Collinsworth` (right-flush) in `themes/lakefront/templates/base.html`, both set to `font-weight: 700` in `style.css`
+- [x] Remove visible `FEATURED` badge from `themes/lakefront/templates/index.html` while keeping internal `featured` selection
+- [x] Bump version to `0.8.06.01` in `pyproject.toml`, `pelicanconf.py`, `PLANNING.md`, and `JOURNAL.md`
+- [x] Run Pelican build (`0.09s`), `pytest` (`31 passed in 5.45s`), capture 3×2 viewport contact sheet (`header_3x2_summary.png`), and commit on `feature/header-swap-no-featured`
+
+## Active Sprint: 3-Tier Responsive Layouts & Mobile Hamburger Nav (v0.8.07)
+
+- [x] Match `Jim Collinsworth` header font size/weight/tracking to `Out of My Lane` in `style.css`
+- [x] Add pure-CSS `<details class="mobile-nav-dropdown">` hamburger menu in `base.html` for single-line mobile portrait header
+- [x] Implement 3-tier `.home-layout` CSS grids in `style.css` (Phone Portrait compact shaded list, Phone Landscape 50/50 split, Tablet shaded left featured + right stream, Desktop shaded left featured + 2-column post stream)
+- [x] Rebuild Pelican (`0.09s`), run `pytest` (`31 passed in 5.41s`), and verify 4×2 responsive viewport evidence (`layouts_4x2_summary.png`)
+
+## Active Sprint: `/learn` Docs Consolidation & Content Guardrails (v0.8.07.01)
+
+- [x] Condense `README.md` by >50% (171 -> 81 lines) focused on Obsidian authoring flow, Pelican routing, Lanes/Tags, template mapping, and maintainer CLI
+- [x] Update `ROADMAP.md` with per-page/per-lane layout variants, template status, and Pixeltable/MIDI backlog
+- [x] Codify hard text-immutability (never even fix a misspelling) and AI provenance + `summary:` disclosure guardrails across `AGENTS.md`, `.agents/agent_rules.md`, `.agents/skills/pelican-obsidian-bridge/SKILL.md`, and `.agents/skills/pelican-site-manager/SKILL.md`
+- [x] Bump version to `0.8.07.01`, verify Pelican build & `pytest`, merge to `main`, push, and deploy
+
 ---
 
 ## Near-Term Backlog

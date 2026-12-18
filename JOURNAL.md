@@ -248,6 +248,61 @@ Chronological record of milestones, architectural decisions, user steering, and 
 2. **Icon & Navigation**: Added the `read` book SVG icon to `themes/lakefront/templates/category_icon.html` and added `('Reads', '/reads.html', 'reads')` to `MENUITEMS` in `pelicanconf.py`.
 3. **Tests & Versioning**: Updated `tests/test_pelican_e2e.py` and `tests/test_playwright_responsive.py` for `reads.html`, and bumped version to `0.8.06` in `pyproject.toml`, `pelicanconf.py`, `PLANNING.md`, and `JOURNAL.md`.
 
+---
+
+## 2026-12-17 — Swap Header Branding & Remove Visible `FEATURED` Label (v0.8.06.01)
+
+> [!NOTE] User Instructions & Guidance:
+> - *"switch outofmylane and jim collinsworth on top line, both bold, but out of left flush and jim collinsworht right flush."*
+> - *"don't display 'featured' label on the page for user, just used for internal selection of posts on the page, no need to make it 'special or featured' to the user."*
+
+### Problem & Diagnosis
+1. `base.html` rendered `{{ AUTHOR }}` on the left and `{{ SITENAME }}` on the right with `font-weight: 400` and `color: var(--text-muted)` on `.site-title-badge`.
+2. `index.html` rendered `<span class="featured-tag">FEATURED</span>` on top-positioned items.
+
+### Solution & Standard Procedure
+1. **Header Swap & Bold Weight**: Swapped `{{ SITENAME }}` (left-flush) and `{{ AUTHOR }}` (right-flush) in `themes/lakefront/templates/base.html`, and updated `.site-title-badge` and `.site-title-text` in `themes/lakefront/static/css/style.css` to `font-weight: 700` and `color: var(--text)`.
+2. **Removed Visible Featured Badge**: Removed `<span class="featured-tag">FEATURED</span>` from `themes/lakefront/templates/index.html` while keeping `collect_featured_items` selection in `pelicanconf.py`.
+3. **Versioning**: Incremented version to `0.8.06.01` in `pyproject.toml`, `pelicanconf.py`, `PLANNING.md`, and `JOURNAL.md`.
+
+---
+
+## 2026-12-17 — 3-Tier Responsive Layouts & Mobile Hamburger Navigation (v0.8.07)
+
+> [!NOTE] User Instructions & Guidance:
+> - *"make jim collinsworth the same font as out of."*
+> - *"i should see obvious differences in the 3 layouts, we purposely want to utilitize space and think of user model - vertical mobile - hamberger menu/icon, one line title/menu, small text, min white space, consise tight lists, color but small photos or bars, landscape mobile photo viewing/two up split. tablet - two column, more stuff, bigger lists, more whitespace but not much on bigger screens.  two column might mean two of text or a list, or could be tags/stuff on left, posts on right, or two photos, or one photo and text.   can also consider split half on vertical too - like 2 columns except rows. Can use shading to differenenciate columns instead of lines too."*
+> - *"lets do A although i can see using different options based on page/lane/... consider that later."*
+
+### Problem & Diagnosis
+1. `.site-title-badge` used `1.15rem` / `0.9rem` while `.author-brand .author-name` used `1.65rem` / `1.2rem`.
+2. `index.html` stacked `.featured-section` vertically above `.posts-container` at all viewports, leaving Tablet and Desktop with single-column top bands and Phone Portrait with a two-row header and full-height photo block.
+
+### Solution & Standard Procedure
+1. **Header Font Parity & Mobile Hamburger**: Matched `.site-title-badge` / `.site-title-text` to `.author-brand .author-name` (`var(--font-sans)`, `font-weight: 700`, `letter-spacing: -0.02em`), added `<details class="mobile-nav-dropdown">` inside `nav.site-nav` in `base.html`, and collapsed the Phone Portrait header onto a single top row.
+2. **3-Tier Shaded Layouts (`style.css`)**:
+   - **Phone Portrait (`<= 640px`, portrait)**: Minimal padding, `0.94rem` text, compact photo (`max-height: 150px`), and shaded alternating post rows (`var(--bg-subtle)`).
+   - **Phone Landscape (`max-height: 500px`, landscape)**: Single-line header with inline links and `50% / 50%` two-up split (left shaded photo/summary, right compact post list).
+   - **Tablet (`>= 768px`) & Desktop (`>= 1200px`)**: Option A shaded left featured column (`var(--bg-subtle)`) + right post stream (1-column on Tablet, 2-column grid on Desktop `>= 1200px`).
+3. **Versioning**: Bumped version to `0.8.07` in `pyproject.toml`, `pelicanconf.py`, `PLANNING.md`, and `JOURNAL.md`.
+
+---
+
+## 2026-12-17 — `/learn` Maintainer `README`, `ROADMAP`, and Content Provenance Guardrails (v0.8.07.01)
+
+> [!NOTE] User Instructions & Guidance:
+> - *"/learn update readme, roadmap etc.  reduce content by 50% in readme but increase the unique concepts covered, focus for readme is for the content developer and site maintainer, including ai agent - il use obsidian primarily on the repo content directory. Explain the flow, pelican, tags/categories, page authoring, how templates live and work. need a skills document for the site so agents can  help - hard solid gardrails to avoide any un-requested or unapproved text changes, don't even fix a misspelling. when changes are requested or original content from ai, the content providence must always be marked, and described in summary. then commit, push, deploy"*
+
+### Problem & Diagnosis
+1. `README.md` (171 lines) contained legacy references (`content/attachments/`, `content/categories/`, `home.md`) while omitting `.obsidian/app.json`, `pelican-obsidian`, `content/posts/` subfolders, root project routing, silent `featured` placement, `reads.html` / `read.html`, and 3-tier shaded layouts.
+2. `.agents/skills/pelican-obsidian-bridge/SKILL.md` still referenced `content/images/` and `content/attachments/` and lacked explicit text-immutability and `summary` provenance disclosure rules.
+
+### Solution & Standard Procedure
+1. **Condensed Maintainer `README.md`**: Reduced `README.md` from 171 lines to 81 lines (-52.6%) covering the Obsidian -> `pelican-obsidian` -> Pelican -> `pytest` -> GitHub Pages flow, Lanes/Tags/Pages/Posts routing, Lakefront template mapping, 3-tier shaded CSS grids, and strict provenance rules.
+2. **Updated `ROADMAP.md`**: Documented per-page/per-lane layout variants (Option B sidebar, photo/prose splits, vertical half-splits), shipped vs. planned templates, and Pixeltable/MIDI pipeline items.
+3. **Hard Guardrails in Rules & Skills**: Updated `AGENTS.md`, `.agents/agent_rules.md`, `.agents/skills/pelican-obsidian-bridge/SKILL.md`, and `.agents/skills/pelican-site-manager/SKILL.md` to forbid any unrequested/unapproved human text edit (including misspellings/punctuation) and require `tags` (`ai`/`ours`), `author` (`LLM-<Model>`), and `summary` provenance disclosure whenever AI edits or authors content.
+4. **Release (`v0.8.07.01`)**: Verified Pelican build and 31 `pytest` checks, committed on `feature/header-swap-no-featured`, merged into `main`, pushed `origin/main`, deleted the working branch, and verified GitHub Actions deployment.
+
 
 
 
