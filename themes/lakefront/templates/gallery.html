@@ -1,0 +1,62 @@
+{#
+gallery.html — Lakefront theme photo gallery template
+Author: Jim Collinsworth, LLM-Neon
+#}
+{% extends "base.html" %}
+{% from "category_icon.html" import article_icons %}
+
+{% block title %}{{ article.title }} &mdash; {{ SITENAME }}{% endblock %}
+
+{% block content %}
+<article class="post-body gallery-body">
+  <header class="post-header-full">
+    <div class="post-header-row">
+      <div class="post-header-left">
+        {% if article.category %}
+        <a href="{{ SITEURL }}/lanes/{{ article.category.slug }}.html" class="post-back-arrow" title="Back to Lane: {{ article.category.name }}" aria-label="Back to Lane: {{ article.category.name }}">&larr;</a>
+        {% else %}
+        <a href="{{ SITEURL }}/index.html" class="post-back-arrow" title="Back to Home" aria-label="Back to Home">&larr;</a>
+        {% endif %}
+        {{ article_icons(article) }}
+        <h1 class="post-title">{{ article.title }}</h1>
+      </div>
+      <div class="post-header-right">
+        <span class="post-type">{{ TYPE_METADATA.get('gallery', {}).get('code', 'GALLERY') }}</span>
+        <time datetime="{{ article.date.strftime('%Y-%m-%d') }}">{{ article.date.strftime('%b %y')|upper }}</time>
+      </div>
+    </div>
+    {% if article.summary %}
+    <p class="post-meta-sub">{{ article.summary|striptags }}</p>
+    {% endif %}
+  </header>
+
+  <div class="post-content gallery-content">
+    {% if article.photo_url or article.featured_image %}
+    <figure class="single-photo-figure gallery-lead-figure">
+      <img src="{{ SITEURL }}/{{ article.photo_url or article.featured_image }}" alt="{{ article.title }}" loading="lazy" class="single-photo-img">
+      {% if article.caption %}
+      <figcaption class="photo-caption">{{ article.caption }}</figcaption>
+      {% endif %}
+    </figure>
+    {% endif %}
+    <div class="gallery-entries">
+      {{ article.content }}
+    </div>
+  </div>
+
+  {% if article.category or article.tags %}
+  <footer class="post-footer">
+    {% if article.category %}
+    <span class="post-lane-tag">Lane: <a href="{{ SITEURL }}/lanes/{{ article.category.slug }}.html">{{ article.category.name }}</a></span>
+    {% endif %}
+    {% if article.tags %}
+    <span class="post-tags-list">
+      {% for tag in article.tags %}
+      <a href="{{ SITEURL }}/tags/{{ tag.slug }}.html" class="tag-badge">#{{ tag.name }}</a>
+      {% endfor %}
+    </span>
+    {% endif %}
+  </footer>
+  {% endif %}
+</article>
+{% endblock %}

@@ -1,8 +1,8 @@
 """
 pelicanconf.py — Pelican Static Site Generator Configuration
 for out of my lane (outofmylane)
-Author: Jim Collinsworth & LLM-Gemini3.8, LLM-Argon, LLM-Hydrogen, LLM-Carbon
-Version: 0.8.07.01
+Author: Jim Collinsworth & LLM-Gemini3.8, LLM-Argon, LLM-Hydrogen, LLM-Carbon, LLM-Neon
+Version: 0.8.08
 """
 
 from pathlib import Path
@@ -86,6 +86,7 @@ TYPE_METADATA = {
     'idea': {'code': 'IDEA', 'label': 'Idea', 'icon': 'sparkle'},
     'link': {'code': 'LINK', 'label': 'Link', 'icon': 'link'},
     'photo': {'code': 'PHOTO', 'label': 'Photo', 'icon': 'camera'},
+    'gallery': {'code': 'GALLERY', 'label': 'Photo Gallery', 'icon': 'gallery'},
     'chat': {'code': 'CHAT', 'label': 'Chat', 'icon': 'message'},
     'project': {'code': 'APP', 'label': 'Application / Project', 'icon': 'box'},
     'til': {'code': 'TIL', 'label': 'Today I Learned', 'icon': 'bulb'},

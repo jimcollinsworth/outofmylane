@@ -308,3 +308,27 @@ Chronological record of milestones, architectural decisions, user steering, and 
 
 
 
+
+---
+
+## 2026-12-21 — Minimal Obsidian Templates, 8 New Lanes & Photo Gallery Template (`v0.8.08`)
+
+> [!NOTE] User Instructions & Guidance:
+> - "i want to add some book reviews, where is the read/book template"
+> - "what are the 9 templates, where did this list come from sounds like too many but not sure, where/what are the general requirements for site you are working from. tell me about our general use of tags, categories, types, status, etc. Note a 'read' can be a book, paper, site. should have a gallery, project (code, woodworking) /grill-me"
+> - "ok lets keep templates minimal for now, i'll add more as we go. so blog post (short is a til, idea is longer, long is an article, but all just posts), photo-gallery (essay sounds too self important), read (for book, url, paper reviews) add some more lanes - art, science, history, law, gov, engineering, law, computing, music."
+> - "do we need another field item_kind, seems like type would work, #1"
+> - "saying it's a gallery is better than saying it's a photo. make sure we have new ui work too, consider lakefront template"
+
+### Problem & Diagnosis
+- No `.obsidian/templates/` directory or `.obsidian/templates.json` existed on disk; the earlier `tools/LLM_generate_obsidian_templates.py` defined 10 out-of-sync templates (using legacy `category: Mine` and `read_author`/`isbn13` keys that did not match `read.html`).
+- Only 1 lane (`taichi.md`) existed in `content/lanes/`.
+- `gallery.html` was listed in `ROADMAP.md` but not yet implemented in `themes/lakefront/`.
+
+### Solution & Standard Procedure
+1. Created branch `feature/templates-lanes-gallery` and bumped version to `0.8.08` in `pyproject.toml` and `pelicanconf.py`.
+2. Added `.obsidian/templates.json` (`"folder": ".obsidian/templates"`) and 4 minimal Obsidian templates: `post.md`, `read.md` (`template: read`, `type: book`/`paper`/`url`, optional `original_author`, `isbn`, `doi`, `external_url`), `photo-gallery.md` (`template: gallery`), and `project.md` (`type: project`, `template: project`).
+3. Scaffolded 8 new lane files in `content/lanes/` with bracketed placeholders per `AGENTS.md`: `art.md`, `science.md`, `history.md`, `law.md`, `gov.md`, `engineering.md`, `computing.md`, `music.md`.
+4. Added `gallery` to `TYPE_METADATA` in `pelicanconf.py`, SVG icon in `themes/lakefront/templates/category_icon.html`, `themes/lakefront/templates/gallery.html`, and Lakefront `.gallery-*` responsive CSS grid rules in `themes/lakefront/static/css/style.css`.
+5. Updated `themes/lakefront/templates/read.html` and `reads.html` to display `doi` and `type` (`book` / `paper` / `url`) badges when set.
+6. Updated `tests/test_pelican_e2e.py` (`test_lanes_strictly_from_content` dynamic parity + `test_obsidian_templates_configured`), ran `uv run --no-sync pelican content -s pelicanconf.py -o output -d` (`0.25s`), verified `32 passed` in `pytest`, and captured a `full_page=False` 3×2 browser-framed contact sheet (`reads.html` and `lanes.html`).
