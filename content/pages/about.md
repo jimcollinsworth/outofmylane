@@ -22,5 +22,5 @@ I'm retired after 50 years of working with software and clients in a dozen diffe
 Interested in discussing a project, sharing notes, or providing critique?
 
 - **Direct Email**: [jimcollinsworth@gmail.com](mailto:jimcollinsworth@gmail.com)
-- **Twitter(X)** x.com/jcollinsworth
-- **Instagram** instagram.com/jcollinsworth
+- **Twitter(X)**: [x.com/jimcollinswort7](https://x.com/jimcollinswort7)
+- **Instagram**: [instagram.com/jim.collinsworth](https://www.instagram.com/jim.collinsworth/)
