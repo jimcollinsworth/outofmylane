@@ -332,3 +332,13 @@ Chronological record of milestones, architectural decisions, user steering, and 
 4. Added `gallery` to `TYPE_METADATA` in `pelicanconf.py`, SVG icon in `themes/lakefront/templates/category_icon.html`, `themes/lakefront/templates/gallery.html`, and Lakefront `.gallery-*` responsive CSS grid rules in `themes/lakefront/static/css/style.css`.
 5. Updated `themes/lakefront/templates/read.html` and `reads.html` to display `doi` and `type` (`book` / `paper` / `url`) badges when set.
 6. Updated `tests/test_pelican_e2e.py` (`test_lanes_strictly_from_content` dynamic parity + `test_obsidian_templates_configured`), ran `uv run --no-sync pelican content -s pelicanconf.py -o output -d` (`0.25s`), verified `32 passed` in `pytest`, and captured a `full_page=False` 3×2 browser-framed contact sheet (`reads.html` and `lanes.html`).
+
+---
+
+## 2026-12-21 — Update Twitter(X) and Instagram Links (`v0.8.08.01`)
+
+> [!NOTE] User Instructions & Guidance:
+> - "fix my instagram and twitter links jimcollinswort7 for X and https://www.instagram.com/jim.collinsworth/"
+
+### Solution
+- Updated Twitter(X) (`https://x.com/jimcollinswort7`) and Instagram (`https://www.instagram.com/jim.collinsworth/`) links in `content/pages/about.md` on branch `bug/fix-social-links`, bumped version to `0.8.08.01`, rebuilt Pelican, and verified `pytest`.
