@@ -45,7 +45,7 @@ Frontmatter `template: <name>` selects `themes/lakefront/templates/<name>.html` 
   2. *Phone Landscape (`<= 500px` height)*: 1-line inline nav header + `50% / 50%` two-up split (photo left, post cards right).
   3. *Tablet (`>= 768px`) & Desktop (`>= 1200px`)*: Shaded left featured column + right post stream (1 column on Tablet, 2-column grid on Desktop).
 - **Page Templates**: `page.html` (standard prose), `reads.html` (intro photo/prose + filtered list of `template: read` or `type: read` posts).
-- **Post & Taxonomy Templates**: `article.html` (`POST`), `project.html` (`APP`), `wip.html` (`WIP`), `read.html` (`READ`), `photo.html` (`PHOTO`), `link.html` (`LINK`), `idea.html` (`IDEA`), `chat.html` (`CHAT`), `category.html`, `categories.html`, `tag.html`, `tags.html`, `category_icon.html` (SVG provenance/type badges), `404.html`.
+- **Post & Taxonomy Templates**: `article.html` (`POST`), `project.html` (`APP`), `wip.html` (`WIP`), `read.html` (`READ`), `photo.html` (`PHOTO`), `gallery.html` (`GALLERY`), `link.html` (`LINK`), `idea.html` (`IDEA`), `chat.html` (`CHAT`), `category.html`, `categories.html`, `tag.html`, `tags.html`, `category_icon.html` (SVG provenance/type badges), `404.html`.
 
 ## 4. Content Guardrails & AI Provenance Rules (Strict)
 

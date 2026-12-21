@@ -39,6 +39,8 @@ Author: Jim Collinsworth & LLM-Gemini3.8
 <svg class="site-icon icon-link" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
 {% elif t == 'photo' %}
 <svg class="site-icon icon-photo" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"></path><circle cx="12" cy="13" r="3"></circle></svg>
+{% elif t == 'gallery' %}
+<svg class="site-icon icon-gallery" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
 {% elif t == 'chat' %}
 <svg class="site-icon icon-chat" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
 {% elif t == 'wip' %}
@@ -53,11 +55,11 @@ Author: Jim Collinsworth & LLM-Gemini3.8
 {% macro article_icons(article) %}
 {% set tag_names = article.tags|map(attribute='name')|join(', ') if article.tags is defined and article.tags else '' %}
 <span class="article-lead-icons">
-  {% if article.template in ['project', 'app', 'wip', 'read'] or article.type in ['project', 'app', 'wip', 'read'] %}
+  {% if article.template in ['project', 'app', 'wip', 'read', 'gallery'] or article.type in ['project', 'app', 'wip', 'read', 'gallery'] %}
   {{ type_icon(article.template or article.type) }}
   {% endif %}
   {{ provenance_icon(article.provenance or tag_names, article.author) }}
-  {% if not (article.template in ['project', 'app', 'wip', 'read'] or article.type in ['project', 'app', 'wip', 'read']) and not (article.provenance or 'mine' in tag_names) %}
+  {% if not (article.template in ['project', 'app', 'wip', 'read', 'gallery'] or article.type in ['project', 'app', 'wip', 'read', 'gallery']) and not (article.provenance or 'mine' in tag_names) %}
   {{ type_icon(article.template or article.type or 'post') }}
   {% endif %}
 </span>

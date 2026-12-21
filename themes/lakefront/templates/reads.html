@@ -46,8 +46,11 @@
             <time datetime="{{ article.date.strftime('%Y-%m-%d') }}">{{ article.date.strftime('%b %y')|upper }}</time>
           </div>
         </div>
-        {% if article.original_author %}
-        <p class="post-meta">{{ article.original_author }}</p>
+        {% if (article.type and article.type|lower != 'read') or article.original_author %}
+        <p class="post-meta">
+          {% if article.type and article.type|lower != 'read' %}<span class="read-kind-badge">{{ article.type|upper }}</span>{% endif %}
+          {% if article.original_author %}{{ article.original_author }}{% endif %}
+        </p>
         {% endif %}
         {% if article.summary %}
         <p class="post-teaser">

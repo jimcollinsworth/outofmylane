@@ -73,10 +73,21 @@ def test_internal_links_resolve():
 
 
 def test_lanes_strictly_from_content():
-    """Verify that output/lanes/ only contains lanes authored in content/lanes/."""
+    """Verify that output/lanes/ matches exactly the lanes authored in content/lanes/."""
+    lanes_content_dir = REPO_ROOT / "content" / "lanes"
     lanes_output_dir = OUTPUT_DIR / "lanes"
     assert lanes_output_dir.exists(), "output/lanes/ directory must exist"
-    lane_pages = list(lanes_output_dir.glob("*.html"))
-    assert len(lane_pages) == 1, f"Expected exactly 1 lane page, found {len(lane_pages)}: {lane_pages}"
-    assert (lanes_output_dir / "taichi.html").exists(), "taichi.html must exist in output/lanes/"
+    expected_lanes = {f"{p.stem}.html" for p in lanes_content_dir.glob("*.md")}
+    actual_lanes = {p.name for p in lanes_output_dir.glob("*.html")}
+    assert actual_lanes == expected_lanes, (
+        f"Lane output mismatch: expected {sorted(expected_lanes)}, found {sorted(actual_lanes)}"
+    )
+
+
+def test_obsidian_templates_configured():
+    """Verify the 4 Obsidian authoring templates and templates.json exist."""
+    templates_dir = REPO_ROOT / ".obsidian" / "templates"
+    assert (REPO_ROOT / ".obsidian" / "templates.json").exists(), ".obsidian/templates.json must exist"
+    for name in ("post.md", "read.md", "photo-gallery.md", "project.md"):
+        assert (templates_dir / name).exists(), f"Missing Obsidian template: {name}"
 
