@@ -17,6 +17,16 @@ I'm retired after 50 years of working with software and clients in a dozen diffe
 
 *\"How does that work?\"* is the question that is always in my mind, and comes up for everything: software, hardware, electricity, biology, society, law, music, art, psychology. I'm still taking apart in my head or hardware every interesting machine, mechanism, device, building  I'll be the first to admit something I don't know, but at the same time will be fleshing out the alternatives, questioning everything, devising an educated guess and following up as soon as I can to understand more.
 
+## Career
+
+AA
+Music
+Breaktech
+Fingo Pay
+Chemplant
+Next Health Choice
+NORC
+
 ## Contact 
 
 Interested in discussing a project, sharing notes, or providing critique?
