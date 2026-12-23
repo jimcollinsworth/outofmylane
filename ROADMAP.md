@@ -19,10 +19,9 @@ Feature backlog, layout proposals, and pipeline explorations for `outofmylane`.
 - **Media & Vertical Splits**: Two-photo side-by-side comparison blocks, photo-left / prose-right editorial blocks, and vertical half-split shaded row bands.
 
 ### B. Remaining Content Templates
-- **Shipped**: `page.html`, `reads.html`, `article.html` (`post`), `project.html` (`APP`), `wip.html` (`WIP`), `read.html` (`READ`), `photo.html` (`PHOTO`), `link.html` (`LINK`), `idea.html` (`IDEA`), `chat.html` (`CHAT`), `404.html`.
+- **Shipped**: `page.html`, `reads.html`, `article.html` (`post`), `project.html` (`APP`), `wip.html` (`WIP`), `read.html` (`READ`), `photo.html` (`PHOTO`), `gallery.html` (`GALLERY`), `link.html` (`LINK`), `idea.html` (`IDEA`), `chat.html` (`CHAT`), `404.html`.
 - **Planned**:
   - `til.html` (`TIL`), `view.html` (`VIEW`), `spec.html` (`SPEC`).
-  - `gallery.html`: Multi-photo mosaic viewer with EXIF fields and links to external full-resolution albums.
   - Interactive `apps` sandbox: Isolated iframe/embed container for standalone tools, kept separate from zero-JS editorial templates.
 
 ---

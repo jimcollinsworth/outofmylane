@@ -1,0 +1,5 @@
+Maybe 3 years ago my osteoarthritis and muscle loss pretty much stopped my guitar playing. I've been playing classical guitar for >50 years, flamenco and latin also, along with percussion. Played violin and drums as a child. Barre chords and even basic C/G stretches became too weak, painful. 6 months of wrong-headed PT (we can physically bend my crusty joints back into shape, right?) didn't help although I learned a lot of process and anatomical knowledge from the therapist.
+
+Luckly Piano is the perfect transition for me, pushing down on the keys with outstretched fingers is pain free compared to the squeezing with the guitar. Piano works my extensors, guitar the flexors it seems, or certainly a more relaxed position with piano.
+
+Jamcaster - here's my piano practicing for the last couple of years - great product, plan on vibe coding some midi analysis/labeling

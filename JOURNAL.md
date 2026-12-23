@@ -309,10 +309,43 @@ Chronological record of milestones, architectural decisions, user steering, and 
 
 
 
+---
+
+## 2026-12-21 — Minimal Obsidian Templates, 8 New Lanes & Photo Gallery Template (`v0.8.08`)
+
+> [!NOTE] User Instructions & Guidance:
+> - "i want to add some book reviews, where is the read/book template"
+> - "what are the 9 templates, where did this list come from sounds like too many but not sure, where/what are the general requirements for site you are working from. tell me about our general use of tags, categories, types, status, etc. Note a 'read' can be a book, paper, site. should have a gallery, project (code, woodworking) /grill-me"
+> - "ok lets keep templates minimal for now, i'll add more as we go. so blog post (short is a til, idea is longer, long is an article, but all just posts), photo-gallery (essay sounds too self important), read (for book, url, paper reviews) add some more lanes - art, science, history, law, gov, engineering, law, computing, music."
+> - "do we need another field item_kind, seems like type would work, #1"
+> - "saying it's a gallery is better than saying it's a photo. make sure we have new ui work too, consider lakefront template"
+
+### Problem & Diagnosis
+- No `.obsidian/templates/` directory or `.obsidian/templates.json` existed on disk; the earlier `tools/LLM_generate_obsidian_templates.py` defined 10 out-of-sync templates (using legacy `category: Mine` and `read_author`/`isbn13` keys that did not match `read.html`).
+- Only 1 lane (`taichi.md`) existed in `content/lanes/`.
+- `gallery.html` was listed in `ROADMAP.md` but not yet implemented in `themes/lakefront/`.
+
+### Solution & Standard Procedure
+1. Created branch `feature/templates-lanes-gallery` and bumped version to `0.8.08` in `pyproject.toml` and `pelicanconf.py`.
+2. Added `.obsidian/templates.json` (`"folder": ".obsidian/templates"`) and 4 minimal Obsidian templates: `post.md`, `read.md` (`template: read`, `type: book`/`paper`/`url`, optional `original_author`, `isbn`, `doi`, `external_url`), `photo-gallery.md` (`template: gallery`), and `project.md` (`type: project`, `template: project`).
+3. Scaffolded 8 new lane files in `content/lanes/` with bracketed placeholders per `AGENTS.md`: `art.md`, `science.md`, `history.md`, `law.md`, `gov.md`, `engineering.md`, `computing.md`, `music.md`.
+4. Added `gallery` to `TYPE_METADATA` in `pelicanconf.py`, SVG icon in `themes/lakefront/templates/category_icon.html`, `themes/lakefront/templates/gallery.html`, and Lakefront `.gallery-*` responsive CSS grid rules in `themes/lakefront/static/css/style.css`.
+5. Updated `themes/lakefront/templates/read.html` and `reads.html` to display `doi` and `type` (`book` / `paper` / `url`) badges when set.
+6. Updated `tests/test_pelican_e2e.py` (`test_lanes_strictly_from_content` dynamic parity + `test_obsidian_templates_configured`), ran `uv run --no-sync pelican content -s pelicanconf.py -o output -d` (`0.25s`), verified `32 passed` in `pytest`, and captured a `full_page=False` 3×2 browser-framed contact sheet (`reads.html` and `lanes.html`).
 
 ---
 
-## 2026-12-22 — Rename Content Directory to `jim-blog` & Read-Only Obsidian Boundary (v0.8.08)
+## 2026-12-21 — Update Twitter(X) and Instagram Links (`v0.8.08.01`)
+
+> [!NOTE] User Instructions & Guidance:
+> - "fix my instagram and twitter links jimcollinswort7 for X and https://www.instagram.com/jim.collinsworth/"
+
+### Solution
+- Updated Twitter(X) (`https://x.com/jimcollinswort7`) and Instagram (`https://www.instagram.com/jim.collinsworth/`) links in `content/pages/about.md` on branch `bug/fix-social-links`, bumped version to `0.8.08.01`, rebuilt Pelican, and verified `pytest`.
+
+---
+
+## 2026-12-22 — Rename Content Directory to `jim-blog` & Read-Only Obsidian Boundary (v0.8.09)
 
 > [!NOTE] User Instructions & Guidance:
 > - *"i renamed the content directory to jim-blog, mainly to stay consistent with jim-pkb, jim-keep etc, and to differenciate the obsidian managed content from the blog code/docs. obsidian directory will only ever be written to by jim, never ai, antigravity. antigravity has free reign on the rest of the repo. fix up the directory, any rules commit push and deploy"*
@@ -320,10 +353,12 @@ Chronological record of milestones, architectural decisions, user steering, and 
 ### Problem & Diagnosis
 1. Jim renamed `content/` to `jim-blog/` and moved the Obsidian vault config into `jim-blog/.obsidian/`, while `pelicanconf.py`, `.github/workflows/deploy.yml`, `Makefile`, `tests/test_pelican_e2e.py`, `tools/`, and documentation still referenced `content/`.
 2. `jim-blog/.obsidian/workspace.json` was staged in Git because `.gitignore` only matched root `.obsidian/workspace.json`.
-3. Agent rules and skills needed explicit boundaries stating that `jim-blog/` is strictly read-only for AI / Antigravity and only Jim writes to it, while Antigravity has free reign on the rest of the repository.
+3. `origin/main` had advanced to `v0.8.08.01` with `gallery.html`, 8 new lanes, and updates to `about.md` and `reads.md`.
+4. Agent rules and skills needed explicit boundaries stating that `jim-blog/` is strictly read-only for AI / Antigravity and only Jim writes to it, while Antigravity has free reign on the rest of the repository.
 
 ### Solution & Standard Procedure
 1. **Gitignore & Index Hygiene**: Updated `.gitignore` to ignore `**/.obsidian/workspace.json` and `**/.obsidian/workspace-mobile.json`, and ran `git rm --cached jim-blog/.obsidian/workspace.json` without modifying any disk file in `jim-blog/`.
-2. **Build, CI, Tests & Tools**: Updated `pelicanconf.py` (`PATH = "jim-blog"`, `merge_lane_and_tag_metadata`), `.github/workflows/deploy.yml`, `Makefile`, `tests/test_pelican_e2e.py`, `tools/screenshots.py`, `tools/LLM_generate_obsidian_templates.py` (default `draft/templates`), `tools/LLM_generate_site_summary.py` (`data/site-summary.json`), and `tools/LLM_sync_dev_prompts.py` (`data/dev-prompts.json`).
-3. **Rules, Skills & Docs**: Updated `AGENTS.md`, `.agents/agent_rules.md`, `.agents/skills/pelican-obsidian-bridge/SKILL.md`, `.agents/skills/pelican-site-manager/SKILL.md`, `README.md`, `TESTING.md`, `docs/pelican-testing-reference.md`, `ROADMAP.md`, `PLANNING.md`, and `JOURNAL.md`, and bumped version to `0.8.08` in `pyproject.toml` and `pelicanconf.py`.
-4. **Verification & Release**: Built local dev and production Pelican outputs, passed all `pytest` checks, merged `feature/rename-content-to-jim-blog` into `main`, pushed `origin main`, and verified GitHub Actions deployment.
+2. **Merge with `origin/main` (`v0.8.08.01`)**: Merged `origin/main` into `feature/rename-content-to-jim-blog` with Jim's explicit approval to pull the remote `about.md`, `reads.md`, and 8 lane updates into `jim-blog/`.
+3. **Build, CI, Tests & Tools**: Updated `pelicanconf.py` (`PATH = "jim-blog"`, `merge_lane_and_tag_metadata`), `.github/workflows/deploy.yml`, `Makefile`, `tests/test_pelican_e2e.py`, `tools/screenshots.py`, `tools/LLM_generate_obsidian_templates.py` (default `draft/templates`), `tools/LLM_generate_site_summary.py` (`data/site-summary.json`), and `tools/LLM_sync_dev_prompts.py` (`data/dev-prompts.json`).
+4. **Rules, Skills & Docs**: Updated `AGENTS.md`, `.agents/agent_rules.md`, `.agents/skills/pelican-obsidian-bridge/SKILL.md`, `.agents/skills/pelican-site-manager/SKILL.md`, `README.md`, `TESTING.md`, `docs/pelican-testing-reference.md`, `ROADMAP.md`, `PLANNING.md`, and `JOURNAL.md`, and bumped version to `0.8.09` in `pyproject.toml` and `pelicanconf.py`.
+5. **Verification & Release**: Built local dev and production Pelican outputs, passed all 32 `pytest` checks, merged `feature/rename-content-to-jim-blog` into `main`, pushed `origin main`, and verified GitHub Actions deployment.

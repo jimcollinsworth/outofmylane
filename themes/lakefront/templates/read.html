@@ -27,10 +27,12 @@ Author: Jim Collinsworth, LLM-Hydrogen
         <time datetime="{{ article.date.strftime('%Y-%m-%d') }}">{{ article.date.strftime('%b %y')|upper }}</time>
       </div>
     </div>
-    {% if article.original_author or article.isbn or (article.author and article.author != AUTHOR) %}
+    {% if (article.type and article.type|lower != 'read') or article.original_author or article.isbn or article.doi or (article.author and article.author != AUTHOR) %}
     <div class="post-meta-sub">
+      {% if article.type and article.type|lower != 'read' %}<span class="read-kind-badge">{{ article.type|upper }}</span>{% endif %}
       {% if article.original_author %}<span class="original-author">Source / Author: {{ article.original_author }}</span>{% endif %}
       {% if article.isbn %}<span class="book-isbn">ISBN: {{ article.isbn }}</span>{% endif %}
+      {% if article.doi %}<span class="paper-doi">DOI: {{ article.doi }}</span>{% endif %}
       {% if article.author and article.author != AUTHOR %}<span class="post-author">By {{ article.author }}</span>{% endif %}
     </div>
     {% endif %}

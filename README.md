@@ -6,7 +6,7 @@ Static site and Obsidian-backed notebook for Jim Collinsworth (`https://jimcolli
 
 1. **Author in Obsidian**: Open `jim-blog/` (`jim-blog/.obsidian/`) as an Obsidian vault, separated from the blog code and docs. `jim-blog/` is written to only by Jim (strictly read-only for AI / Antigravity); Antigravity has free reign on the rest of the repository.
 2. **Parse & Route (`pelicanconf.py`)**: `PATH = "jim-blog"` and `DEFAULT_METADATA = {'status': 'draft'}` keep notes unpublished until `status: published` is set. The `pelican-obsidian` plugin (`PLUGINS = ["obsidian"]`) resolves `[[wikilinks]]` and `![[image.png]]` embeds.
-3. **Compile & Test**: Pelican compiles `jim-blog/` + `themes/lakefront/` into `output/`. `pytest` runs 31 checks (zero-JS, WCAG landmarks/skip-links, internal link resolution, lane pruning, and Playwright viewports).
+3. **Compile & Test**: Pelican compiles `jim-blog/` + `themes/lakefront/` into `output/`. `pytest` runs 32 checks (zero-JS, WCAG landmarks/skip-links, internal link resolution, lane pruning, and Playwright viewports).
 4. **Deploy**: Pushing `main` triggers `.github/workflows/deploy.yml` (`publishconf.py`, `RELATIVE_URLS = True`) to publish `output/` to GitHub Pages (`jimcollinsworth.com`).
 
 ## 2. Content Directory, Lanes, Tags & Pages (`jim-blog/`)
@@ -45,7 +45,7 @@ Frontmatter `template: <name>` selects `themes/lakefront/templates/<name>.html` 
   2. *Phone Landscape (`<= 500px` height)*: 1-line inline nav header + `50% / 50%` two-up split (photo left, post cards right).
   3. *Tablet (`>= 768px`) & Desktop (`>= 1200px`)*: Shaded left featured column + right post stream (1 column on Tablet, 2-column grid on Desktop).
 - **Page Templates**: `page.html` (standard prose), `reads.html` (intro photo/prose + filtered list of `template: read` or `type: read` posts).
-- **Post & Taxonomy Templates**: `article.html` (`POST`), `project.html` (`APP`), `wip.html` (`WIP`), `read.html` (`READ`), `photo.html` (`PHOTO`), `link.html` (`LINK`), `idea.html` (`IDEA`), `chat.html` (`CHAT`), `category.html`, `categories.html`, `tag.html`, `tags.html`, `category_icon.html` (SVG provenance/type badges), `404.html`.
+- **Post & Taxonomy Templates**: `article.html` (`POST`), `project.html` (`APP`), `wip.html` (`WIP`), `read.html` (`READ`), `photo.html` (`PHOTO`), `gallery.html` (`GALLERY`), `link.html` (`LINK`), `idea.html` (`IDEA`), `chat.html` (`CHAT`), `category.html`, `categories.html`, `tag.html`, `tags.html`, `category_icon.html` (SVG provenance/type badges), `404.html`.
 
 ## 4. Content Guardrails & AI Provenance Rules (Strict)
 
@@ -59,7 +59,7 @@ Frontmatter `template: <name>` selects `themes/lakefront/templates/<name>.html` 
 uv sync                                                            # Install dependencies
 uv run --no-sync pelican jim-blog -s pelicanconf.py -o output -d   # Build local output/
 uv run --no-sync pelican --listen -r                              # Live preview at http://localhost:8000
-uv run --no-sync pytest -v                                        # Run all 31 verification tests
+uv run --no-sync pytest -v                                        # Run all 32 verification tests
 ```
 - Work on `feature/*` or `bug/*` branches (`main` is production-only; push only when explicitly instructed).
 - Increment version in `pyproject.toml` and `pelicanconf.py` on every commit set; keep `README.md`, `PLANNING.md`, `ROADMAP.md`, `JOURNAL.md`, `AGENTS.md`, and `TESTING.md` updated; verify UI edits with a `full_page=False` 3-viewport × 2-page browser-framed contact sheet.
