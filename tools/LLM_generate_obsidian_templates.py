@@ -294,8 +294,8 @@ def main() -> None:
         "--output-dir",
         "-o",
         type=Path,
-        default=Path("content/templates"),
-        help="Destination directory for Obsidian templates (default: content/templates)",
+        default=Path("draft/templates"),
+        help="Destination directory for Obsidian templates (default: draft/templates)",
     )
     parser.add_argument(
         "--model",

@@ -22,14 +22,14 @@ This document outlines the operational principles, technical constraints, design
 ## 2. Content Authoring Boundaries & 100% Human Source Rules (Strict)
 
 > [!CAUTION]
-> **Content Belongs Exclusively to Jim**:
-> - Everything in `content/` (`content/posts/`, `content/pages/`, `content/lanes/`, `content/tags/`) is owned exclusively by Jim.
-> - **Zero Unrequested or Unapproved Text Edits (Verbatim Preservation)**: The agent must **NEVER modify, reword, proofread, reformat, or alter existing human-authored text in `content/`** without explicit instruction and approval — **do not even fix a misspelling, typo, capitalization, or punctuation**.
-> - **Zero Unauthorized AI Content in `content/`**: Never draft essays, articles, posts, or personal notes without explicit instruction.
-> - **Mandatory Obvious Placeholder Rule**: When structural scaffolding or missing copy is required, the agent must **ALWAYS use obviously placeholder text** (e.g. `[Placeholder summary]`, `[Lane notes in progress]`) instead of fabricating or generating simulated editorial content, unless explicitly instructed by Jim.
-> - **Mandatory AI Provenance & Summary Disclosure**: Whenever AI edits are requested or original content is authored/co-authored by AI in `content/`, frontmatter **must** mark provenance (`tags:` including `ai` or `ours`, and `author:` crediting the specific `LLM-<Model>` ID) AND **must explicitly describe the AI provenance/contribution in `summary:`**.
-> - The agent must **NEVER create new content files** on its own initiative.
-> - The agent's role is strictly technical stewardship: maintaining HTML/CSS infrastructure, responsive layouts, link integrity, assets, and governance documents.
+> **`jim-blog/` Belongs Exclusively to Jim (Read-Only for AI / Antigravity)**:
+> - Everything in `jim-blog/` (`jim-blog/.obsidian/`, `jim-blog/posts/`, `jim-blog/pages/`, `jim-blog/lanes/`, `jim-blog/tags/`, `jim-blog/media/`) is owned and written exclusively by Jim.
+> - **Zero AI Writes in `jim-blog/`**: AI / Antigravity must **NEVER write, edit, create, delete, reword, proofread, reformat, or alter any file in `jim-blog/`** — **do not even fix a misspelling, typo, capitalization, or punctuation**.
+> - **Free Reign Outside `jim-blog/`**: AI / Antigravity has full authority over the rest of the repository (code, `themes/`, `tests/`, `tools/`, CI workflows, and governance documents).
+> - **Zero Unauthorized AI Content**: Never draft essays, articles, posts, or personal notes without explicit instruction.
+> - **Mandatory Obvious Placeholder Rule**: When structural scaffolding or missing copy is required in templates or tools, the agent must **ALWAYS use obviously placeholder text** (e.g. `[Placeholder summary]`, `[Lane notes in progress]`) instead of fabricating or generating simulated editorial content, unless explicitly instructed by Jim.
+> - **Mandatory AI Provenance & Summary Disclosure**: Whenever Jim places AI-assisted or AI-authored text into `jim-blog/`, frontmatter **must** mark provenance (`tags:` including `ai` or `ours`, and `author:` crediting the specific `LLM-<Model>` ID) AND **must explicitly describe the AI provenance/contribution in `summary:`**.
+> - The agent's role is technical stewardship: maintaining HTML/CSS infrastructure, responsive layouts, link integrity, assets, and governance documents.
 
 
 ---
@@ -37,7 +37,7 @@ This document outlines the operational principles, technical constraints, design
 ## 3. Technical Philosophy & Constraints
 
 1. **Pure Static Generation via Pelican**:
-   - Built with Pelican Python static site generator from clean Markdown sources in `content/`.
+   - Built with Pelican Python static site generator from Markdown sources in `jim-blog/`.
    - Pure Python ecosystem managed via `uv` (`.venv/`).
    - Output compiled to `output/` and deployed to GitHub Pages.
 2. **Active Theme (`themes/lakefront`)**:
@@ -68,7 +68,7 @@ This document outlines the operational principles, technical constraints, design
 
 > [!CAUTION]
 > **Strict Terminal Execution Requirements**:
-> - **Explicit `cmd /c` Runner Invocations**: Whenever executing terminal commands via `run_command`, the agent MUST invoke `cmd /c "<command>"` (e.g., `cmd /c "uv run pelican content -s pelicanconf.py -o output -d"`).
+> - **Explicit `cmd /c` Runner Invocations**: Whenever executing terminal commands via `run_command`, the agent MUST invoke `cmd /c "<command>"` (e.g., `cmd /c "uv run pelican jim-blog -s pelicanconf.py -o output -d"`).
 > - **Standard CMD Syntax Only**: Use standard Command Prompt syntax (`dir`, `copy`, `del`, `rmdir /s /q`).
 
 ---

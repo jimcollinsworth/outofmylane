@@ -10,6 +10,6 @@ wheels/
 .venv
 
 # obsidian/blog related
-.obsidian/workspace.json
-.obsidian/workspace-mobile.json
+**/.obsidian/workspace.json
+**/.obsidian/workspace-mobile.json
 

@@ -6,7 +6,7 @@ Feature backlog, layout proposals, and pipeline explorations for `outofmylane`.
 
 ## 1. Core Principles
 
-1. **Static & Local-First**: Markdown authored in Obsidian (`content/`), compiled by Pelican to static HTML/CSS without proprietary lock-in.
+1. **Static & Local-First**: Markdown authored in Obsidian (`jim-blog/`), compiled by Pelican to static HTML/CSS without proprietary lock-in.
 2. **Zero Client-Side JavaScript**: Published editorial pages ship zero `<script>` tags; theme controls and responsive menus use HTML5 (`<input type="checkbox">`, `<details>`) and CSS (`:has()`, Grid, media queries).
 3. **Explicit Provenance**: Verbatim human text ownership with frontmatter tags (`me`, `mine`, `ai`, `ours`, `theirs`), `LLM-<Model>` author attribution, and `summary` disclosure whenever AI contributes.
 
@@ -29,7 +29,7 @@ Feature backlog, layout proposals, and pipeline explorations for `outofmylane`.
 
 ## 3. Content & Data Pipeline Enhancements
 
-1. **Pixeltable & Data-File Integration**: Expose structured JSON/YAML sidecar data (`content/data/*.json`, synced from `pipeline-tools` / Pixeltable) to Jinja2 templates for photo telemetry and tag lookups.
+1. **Pixeltable & Data-File Integration**: Expose structured JSON/YAML sidecar data (`data/*.json`, synced from `pipeline-tools` / Pixeltable) to Jinja2 templates for photo telemetry and tag lookups.
 2. **Audio & MIDI Playback**: HTML5 `<audio>` support for MP3 posts and static notation/MIDI download blocks for music and `.obsidian/plugins/midi-logger` sessions.
 3. **Build-Time Image Processing**: Automated WebP/AVIF derivative generation and `<= 500 KB` size checks via Pillow in `pelicanconf.py`.
 4. **Feeds & Search**: Atom/RSS feed activation once post count grows, and optional static search index generation.
@@ -43,5 +43,5 @@ Feature backlog, layout proposals, and pipeline explorations for `outofmylane`.
 2. **Build-Time Sync (`tools/sync_comments.py`)**: Filters spam and renders approved comments as static HTML blocks on rebuild.
 
 ### B. Zero-JS Traffic Archiving
-- **GitHub Pages**: Periodic Python script (`tools/fetch_github_traffic.py`) archiving 14-day GitHub REST API traffic views (`/repos/{owner}/{repo}/traffic/views`) into `content/data/traffic.json`.
+- **GitHub Pages**: Periodic Python script (`tools/fetch_github_traffic.py`) archiving 14-day GitHub REST API traffic views (`/repos/{owner}/{repo}/traffic/views`) into `data/traffic.json`.
 - **Self-Hosted Server Option**: HTTP server access log analysis (AWStats) if mirrored outside GitHub Pages.

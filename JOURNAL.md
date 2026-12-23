@@ -308,3 +308,22 @@ Chronological record of milestones, architectural decisions, user steering, and 
 
 
 
+
+
+---
+
+## 2026-12-22 — Rename Content Directory to `jim-blog` & Read-Only Obsidian Boundary (v0.8.08)
+
+> [!NOTE] User Instructions & Guidance:
+> - *"i renamed the content directory to jim-blog, mainly to stay consistent with jim-pkb, jim-keep etc, and to differenciate the obsidian managed content from the blog code/docs. obsidian directory will only ever be written to by jim, never ai, antigravity. antigravity has free reign on the rest of the repo. fix up the directory, any rules commit push and deploy"*
+
+### Problem & Diagnosis
+1. Jim renamed `content/` to `jim-blog/` and moved the Obsidian vault config into `jim-blog/.obsidian/`, while `pelicanconf.py`, `.github/workflows/deploy.yml`, `Makefile`, `tests/test_pelican_e2e.py`, `tools/`, and documentation still referenced `content/`.
+2. `jim-blog/.obsidian/workspace.json` was staged in Git because `.gitignore` only matched root `.obsidian/workspace.json`.
+3. Agent rules and skills needed explicit boundaries stating that `jim-blog/` is strictly read-only for AI / Antigravity and only Jim writes to it, while Antigravity has free reign on the rest of the repository.
+
+### Solution & Standard Procedure
+1. **Gitignore & Index Hygiene**: Updated `.gitignore` to ignore `**/.obsidian/workspace.json` and `**/.obsidian/workspace-mobile.json`, and ran `git rm --cached jim-blog/.obsidian/workspace.json` without modifying any disk file in `jim-blog/`.
+2. **Build, CI, Tests & Tools**: Updated `pelicanconf.py` (`PATH = "jim-blog"`, `merge_lane_and_tag_metadata`), `.github/workflows/deploy.yml`, `Makefile`, `tests/test_pelican_e2e.py`, `tools/screenshots.py`, `tools/LLM_generate_obsidian_templates.py` (default `draft/templates`), `tools/LLM_generate_site_summary.py` (`data/site-summary.json`), and `tools/LLM_sync_dev_prompts.py` (`data/dev-prompts.json`).
+3. **Rules, Skills & Docs**: Updated `AGENTS.md`, `.agents/agent_rules.md`, `.agents/skills/pelican-obsidian-bridge/SKILL.md`, `.agents/skills/pelican-site-manager/SKILL.md`, `README.md`, `TESTING.md`, `docs/pelican-testing-reference.md`, `ROADMAP.md`, `PLANNING.md`, and `JOURNAL.md`, and bumped version to `0.8.08` in `pyproject.toml` and `pelicanconf.py`.
+4. **Verification & Release**: Built local dev and production Pelican outputs, passed all `pytest` checks, merged `feature/rename-content-to-jim-blog` into `main`, pushed `origin main`, and verified GitHub Actions deployment.

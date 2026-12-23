@@ -72,7 +72,7 @@ def build_site():
         sys.executable,
         "-m",
         "pelican",
-        "content",
+        "jim-blog",
         "-s",
         "pelicanconf.py",
         "-o",
@@ -108,7 +108,7 @@ Performs static parsing on all HTML files in `output/` using regular expressions
 Validates static build generation, content parsing, and integrity:
 * **Core Page Existence**: Checks required HTML routes and static assets.
 * **Link & Asset Crawler**: Crawls all internal `href` and image `src` paths across generated HTML to verify zero dead links or missing image assets.
-* **Source Boundary Validation**: Verifies source Markdown files in `content/` contain zero forbidden source-level badges (`[Mine]`, `[AI]`).
+* **Source Boundary Validation**: Verifies source Markdown files in `jim-blog/` contain zero forbidden source-level badges (`[Mine]`, `[AI]`).
 
 ### Tier 3: Browser Engine & Responsive Verification (`tests/test_playwright_responsive.py`)
 Launches headless Chromium using Playwright to inspect real browser layout and behavior:
@@ -152,11 +152,11 @@ cmd /c "uv run pytest --collect-only"
 
 | Issue | Technical Root Cause | Resolution |
 | :--- | :--- | :--- |
-| **`CRITICAL ValueError: You need to specify a path containing the content`** | Pelican expects the source directory at `content/` as set in `pelicanconf.py`. | Keep `content/` as the primary Git directory. If an Obsidian vault uses an alternate name, create an NTFS directory junction (`mklink /J <vault-name> content`). |
+| **`CRITICAL ValueError: You need to specify a path containing the content`** | Pelican requires `PATH` in `pelicanconf.py` or the CLI source argument to match the actual content folder (`jim-blog/`). | Set `PATH = "jim-blog"` in `pelicanconf.py` and invoke `pelican jim-blog -s pelicanconf.py -o output -d`. |
 | **Playwright `file:///` Path Resolution** | Windows backslashes (`\`) break URL parsing in Playwright `page.goto()`. | Always format paths with `.resolve().as_posix()` and prefix `file:///`: `f"file:///{path.resolve().as_posix()}"`. |
 | **CRLF vs LF False-Positive Diffs** | Windows Git checkouts convert LF to CRLF (`core.autocrlf=true`), causing byte comparison failures against Git HEAD blobs. | Normalize newlines (`.replace(b"\r\n", b"\n")`) before programmatic diffs. |
 | **Command Prompt Chaining** | PowerShell fails when executing standard CMD command chaining syntax. | Invoke through `cmd /c "<command>"`. Avoid nested double quotes. |
 | **Unnecessary Full Test Runs** | Running entire test suites on minor metadata edits wastes execution time. | Run single-test smoke executions for routine sanity checks. |
 | **Full-Page Screenshot Distortion (`full_page=True`)** | `full_page=True` expands screenshots to the full scrolling document height, losing portrait vs. landscape viewport proportions and appearing as raw text dumps in chat. | Capture viewport-only (`full_page=False`) screenshots across 3 screen-size/orientation variations and 2 pages, framed with `object-fit: contain` on a composite contact sheet. |
-| **Root-Level Project Posts in `test_no_unauthored_or_corrupt_pages`** | Project posts in `content/posts/` routed to root `{slug}.html` fail root allowlist checks unless `content/posts/*.md` stems are included. | Include authored post stems from `content/posts/*.md` in `expected_root_html` (`authored_pages | authored_posts | standard_entry_points`). |
+| **Root-Level Project Posts in `test_no_unauthored_or_corrupt_pages`** | Project posts in `jim-blog/posts/` routed to root `{slug}.html` fail root allowlist checks unless `jim-blog/posts/*.md` stems are included. | Include authored post stems from `jim-blog/posts/*.md` in `expected_root_html` (`authored_pages | authored_posts | standard_entry_points`). |
 | **`uv.lock` Revision Mismatch Across Machines** | Running `uv run` without `--frozen` on an older `uv` binary downgrades `uv.lock` revision metadata across package blocks. | Keep the virtual package version in `uv.lock` synchronized with `pyproject.toml` and invoke `uv run --frozen`. |

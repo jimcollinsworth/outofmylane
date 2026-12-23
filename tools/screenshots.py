@@ -106,7 +106,7 @@ def resolve_page_target(page_arg: str) -> Tuple[str, str]:
     if not target_path:
         # If output does not exist or page not found, check if pelican needs to run
         if not OUTPUT_DIR.exists():
-            print(f"Warning: {OUTPUT_DIR} does not exist. Run 'uv run pelican content -s pelicanconf.py -o output' first.")
+            print(f"Warning: {OUTPUT_DIR} does not exist. Run 'uv run pelican jim-blog -s pelicanconf.py -o output' first.")
         # Fall back to root candidate if exists
         target_path = (OUTPUT_DIR / clean_arg).resolve()
         if not target_path.exists():

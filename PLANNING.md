@@ -127,6 +127,14 @@ Active backlog and task tracking for `outofmylane`.
 - [x] Codify hard text-immutability (never even fix a misspelling) and AI provenance + `summary:` disclosure guardrails across `AGENTS.md`, `.agents/agent_rules.md`, `.agents/skills/pelican-obsidian-bridge/SKILL.md`, and `.agents/skills/pelican-site-manager/SKILL.md`
 - [x] Bump version to `0.8.07.01`, verify Pelican build & `pytest`, merge to `main`, push, and deploy
 
+## Active Sprint: Rename Content Directory to jim-blog & Read-Only Obsidian Boundary (v0.8.08)
+
+- [x] Create `feature/rename-content-to-jim-blog`, update `.gitignore` for `**/.obsidian/workspace.json`, and unstage `jim-blog/.obsidian/workspace.json`
+- [x] Update `pelicanconf.py` (`PATH = "jim-blog"`, `merge_lane_and_tag_metadata`), `.github/workflows/deploy.yml`, `Makefile`, `tests/test_pelican_e2e.py`, and `tools/*.py`
+- [x] Codify read-only `jim-blog/` AI boundary and free-reign repo scope across `AGENTS.md`, `.agents/agent_rules.md`, `.agents/skills/pelican-obsidian-bridge/SKILL.md`, and `.agents/skills/pelican-site-manager/SKILL.md`
+- [x] Update `README.md`, `TESTING.md`, `docs/pelican-testing-reference.md`, `ROADMAP.md`, `PLANNING.md`, and `JOURNAL.md`, and bump version to `0.8.08`
+- [x] Build Pelican (`jim-blog`), pass `pytest`, merge to `main`, push, and verify GitHub Pages deployment
+
 ---
 
 ## Near-Term Backlog

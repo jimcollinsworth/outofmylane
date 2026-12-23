@@ -22,14 +22,14 @@ This document outlines the strict operational principles, technical constraints,
 ## 2. Content & Core Logic Ownership Rules (Strict)
 
 > [!CAUTION]
-> **Source Materials Belong Exclusively to the Project Owner**:
-> - Domain data, business rules, core documentation, and proprietary content are owned strictly by the project author.
-> - **Zero Unrequested or Unapproved Text Edits (Verbatim Preservation)**: The agent must **NEVER modify, reword, proofread, reformat, or alter existing human-authored text in `content/`** without explicit instruction and approval — **do not even fix a misspelling, typo, capitalization, or punctuation**.
+> **Source Materials & `jim-blog/` Belong Exclusively to Jim**:
+> - `jim-blog/` is the Obsidian-managed content vault (`jim-blog/.obsidian/`, `posts/`, `pages/`, `lanes/`, `tags/`, `media/`) and is **strictly read-only for AI / Antigravity**.
+> - **Zero AI Writes in `jim-blog/`**: Only Jim writes to, edits, creates, or deletes files in `jim-blog/` (including `jim-blog/.obsidian/`). Never modify, reword, proofread, reformat, create, or delete any file in `jim-blog/` — **do not even fix a misspelling, typo, capitalization, or punctuation**.
+> - **Free Reign Outside `jim-blog/`**: AI / Antigravity has full authority over the rest of the repository (code, `themes/`, `tests/`, `tools/`, CI workflows, and governance documents).
 > - **Zero Unauthorized Content Generation**: The agent must **NEVER draft brand new articles, opinionated business copy, or core domain assets** without explicit instruction.
-> - **Mandatory Obvious Placeholder Rule**: When structural scaffolding or missing copy is required, the agent must **ALWAYS use obviously placeholder text** (e.g. `[Placeholder summary]`, `[Lane notes in progress]`) instead of fabricating or generating simulated editorial content, unless explicitly instructed by the user.
-> - **Mandatory AI Provenance & Summary Disclosure**: Whenever changes are requested from AI or original content is authored/co-authored by AI in `content/`, frontmatter **must** mark provenance (`tags:` including `ai` or `ours`, and `author:` crediting the specific `LLM-<Model>` ID) AND **must explicitly describe the AI provenance/contribution in `summary:`**.
-> - The agent must **NEVER create new primary content or domain files** on its own initiative.
-> - The agent's role is strictly technical stewardship: maintaining code infrastructure, performance, accessibility, build pipelines, unit test suites, and governance documents.
+> - **Mandatory Obvious Placeholder Rule**: When structural scaffolding or missing copy is required in templates or tools, the agent must **ALWAYS use obviously placeholder text** (e.g. `[Placeholder summary]`, `[Lane notes in progress]`) instead of fabricating or generating simulated editorial content, unless explicitly instructed by the user.
+> - **Mandatory AI Provenance & Summary Disclosure**: Whenever Jim places AI-assisted or AI-authored text into `jim-blog/`, frontmatter **must** mark provenance (`tags:` including `ai` or `ours`, and `author:` crediting the specific `LLM-<Model>` ID) AND **must explicitly describe the AI provenance/contribution in `summary:`**.
+> - The agent's role is technical stewardship: maintaining code infrastructure, performance, accessibility, build pipelines, unit test suites, and governance documents.
 
 
 ---

@@ -34,7 +34,7 @@ jobs:
         run: uv sync
 
       - name: Build static site with Pelican
-        run: uv run pelican content -s publishconf.py -o output -d
+        run: uv run pelican jim-blog -s publishconf.py -o output -d
 
       - name: Upload GitHub Pages artifact
         uses: actions/upload-pages-artifact@v3
