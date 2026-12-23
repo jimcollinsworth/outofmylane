@@ -72,8 +72,8 @@ Assert against computed styles via `window.getComputedStyle()` or element attrib
 
 ## 4. Key Gotchas & Troubleshooting
 
-1. **Source Directory Mismatch (`PATH = 'content'`)**:
-   Pelican requires the `content` folder to exist in the repository root. If Obsidian uses a different folder name, create an NTFS junction (`mklink /J <vault-name> content`) rather than moving or renaming the folder.
+1. **Source Directory (`PATH = 'jim-blog'`)**:
+   Pelican reads from `jim-blog/` as configured by `PATH = "jim-blog"` in `pelicanconf.py` and `pelican jim-blog` in CLI/CI invocations.
 2. **Windows Backslash Escapes**:
    Always normalize paths to POSIX slashes (`.as_posix()`) when passing URIs to browser automation.
 3. **CRLF vs LF Comparisons**:

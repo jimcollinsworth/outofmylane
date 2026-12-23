@@ -27,7 +27,7 @@ def test_core_pages_exist():
 
 def test_no_unauthored_or_corrupt_pages():
     """Ensure all root HTML files correspond to source content or standard entry points, and no corrupt artifacts exist."""
-    content_dir = REPO_ROOT / "content"
+    content_dir = REPO_ROOT / "jim-blog"
     pages_dir = content_dir / "pages"
     posts_dir = content_dir / "posts"
     authored_pages = {f"{p.stem}.html" for p in pages_dir.rglob("*.md")} if pages_dir.exists() else set()
@@ -73,8 +73,8 @@ def test_internal_links_resolve():
 
 
 def test_lanes_strictly_from_content():
-    """Verify that output/lanes/ matches exactly the lanes authored in content/lanes/."""
-    lanes_content_dir = REPO_ROOT / "content" / "lanes"
+    """Verify that output/lanes/ matches exactly the lanes authored in jim-blog/lanes/."""
+    lanes_content_dir = REPO_ROOT / "jim-blog" / "lanes"
     lanes_output_dir = OUTPUT_DIR / "lanes"
     assert lanes_output_dir.exists(), "output/lanes/ directory must exist"
     expected_lanes = {f"{p.stem}.html" for p in lanes_content_dir.glob("*.md")}

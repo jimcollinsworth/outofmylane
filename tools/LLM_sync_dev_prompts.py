@@ -2,11 +2,11 @@
 tools/LLM_sync_dev_prompts.py
 =============================
 Parses JOURNAL.md to extract Jim's direct steering prompts, agent errors/corrections,
-and architectural milestones, generating a structured JSON dataset in content/data/dev-prompts.json.
+and architectural milestones, generating a structured JSON dataset in data/dev-prompts.json.
 
 Honors Jim's authoring architecture:
-- content/pages/prompt-history.md remains clean pure Markdown for Obsidian.
-- Development Prompts dataset is saved to content/data/dev-prompts.json.
+- jim-blog/pages/prompt-history.md remains clean pure Markdown for Obsidian.
+- Development Prompts dataset is saved to data/dev-prompts.json.
 - Jinja2 template (theme/templates/prompt-history.html) renders the chat threads during Pelican build.
 """
 
@@ -18,7 +18,7 @@ from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 JOURNAL_PATH = REPO_ROOT / "JOURNAL.md"
-DEV_PROMPTS_JSON = REPO_ROOT / "content" / "data" / "dev-prompts.json"
+DEV_PROMPTS_JSON = REPO_ROOT / "data" / "dev-prompts.json"
 
 
 def parse_journal() -> tuple[list[dict], int]:

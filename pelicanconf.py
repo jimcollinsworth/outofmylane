@@ -2,7 +2,7 @@
 pelicanconf.py — Pelican Static Site Generator Configuration
 for out of my lane (outofmylane)
 Author: Jim Collinsworth & LLM-Gemini3.8, LLM-Argon, LLM-Hydrogen, LLM-Carbon, LLM-Neon
-Version: 0.8.08.01
+Version: 0.8.09
 """
 
 from pathlib import Path
@@ -17,7 +17,7 @@ SITENAME = 'Out of My Lane'
 SITESUBTITLE = 'Jim Collinsworth'
 SITEURL = ""
 
-PATH = "content"
+PATH = "jim-blog"
 PAGE_PATHS = ["pages"]
 ARTICLE_PATHS = ["posts"]
 STATIC_PATHS = ["media", "extra"]
@@ -102,12 +102,12 @@ PLUGINS = [
 
 def merge_lane_and_tag_metadata(generator):
     """
-    Merge Markdown prose and YAML frontmatter from content/lanes/<lane>.md
-    and content/tags/<tag>.md into Pelican Category and Tag objects.
-    Lanes are strictly defined by files present in content/lanes/.
+    Merge Markdown prose and YAML frontmatter from jim-blog/lanes/<lane>.md
+    and jim-blog/tags/<tag>.md into Pelican Category and Tag objects.
+    Lanes are strictly defined by files present in jim-blog/lanes/.
     Zero phantom or starter categories are injected.
     """
-    content_path = Path(generator.settings.get('PATH', 'content'))
+    content_path = Path(generator.settings.get('PATH', 'jim-blog'))
     lanes_dir = content_path / 'lanes'
     if not lanes_dir.exists():
         lanes_dir = content_path / 'categories'
@@ -159,7 +159,7 @@ def merge_lane_and_tag_metadata(generator):
             valid_lanes.add(slug)
             valid_lanes.add(cat.slug)
 
-    # Strictly retain only categories that exist in content/lanes/
+    # Strictly retain only categories that exist in jim-blog/lanes/
     generator.categories = [(cat, arts) for cat, arts in generator.categories if cat.slug in valid_lanes]
 
     # For any article whose category is not a valid lane, clear article.category to prevent 404 links

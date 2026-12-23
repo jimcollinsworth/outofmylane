@@ -4,18 +4,18 @@ Static site and Obsidian-backed notebook for Jim Collinsworth (`https://jimcolli
 
 ## 1. End-to-End Authoring & Build Flow
 
-1. **Author in Obsidian**: Open the repository root as an Obsidian vault. `.obsidian/app.json` sets `"attachmentFolderPath": "content/media/images"` so pasted images land inside Pelican's `PATH = "content"`.
-2. **Parse & Route (`pelicanconf.py`)**: `DEFAULT_METADATA = {'status': 'draft'}` keeps notes unpublished until `status: published` is set. The `pelican-obsidian` plugin (`PLUGINS = ["obsidian"]`) resolves `[[wikilinks]]` and `![[image.png]]` embeds.
-3. **Compile & Test**: Pelican compiles `content/` + `themes/lakefront/` into `output/`. `pytest` runs 31 checks (zero-JS, WCAG landmarks/skip-links, internal link resolution, lane pruning, and Playwright viewports).
+1. **Author in Obsidian**: Open `jim-blog/` (`jim-blog/.obsidian/`) as an Obsidian vault, separated from the blog code and docs. `jim-blog/` is written to only by Jim (strictly read-only for AI / Antigravity); Antigravity has free reign on the rest of the repository.
+2. **Parse & Route (`pelicanconf.py`)**: `PATH = "jim-blog"` and `DEFAULT_METADATA = {'status': 'draft'}` keep notes unpublished until `status: published` is set. The `pelican-obsidian` plugin (`PLUGINS = ["obsidian"]`) resolves `[[wikilinks]]` and `![[image.png]]` embeds.
+3. **Compile & Test**: Pelican compiles `jim-blog/` + `themes/lakefront/` into `output/`. `pytest` runs 32 checks (zero-JS, WCAG landmarks/skip-links, internal link resolution, lane pruning, and Playwright viewports).
 4. **Deploy**: Pushing `main` triggers `.github/workflows/deploy.yml` (`publishconf.py`, `RELATIVE_URLS = True`) to publish `output/` to GitHub Pages (`jimcollinsworth.com`).
 
-## 2. Content Directory, Lanes, Tags & Pages (`content/`)
+## 2. Content Directory, Lanes, Tags & Pages (`jim-blog/`)
 
-- **`content/posts/`** (`projects/`, `galleries/`, `reads/`): Subfolders organize notes in Obsidian without changing URLs (`posts/{slug}.html`). Setting `type: project` or `template: project` triggers `route_projects_to_root` to output at root `{slug}.html`.
-- **`content/pages/`**: Standalone pages (`about.md` -> `about.html`, `reads.md` -> `reads.html`). There is **no** `home.md`; setting `featured: true` (or numeric priority `1..3`) places up to 3 items in the top showcase of `index.html` without displaying a `FEATURED` label.
-- **`content/lanes/<slug>.md`** (`category`): Pelican's `category` acts as a **Lane**. `merge_lane_and_tag_metadata` merges frontmatter + Markdown body from `content/lanes/<slug>.md` into `lanes/{slug}.html` and `lanes.html`, pruning any category lacking an authored `.md` file.
-- **`content/tags/<slug>.md`** (`tags`): Tags track **provenance** (`me`, `mine`, `ai`, `ours`, `theirs`) and **topics** (`hardware`, `music`, `taichi-108`). Optional files in `content/tags/<slug>.md` merge intro prose into `tags/{slug}.html`.
-- **`content/media/`** (`images/`, `audio/`, `video/`, `docs/`): Copied to `output/media/`. Git-tracked assets must remain `<= 500 KB`; larger media links to external storage.
+- **`jim-blog/posts/`** (`projects/`, `galleries/`, `reads/`): Subfolders organize notes in Obsidian without changing URLs (`posts/{slug}.html`). Setting `type: project` or `template: project` triggers `route_projects_to_root` to output at root `{slug}.html`.
+- **`jim-blog/pages/`**: Standalone pages (`about.md` -> `about.html`, `reads.md` -> `reads.html`). There is **no** `home.md`; setting `featured: true` (or numeric priority `1..3`) places up to 3 items in the top showcase of `index.html` without displaying a `FEATURED` label.
+- **`jim-blog/lanes/<slug>.md`** (`category`): Pelican's `category` acts as a **Lane**. `merge_lane_and_tag_metadata` merges frontmatter + Markdown body from `jim-blog/lanes/<slug>.md` into `lanes/{slug}.html` and `lanes.html`, pruning any category lacking an authored `.md` file.
+- **`jim-blog/tags/<slug>.md`** (`tags`): Tags track **provenance** (`me`, `mine`, `ai`, `ours`, `theirs`) and **topics** (`hardware`, `music`, `taichi-108`). Optional files in `jim-blog/tags/<slug>.md` merge intro prose into `tags/{slug}.html`.
+- **`jim-blog/media/`** (`images/`, `audio/`, `video/`, `docs/`): Copied to `output/media/`. Git-tracked assets must remain `<= 500 KB`; larger media links to external storage.
 
 ### Frontmatter Keys
 ```yaml
@@ -24,7 +24,7 @@ title: Post or Page Title
 slug: url-slug                      # Output slug
 date: 2026-12-17                    # Required for posts (modified: optional)
 status: published                   # Defaults to 'draft' if omitted
-category: taichi                    # Must match content/lanes/<slug>.md (use 'page' for pages)
+category: taichi                    # Must match jim-blog/lanes/<slug>.md (use 'page' for pages)
 tags: mine, hardware                # Provenance (me, mine, ai, ours, theirs) + topic tags
 author: Jim Collinsworth            # Add LLM-<Model> when AI contributes
 template: post                      # Maps to themes/lakefront/templates/<template>.html
@@ -49,17 +49,17 @@ Frontmatter `template: <name>` selects `themes/lakefront/templates/<name>.html` 
 
 ## 4. Content Guardrails & AI Provenance Rules (Strict)
 
-- **Verbatim Human Text**: Never modify, reword, or proofread human-authored text in `content/` without explicit request and approval — **do not even fix a misspelling or punctuation**.
+- **Read-Only `jim-blog/` for AI**: Only Jim writes to, edits, creates, or deletes files in `jim-blog/` (`jim-blog/.obsidian/`, `posts/`, `pages/`, `lanes/`, `tags/`, `media/`) — **do not even fix a misspelling or punctuation**. AI / Antigravity has free reign on the rest of the repository.
 - **Placeholder Scaffolding**: Use bracketed placeholders (`[Placeholder summary]`, `[Reads page intro in progress]`) for missing copy.
 - **Mandatory AI Provenance**: Whenever AI edits are requested or original content is generated by AI, frontmatter **must**: (1) tag provenance (`ai` or `ours` / `ai, mine`), (2) credit `LLM-<Model>` in `author:`, and (3) **describe the AI provenance/contribution in `summary:`**.
 
 ## 5. Maintainer CLI & Release Workflow
 
 ```powershell
-uv sync                                                           # Install dependencies
-uv run --no-sync pelican content -s pelicanconf.py -o output -d   # Build local output/
+uv sync                                                            # Install dependencies
+uv run --no-sync pelican jim-blog -s pelicanconf.py -o output -d   # Build local output/
 uv run --no-sync pelican --listen -r                              # Live preview at http://localhost:8000
-uv run --no-sync pytest -v                                        # Run all 31 verification tests
+uv run --no-sync pytest -v                                        # Run all 32 verification tests
 ```
 - Work on `feature/*` or `bug/*` branches (`main` is production-only; push only when explicitly instructed).
 - Increment version in `pyproject.toml` and `pelicanconf.py` on every commit set; keep `README.md`, `PLANNING.md`, `ROADMAP.md`, `JOURNAL.md`, `AGENTS.md`, and `TESTING.md` updated; verify UI edits with a `full_page=False` 3-viewport × 2-page browser-framed contact sheet.

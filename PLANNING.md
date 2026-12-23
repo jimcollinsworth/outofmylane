@@ -136,6 +136,15 @@ Active backlog and task tracking for `outofmylane`.
 - [x] Update `tests/test_pelican_e2e.py` for dynamic lane parity and Obsidian template checks
 - [x] Run Pelican build (`0.25s`), `pytest` (`32 passed`), and capture `full_page=False` multi-viewport contact sheet
 
+## Active Sprint: Rename Content Directory to jim-blog & Read-Only Obsidian Boundary (v0.8.09)
+
+- [x] Create `feature/rename-content-to-jim-blog`, update `.gitignore` for `**/.obsidian/workspace.json`, and unstage `jim-blog/.obsidian/workspace.json`
+- [x] Merge `origin/main` (`v0.8.08.01`) into `feature/rename-content-to-jim-blog` and relocate `about.md`, `reads.md`, and 8 new lanes into `jim-blog/`
+- [x] Update `pelicanconf.py` (`PATH = "jim-blog"`, `merge_lane_and_tag_metadata`), `.github/workflows/deploy.yml`, `Makefile`, `tests/test_pelican_e2e.py`, and `tools/*.py`
+- [x] Codify read-only `jim-blog/` AI boundary and free-reign repo scope across `AGENTS.md`, `.agents/agent_rules.md`, `.agents/skills/pelican-obsidian-bridge/SKILL.md`, and `.agents/skills/pelican-site-manager/SKILL.md`
+- [x] Update `README.md`, `TESTING.md`, `docs/pelican-testing-reference.md`, `ROADMAP.md`, `PLANNING.md`, and `JOURNAL.md`, and bump version to `0.8.09`
+- [x] Build Pelican (`jim-blog`), pass `pytest` (32 checks), merge to `main`, push, and verify GitHub Pages deployment
+
 ---
 
 ## Near-Term Backlog

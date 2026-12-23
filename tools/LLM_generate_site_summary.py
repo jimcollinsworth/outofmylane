@@ -6,7 +6,7 @@ from JOURNAL.md and git history, honoring Jim's requirements:
 - Exactly 8 stanzas.
 - One line per milestone/commit progression at most.
 - Formatted as a poetic site summary written by AI (LLM-Gemini3.8).
-- Saved to content/data/site-summary.json for inclusion on the About Site page.
+- Saved to data/site-summary.json for inclusion on the About Site page.
 """
 
 from __future__ import annotations
@@ -15,7 +15,7 @@ import json
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-OUTPUT_JSON = REPO_ROOT / "content" / "data" / "site-summary.json"
+OUTPUT_JSON = REPO_ROOT / "data" / "site-summary.json"
 
 STANZAS = [
     {
