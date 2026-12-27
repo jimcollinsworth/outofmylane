@@ -13,3 +13,9 @@ wheels/
 **/.obsidian/workspace.json
 **/.obsidian/workspace-mobile.json
 
+# raw camera files & generated gallery media copies in output/
+*.ARW
+*.arw
+output/media/gallery-web/
+output/media/blog-chicago-sunrises/
+

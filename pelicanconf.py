@@ -2,12 +2,14 @@
 pelicanconf.py — Pelican Static Site Generator Configuration
 for out of my lane (outofmylane)
 Author: Jim Collinsworth & LLM-Gemini3.8, LLM-Argon, LLM-Hydrogen, LLM-Carbon, LLM-Neon
-Version: 0.8.09
+Version: 0.8.10
 """
 
 from pathlib import Path
+import re
 import yaml
 import markdown
+from PIL import Image, ImageOps
 from pelican import signals
 from pelican.contents import Article
 from pelican.urlwrappers import Category, Tag
@@ -77,8 +79,8 @@ AUTHOR_FEED_RSS = None
 DEFAULT_PAGINATION = False
 RELATIVE_URLS = True
 
-# special ignores due to obsidian/git use
-IGNORE_FILES = ['.#*', '.obsidian']
+# special ignores due to obsidian/git use and raw camera files
+IGNORE_FILES = ['.#*', '.obsidian', '*.ARW', '*.arw', '*.RAW', '*.raw', '*.DNG', '*.dng']
 
 # Content template shortcodes and labels
 TYPE_METADATA = {
@@ -334,4 +336,107 @@ def route_projects_to_root(content):
 
 
 signals.content_object_init.connect(route_projects_to_root)
+
+
+GALLERY_IMAGE_EXTENSIONS = {'.jpg', '.jpeg', '.png', '.webp', '.gif'}
+GALLERY_MAX_EDGE = 1400
+_GALLERY_RESIZE_TASKS: list[tuple[Path, str]] = []
+
+
+def _extract_photo_caption(img_path: Path, im: Image.Image) -> str:
+    """Return YYYY-MM-DD from EXIF DateTimeOriginal or PXL filename, else stem."""
+    try:
+        exif = im.getexif()
+        dt = exif.get(36867) or exif.get(306)
+        if dt and isinstance(dt, str) and len(dt) >= 10:
+            return dt[:10].replace(':', '-')
+    except Exception:
+        pass
+    m = re.match(r'^PXL_(\d{4})(\d{2})(\d{2})_', img_path.stem)
+    if m:
+        return f"{m.group(1)}-{m.group(2)}-{m.group(3)}"
+    return img_path.stem
+
+
+def _compute_resized_dims(width: int, height: int, max_edge: int) -> tuple[int, int]:
+    """Compute target dimensions preserving aspect ratio within max_edge."""
+    longest = max(width, height)
+    if longest <= max_edge:
+        return width, height
+    scale = max_edge / longest
+    return max(1, round(width * scale)), max(1, round(height * scale))
+
+
+def collect_gallery_images(generator):
+    """
+    Discover browser-displayable images from article `gallery_dir` frontmatter
+    and schedule Pillow web-sized JPEG derivatives for `signals.finalized`.
+    """
+    content_path = Path(generator.settings.get('PATH', 'jim-blog'))
+    _GALLERY_RESIZE_TASKS.clear()
+
+    for art in getattr(generator, 'articles', []):
+        gallery_dir_raw = str(art.metadata.get('gallery_dir', '')).strip().strip('/')
+        if not gallery_dir_raw:
+            art.gallery_images = []
+            continue
+
+        src_dir = content_path / gallery_dir_raw
+        if not src_dir.is_dir():
+            art.gallery_images = []
+            continue
+
+        rel_subdir = gallery_dir_raw
+        if rel_subdir.startswith('media/'):
+            rel_subdir = rel_subdir[len('media/'):]
+
+        items = []
+        image_files = sorted(
+            (p for p in src_dir.iterdir() if p.is_file() and p.suffix.lower() in GALLERY_IMAGE_EXTENSIONS),
+            key=lambda p: p.name.lower(),
+        )
+        for img_path in image_files:
+            web_rel = f"media/gallery-web/{rel_subdir}/{img_path.stem}.jpg"
+            try:
+                with Image.open(img_path) as im:
+                    orientation = im.getexif().get(274, 1)
+                    w, h = im.size
+                    if orientation in (5, 6, 7, 8):
+                        w, h = h, w
+                    rw, rh = _compute_resized_dims(w, h, GALLERY_MAX_EDGE)
+                    caption = _extract_photo_caption(img_path, im)
+            except Exception:
+                continue
+
+            _GALLERY_RESIZE_TASKS.append((img_path, web_rel))
+            items.append({
+                'url': web_rel,
+                'alt': f"{art.title} — {caption}",
+                'caption': caption,
+                'width': rw,
+                'height': rh,
+            })
+
+        art.gallery_images = items
+
+
+def write_gallery_web_derivatives(pelican_obj):
+    """Emit EXIF-transposed, web-sized JPEG derivatives into OUTPUT_PATH."""
+    output_path = Path(pelican_obj.settings.get('OUTPUT_PATH', 'output'))
+    for src_path, web_rel in _GALLERY_RESIZE_TASKS:
+        dst_path = output_path / web_rel
+        dst_path.parent.mkdir(parents=True, exist_ok=True)
+        try:
+            with Image.open(src_path) as im:
+                im = ImageOps.exif_transpose(im)
+                if im.mode not in ('RGB', 'L'):
+                    im = im.convert('RGB')
+                im.thumbnail((GALLERY_MAX_EDGE, GALLERY_MAX_EDGE), Image.Resampling.LANCZOS)
+                im.save(dst_path, format='JPEG', quality=82, optimize=True)
+        except Exception:
+            continue
+
+
+signals.article_generator_finalized.connect(collect_gallery_images)
+signals.finalized.connect(write_gallery_web_derivatives)
 

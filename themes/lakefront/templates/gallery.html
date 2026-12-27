@@ -42,6 +42,18 @@ Author: Jim Collinsworth, LLM-Neon
     <div class="gallery-entries">
       {{ article.content }}
     </div>
+    {% if article.gallery_images %}
+    <section class="gallery-grid" aria-label="{{ article.title }} photos">
+      {% for img in article.gallery_images %}
+      <figure class="gallery-card">
+        <img src="{{ SITEURL }}/{{ img.url }}" alt="{{ img.alt }}" width="{{ img.width }}" height="{{ img.height }}" loading="lazy" class="gallery-card-img">
+        {% if img.caption %}
+        <figcaption class="photo-caption">{{ img.caption }}</figcaption>
+        {% endif %}
+      </figure>
+      {% endfor %}
+    </section>
+    {% endif %}
   </div>
 
   {% if article.category or article.tags %}
