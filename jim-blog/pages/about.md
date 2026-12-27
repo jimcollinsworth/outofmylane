@@ -15,22 +15,23 @@ I'm retired after 50 years of working with software and clients in a dozen diffe
 
 ## Curiosity & Mindset
 
-*\"How does that work?\"* is the question that is always in my mind, and comes up for everything: software, hardware, electricity, biology, society, law, music, art, psychology. I'm still taking apart in my head or hardware every interesting machine, mechanism, device, building  I'll be the first to admit something I don't know, but at the same time will be fleshing out the alternatives, questioning everything, devising an educated guess and following up as soon as I can to understand more.
+*\"How does that work?\"* is the question that is always in my mind, and comes up for everything: software, hardware, electricity, biology, society, law, music, art, psychology, really any complex system. I'm still taking apart in my head (or physically) every interesting machine, mechanism, device or building I notice. I'll be the first to admit something I don't know, but at the same time will be fleshing out the alternatives, questioning everything, devising an educated guess and following up as soon as I can to understand more.
 
 ## Career
 
-AA
-Music
-Breaktech
-Fingo Pay
-Chemplant
-Next Health Choice
-NORC
+	1970s Indiana University
+	1980,90s Arthur Andersen
+	2000s Music
+	2010s Breaktech
+		   Fingo Pay/Chemplate
+		   Next Health Choice
+	2020s NORC
+	2025  Retired
 
 ## Contact 
 
-Interested in discussing a project, sharing notes, or providing critique?
+Interested in discussing a topic, project?
 
-- **Direct Email**: [jimcollinsworth@gmail.com](mailto:jimcollinsworth@gmail.com)
-- **Twitter(X)**: [x.com/jimcollinswort7](https://x.com/jimcollinswort7)
-- **Instagram**: [instagram.com/jim.collinsworth](https://www.instagram.com/jim.collinsworth/)
+- [Email - jimcollinsworth@gmail.com](mailto:jimcollinsworth@gmail.com)
+- [X - jimcollinswort7](https://x.com/jimcollinswort7)
+	- [Instagram - jim.collinsworth](https://www.instagram.com/jim.collinsworth/)
