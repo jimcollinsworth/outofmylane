@@ -7,9 +7,10 @@ tags:
   - me
 author: Jim Collinsworth
 status: published
-template: photo
+template: gallery
 featured: true
 photo_url: media/images/sky-clouds.jpg
+gallery_dir: media/blog-chicago-sunrises
 caption: Chicago sunrise
 summary: Sunrise chicago July 11, 2022
 ---

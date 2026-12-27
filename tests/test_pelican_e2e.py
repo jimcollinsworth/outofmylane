@@ -74,10 +74,21 @@ def test_internal_links_resolve():
 
 def test_lanes_strictly_from_content():
     """Verify that output/lanes/ matches exactly the lanes authored in jim-blog/lanes/."""
+    import yaml
+
     lanes_content_dir = REPO_ROOT / "jim-blog" / "lanes"
     lanes_output_dir = OUTPUT_DIR / "lanes"
     assert lanes_output_dir.exists(), "output/lanes/ directory must exist"
-    expected_lanes = {f"{p.stem}.html" for p in lanes_content_dir.glob("*.md")}
+    expected_lanes = set()
+    for p in lanes_content_dir.glob("*.md"):
+        raw = p.read_text(encoding="utf-8")
+        slug = p.stem
+        if raw.startswith("---"):
+            parts = raw.split("---", 2)
+            if len(parts) >= 3:
+                meta = yaml.safe_load(parts[1]) or {}
+                slug = meta.get("slug", p.stem)
+        expected_lanes.add(f"{slug}.html")
     actual_lanes = {p.name for p in lanes_output_dir.glob("*.html")}
     assert actual_lanes == expected_lanes, (
         f"Lane output mismatch: expected {sorted(expected_lanes)}, found {sorted(actual_lanes)}"
@@ -90,4 +101,25 @@ def test_obsidian_templates_configured():
     assert (REPO_ROOT / ".obsidian" / "templates.json").exists(), ".obsidian/templates.json must exist"
     for name in ("post.md", "read.md", "photo-gallery.md", "project.md"):
         assert (templates_dir / name).exists(), f"Missing Obsidian template: {name}"
+
+
+def test_gallery_dir_images_rendered_and_exist():
+    """Verify photos-chicago-sunrises gallery renders all web-displayable photos and excludes RAW files."""
+    gallery_html = OUTPUT_DIR / "posts" / "photos-chicago-sunrises.html"
+    assert gallery_html.exists(), "output/posts/photos-chicago-sunrises.html must exist"
+    html = gallery_html.read_text(encoding="utf-8")
+    assert ".ARW" not in html and ".arw" not in html, "RAW .ARW files must not appear in gallery HTML"
+
+    src_dir = REPO_ROOT / "jim-blog" / "media" / "blog-chicago-sunrises"
+    expected_count = sum(
+        1 for p in src_dir.iterdir() if p.is_file() and p.suffix.lower() in {".jpg", ".jpeg", ".png", ".webp", ".gif"}
+    )
+    img_matches = re.findall(r'class="gallery-card-img"', html)
+    assert len(img_matches) == expected_count, (
+        f"Expected {expected_count} gallery images, found {len(img_matches)}"
+    )
+
+    for rel_src in re.findall(r'<img[^>]+src="([^"]+)"[^>]*class="gallery-card-img"', html):
+        target = (gallery_html.parent / rel_src).resolve()
+        assert target.exists(), f"Missing generated gallery derivative: {target}"
 

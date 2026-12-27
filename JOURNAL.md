@@ -362,3 +362,20 @@ Chronological record of milestones, architectural decisions, user steering, and 
 3. **Build, CI, Tests & Tools**: Updated `pelicanconf.py` (`PATH = "jim-blog"`, `merge_lane_and_tag_metadata`), `.github/workflows/deploy.yml`, `Makefile`, `tests/test_pelican_e2e.py`, `tools/screenshots.py`, `tools/LLM_generate_obsidian_templates.py` (default `draft/templates`), `tools/LLM_generate_site_summary.py` (`data/site-summary.json`), and `tools/LLM_sync_dev_prompts.py` (`data/dev-prompts.json`).
 4. **Rules, Skills & Docs**: Updated `AGENTS.md`, `.agents/agent_rules.md`, `.agents/skills/pelican-obsidian-bridge/SKILL.md`, `.agents/skills/pelican-site-manager/SKILL.md`, `README.md`, `TESTING.md`, `docs/pelican-testing-reference.md`, `ROADMAP.md`, `PLANNING.md`, and `JOURNAL.md`, and bumped version to `0.8.09` in `pyproject.toml` and `pelicanconf.py`.
 5. **Verification & Release**: Built local dev and production Pelican outputs, passed all 32 `pytest` checks, merged `feature/rename-content-to-jim-blog` into `main`, pushed `origin main`, and verified GitHub Actions deployment.
+
+---
+
+## 2026-12-27 — `gallery_dir` Multi-Photo Loader & Build-Time Pillow Resizing (`v0.8.10`)
+
+> [!NOTE] User Instructions & Guidance:
+> - "i added a photos-chicago-sunrises gallery, make sure the photos in meda/photos-chicago-sunrises are being used"
+> - "i will have many galleries, so lets do the gallery_dir key and you can edit jim-blog photos-chicago-sunrises.md. we should still have a photo_url for the post/gallery"
+
+### Problem & Diagnosis
+- `jim-blog/posts/galleries/photos-chicago-sunrises.md` used `template: photo` and `photo_url: media/images/sky-clouds.jpg`, without referencing the 44 files in `jim-blog/media/blog-chicago-sunrises/` (43 JPEGs + 1 24.8 MB Sony `.ARW` raw file, totaling 98.4 MB).
+
+### Solution & Standard Procedure
+1. Created branch `feature/gallery-dir-loader` and bumped version to `0.8.10` in `pyproject.toml` and `pelicanconf.py`.
+2. Added `*.ARW`/`*.RAW`/`*.DNG` to `IGNORE_FILES` in `pelicanconf.py` and implemented `collect_gallery_images` (`signals.article_generator_finalized`) + `write_gallery_web_derivatives` (`signals.finalized`) using Pillow (`ImageOps.exif_transpose`, `<= 1400px` max edge, JPEG quality 82) into `output/media/gallery-web/`.
+3. Updated `themes/lakefront/templates/gallery.html` and `themes/lakefront/static/css/style.css` to render `article.gallery_images` in a responsive 1/2/3-column `.gallery-grid` with explicit `width`/`height` attributes and `#contrast-toggle` image hiding.
+4. With explicit user permission, updated `jim-blog/posts/galleries/photos-chicago-sunrises.md` to `template: gallery` and `gallery_dir: media/blog-chicago-sunrises` while preserving `photo_url: media/images/sky-clouds.jpg` and all human prose verbatim; added `gallery_dir:` to `.obsidian/templates/photo-gallery.md`.

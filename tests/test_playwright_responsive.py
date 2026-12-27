@@ -39,6 +39,7 @@ def browser_context():
         "sensor-net.html",
         "lanes.html",
         "tags.html",
+        "posts/photos-chicago-sunrises.html",
     ],
 )
 @pytest.mark.parametrize(
@@ -133,7 +134,7 @@ def test_in_page_mode_switchers_interactive(browser_context):
 @pytest.mark.parametrize(
     "page_rel_path",
     [
-        "posts/photo-lakeshore.html",
+        "posts/photos-chicago-sunrises.html",
         "about.html",
     ],
 )

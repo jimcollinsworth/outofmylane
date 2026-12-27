@@ -145,6 +145,14 @@ Active backlog and task tracking for `outofmylane`.
 - [x] Update `README.md`, `TESTING.md`, `docs/pelican-testing-reference.md`, `ROADMAP.md`, `PLANNING.md`, and `JOURNAL.md`, and bump version to `0.8.09`
 - [x] Build Pelican (`jim-blog`), pass `pytest` (32 checks), merge to `main`, push, and verify GitHub Pages deployment
 
+## Active Sprint: `gallery_dir` Auto-Loader & Build-Time Pillow Resizing (v0.8.10)
+
+- [x] Add `gallery_dir` signal hook (`collect_gallery_images` + `write_gallery_web_derivatives` via Pillow, `<= 1400px` JPEG, skipping `.ARW`/`.RAW`/`.DNG`) in `pelicanconf.py`
+- [x] Update `themes/lakefront/templates/gallery.html` and `style.css` with responsive `.gallery-grid` (1/2/3 columns, `width`/`height` CLS prevention, `#contrast-toggle` compatibility)
+- [x] Update `jim-blog/posts/galleries/photos-chicago-sunrises.md` (explicit user permission) to `template: gallery` and `gallery_dir: media/blog-chicago-sunrises` while keeping `photo_url`
+- [x] Add `gallery_dir:` to `.obsidian/templates/photo-gallery.md`
+- [x] Run Pelican build (`19.85s`), `pytest` (`35 passed in 22.40s`), and capture `full_page=False` 3×2 viewport contact sheet (`index.html` + `posts/photos-chicago-sunrises.html`)
+
 ---
 
 ## Near-Term Backlog
