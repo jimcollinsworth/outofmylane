@@ -142,10 +142,13 @@ def test_gallery_dir_images_rendered_and_exist():
     assert 'loading="lazy"' not in hero_tag, "Gallery hero image must not use loading=\"lazy\""
     assert 'width="' in hero_tag and 'height="' in hero_tag, "Gallery hero image must include width and height"
 
-    # Verify zero-JS :target lightboxes exist for every photo
-    lightbox_ids = re.findall(r'id="(photo-\d+)"\s+class="css-lightbox"', html)
-    assert len(lightbox_ids) == expected_count, (
-        f"Expected {expected_count} :target lightboxes, found {len(lightbox_ids)}"
+    # Verify no duplicate lightbox DOM and every card links directly to full-size image
+    assert 'class="css-lightbox"' not in html, "Gallery must not emit duplicate lightbox DOM"
+    zoom_links = re.findall(r'<a\s+href="([^"]+)"\s+class="gallery-zoom-link"', html)
+    assert len(zoom_links) == expected_count, (
+        f"Expected {expected_count} full-size zoom links, found {len(zoom_links)}"
     )
-    assert 'href="#_"' in html, "Lightbox must provide #_ close anchor"
+    for rel_href in zoom_links:
+        link_target = (gallery_html.parent / rel_href).resolve()
+        assert link_target.exists(), f"Missing full-size gallery link target: {link_target}"
 

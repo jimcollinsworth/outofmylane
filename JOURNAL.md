@@ -409,3 +409,20 @@ Chronological record of milestones, architectural decisions, user steering, and 
    - Added `content-visibility: auto`, `@media (hover: hover) and (pointer: fine)` scale, `@media (prefers-reduced-motion: reduce)`, and `:target` lightbox rules with `44px` nav links and `#contrast-toggle` compatibility.
 5. Expanded `tests/test_pelican_e2e.py::test_gallery_dir_images_rendered_and_exist` to assert WebP `srcset` files on disk, hero `fetchpriority="high"` + dimensions, and `:target` lightbox markup.
 6. Verified clean build (`19.81s`), incremental build (`0.25s`), `pytest` (`35 passed in 7.88s`), and viewport-only composite contact sheet (`index.html`, gallery grid at `390x844`/`1180x820`/`1920x1080`, and `#photo-1` lightbox).
+
+
+---
+
+## 2026-12-30 — Drop `:target` Lightbox in Favor of Direct Full-Size Image Links (`v0.8.11.01`)
+
+> [!NOTE] User Instructions & Guidance:
+> - "photos are duplicated at the end of the page, lets drop the lightbox, but just have a simple click on photo to zoom full screen"
+
+### Problem & Diagnosis
+- The `:target` lightbox emitted a second copy of every gallery `<img>` in `<div class="css-lightbox">` at the end of the page; when the browser served a cached `style.css` without `.css-lightbox { display: none; }`, those duplicate photos appeared below the gallery grid.
+
+### Solution & Standard Procedure
+1. Removed the `.css-lightbox` loop from `themes/lakefront/templates/gallery.html` and pointed each `.gallery-zoom-link` directly to `{{ SITEURL }}/{{ img.url }}` so clicking opens the `1400px` image full-screen with zero duplicate DOM.
+2. Removed all `.css-lightbox` / `.lightbox-*` rules from `themes/lakefront/static/css/style.css` and dropped unused `webp_full` metadata from `pelicanconf.py`.
+3. Updated `tests/test_pelican_e2e.py` to assert `class="css-lightbox"` is absent and every `.gallery-zoom-link` points to an existing generated image file.
+4. Bumped version to `0.8.11.01` in `pyproject.toml` and `pelicanconf.py`, rebuilt in `0.76s`, verified `35 passed`, and recaptured the 3×2 viewport contact sheet.

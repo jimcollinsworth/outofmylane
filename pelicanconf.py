@@ -2,7 +2,7 @@
 pelicanconf.py — Pelican Static Site Generator Configuration
 for out of my lane (outofmylane)
 Author: Jim Collinsworth & LLM-Gemini3.8, LLM-Argon, LLM-Hydrogen, LLM-Carbon, LLM-Neon
-Version: 0.8.11
+Version: 0.8.11.01
 """
 
 from pathlib import Path
@@ -449,7 +449,6 @@ def collect_gallery_images(generator):
             items.append({
                 'url': web_rel,
                 'webp_variants': webp_variants,
-                'webp_full': webp_variants[-1]['url'] if webp_variants else web_rel,
                 'alt': f"{art.title} — {caption}",
                 'caption': caption,
                 'width': rw,
