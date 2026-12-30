@@ -53,7 +53,7 @@ Author: Jim Collinsworth, LLM-Hydrogen
   {% if article.category or article.tags %}
   <footer class="post-footer">
     {% if article.category %}
-    <span class="post-lane-tag">Lane: <a href="{{ SITEURL }}/lanes/{{ article.category.slug }}.html">{{ article.category.name }}</a></span>
+    <span class="post-lane-tag">Lane: <a href="{{ SITEURL }}/{{ article.category.url }}">{{ article.category.name }}</a></span>
     {% endif %}
     {% if article.tags %}
     <span class="post-tags-list">
