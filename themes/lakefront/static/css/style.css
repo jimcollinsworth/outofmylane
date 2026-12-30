@@ -3565,36 +3565,88 @@ li .category-badge {
 
 body:has(#contrast-toggle:checked) .gallery-lead-figure img,
 body:has(#contrast-toggle:checked) .gallery-entries img,
-body:has(#contrast-toggle:checked) .gallery-card-img {
+body:has(#contrast-toggle:checked) .gallery-card-img,
+body:has(#contrast-toggle:checked) .lightbox-img {
   display: none;
 }
 
 .gallery-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 1rem;
+  gap: clamp(0.75rem, 2vw, 1.25rem);
   margin-top: 1.5rem;
 }
 
-.gallery-card {
+.gallery-content .gallery-card {
+  max-width: none;
   margin: 0;
   padding: 0.6rem;
   background: var(--bg-subtle);
   border-radius: 6px;
   text-align: center;
+  display: flex;
+  flex-direction: column;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 300px;
 }
 
-.gallery-card-img {
+.gallery-zoom-link {
+  display: block;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: 4px;
+  cursor: zoom-in;
+}
+
+.gallery-zoom-link picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.gallery-content .gallery-card-img {
   display: block;
   width: 100%;
   height: auto;
   border-radius: 4px;
+  border: none;
+  box-shadow: none;
+  transition: transform 0.35s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .gallery-content .gallery-card:hover .gallery-card-img {
+    transform: scale(1.03);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gallery-content .gallery-card-img {
+    transition: none;
+  }
 }
 
 @media (min-width: 640px) {
   .gallery-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    align-items: start;
+    grid-auto-rows: 260px;
+    grid-auto-flow: dense;
+    align-items: stretch;
+  }
+
+  .gallery-content .gallery-card.is-portrait {
+    grid-row: span 2;
+  }
+
+  .gallery-content .gallery-card.is-pano {
+    grid-column: span 2;
+  }
+
+  .gallery-content .gallery-card-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
   }
 }
 
@@ -3602,6 +3654,97 @@ body:has(#contrast-toggle:checked) .gallery-card-img {
   .gallery-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
+}
+
+/* Zero-JS :target Lightbox */
+.css-lightbox {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(0.5rem, 3vw, 2rem);
+}
+
+.css-lightbox:target {
+  display: flex;
+}
+
+.lightbox-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(10, 12, 16, 0.92);
+  cursor: zoom-out;
+}
+
+.gallery-content .lightbox-content {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  max-width: min(94vw, 1400px);
+  max-height: 92vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.gallery-content .lightbox-content picture {
+  display: flex;
+  justify-content: center;
+  max-width: 100%;
+}
+
+.gallery-content .lightbox-img {
+  display: block;
+  max-width: 100%;
+  max-height: 80vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 4px;
+  border: none;
+  box-shadow: none;
+}
+
+.gallery-content .lightbox-bar {
+  width: 100%;
+  margin-top: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  padding-top: 0.75rem;
+  color: #e5e7eb;
+  font-size: 0.9rem;
+  text-align: left;
+}
+
+.lightbox-nav {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.lightbox-nav a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 0.75rem;
+  color: #e5e7eb;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 4px;
+  text-decoration: none;
+}
+
+.lightbox-nav a:hover,
+.lightbox-nav a:focus-visible {
+  background: rgba(255, 255, 255, 0.24);
+  outline: 2px solid #e5e7eb;
+  outline-offset: 2px;
 }
 
 /* 404 Error page */

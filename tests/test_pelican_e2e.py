@@ -123,3 +123,29 @@ def test_gallery_dir_images_rendered_and_exist():
         target = (gallery_html.parent / rel_src).resolve()
         assert target.exists(), f"Missing generated gallery derivative: {target}"
 
+    # Verify responsive WebP srcset derivatives exist on disk
+    srcsets = re.findall(r'<source\s+type="image/webp"\s+srcset="([^"]+)"', html)
+    assert len(srcsets) >= expected_count, (
+        f"Expected at least {expected_count} WebP <source> elements, found {len(srcsets)}"
+    )
+    for srcset in srcsets:
+        for entry in srcset.split(","):
+            rel_webp = entry.strip().split()[0]
+            webp_target = (gallery_html.parent / rel_webp).resolve()
+            assert webp_target.exists(), f"Missing generated WebP derivative: {webp_target}"
+
+    # Verify hero image uses fetchpriority="high", explicit dimensions, and no lazy loading
+    hero_match = re.search(r'<img[^>]+class="single-photo-img"[^>]*>', html)
+    assert hero_match, "Gallery hero image not found"
+    hero_tag = hero_match.group(0)
+    assert 'fetchpriority="high"' in hero_tag, "Gallery hero image must set fetchpriority=\"high\""
+    assert 'loading="lazy"' not in hero_tag, "Gallery hero image must not use loading=\"lazy\""
+    assert 'width="' in hero_tag and 'height="' in hero_tag, "Gallery hero image must include width and height"
+
+    # Verify zero-JS :target lightboxes exist for every photo
+    lightbox_ids = re.findall(r'id="(photo-\d+)"\s+class="css-lightbox"', html)
+    assert len(lightbox_ids) == expected_count, (
+        f"Expected {expected_count} :target lightboxes, found {len(lightbox_ids)}"
+    )
+    assert 'href="#_"' in html, "Lightbox must provide #_ close anchor"
+

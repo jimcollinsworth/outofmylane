@@ -379,3 +379,33 @@ Chronological record of milestones, architectural decisions, user steering, and 
 2. Added `*.ARW`/`*.RAW`/`*.DNG` to `IGNORE_FILES` in `pelicanconf.py` and implemented `collect_gallery_images` (`signals.article_generator_finalized`) + `write_gallery_web_derivatives` (`signals.finalized`) using Pillow (`ImageOps.exif_transpose`, `<= 1400px` max edge, JPEG quality 82) into `output/media/gallery-web/`.
 3. Updated `themes/lakefront/templates/gallery.html` and `themes/lakefront/static/css/style.css` to render `article.gallery_images` in a responsive 1/2/3-column `.gallery-grid` with explicit `width`/`height` attributes and `#contrast-toggle` image hiding.
 4. With explicit user permission, updated `jim-blog/posts/galleries/photos-chicago-sunrises.md` to `template: gallery` and `gallery_dir: media/blog-chicago-sunrises` while preserving `photo_url: media/images/sky-clouds.jpg` and all human prose verbatim; added `gallery_dir:` to `.obsidian/templates/photo-gallery.md`.
+
+
+---
+
+## 2026-12-30 — Gallery Responsive WebP, Option A Adaptive Grid & Zero-JS `:target` Lightbox (`v0.8.11`)
+
+> [!NOTE] User Instructions & Guidance:
+> - "lets clean up the gallery some, what do you think about this" (shared 5-part zero-JS HTML/CSS gallery proposal: responsive `srcset`/`<picture>`, adaptive grid, `:target` lightbox, `:has()` year filter, and `content-visibility`/hover rules)
+> - "lets do option A, quick win and bandwidth (with update check). interactiity do the target but no year filter"
+
+### Problem & Diagnosis
+- Gallery cards in `themes/lakefront/templates/gallery.html` served a single `1400px` JPEG to all viewports, re-encoded all derivatives on every Pelican build without an mtime check, used `loading="lazy"` without `width`/`height` on hero images, left vertical row gaps on mixed-aspect photos, and had no full-size lightbox view.
+- During visual verification, `.post-content figure`, `.post-content figure img`, and `.post-content figure figcaption` in `themes/lakefront/static/css/style.css` (lines 1683–1703) overrode `.gallery-card`, `.gallery-card-img`, `.lightbox-content`, `.lightbox-img`, and `.lightbox-bar` due to higher selector specificity.
+
+### Solution & Standard Procedure
+1. Created branch `feature/gallery-cleanup` and bumped version to `0.8.11` in `pyproject.toml` and `pelicanconf.py`.
+2. Updated `pelicanconf.py`:
+   - Added `_read_oriented_size` to attach `lead_image_width` and `lead_image_height` on articles with local `photo_url` / `featured_image`.
+   - Extended `collect_gallery_images` and `write_gallery_web_derivatives` to emit `480w`/`900w`/`1400w` `.webp` variants (deduplicated by pixel width) plus the `1400px` `.jpg` fallback, skipping any derivative whose `mtime >= src_path.stat().st_mtime`.
+   - Added `is_portrait` (`rh > rw`) and `is_pano` (`rw / rh > 1.7`) flags to each gallery item.
+3. Updated `themes/lakefront/templates/gallery.html` and `themes/lakefront/templates/photo.html`:
+   - Removed `loading="lazy"` on hero `.single-photo-img` and added `fetchpriority="high"`, `decoding="async"`, and explicit `width`/`height`.
+   - Wrapped gallery cards in `<a href="#photo-N" class="gallery-zoom-link"><picture>...</picture></a>` with `sizes="(max-width: 640px) 100vw, (max-width: 1080px) 50vw, 33vw"`.
+   - Emitted zero-JS `:target` `.css-lightbox` dialogs outside `.gallery-grid` with `#_` close anchors and wrap-around prev/next links.
+4. Updated `themes/lakefront/static/css/style.css`:
+   - Qualified `.gallery-content` selectors to override `.post-content figure` defaults.
+   - Configured Option A dense grid (`>= 640px`: `grid-auto-rows: 260px`, `grid-auto-flow: dense`, `.is-portrait` `grid-row: span 2`, `.is-pano` `grid-column: span 2`, `object-fit: cover`).
+   - Added `content-visibility: auto`, `@media (hover: hover) and (pointer: fine)` scale, `@media (prefers-reduced-motion: reduce)`, and `:target` lightbox rules with `44px` nav links and `#contrast-toggle` compatibility.
+5. Expanded `tests/test_pelican_e2e.py::test_gallery_dir_images_rendered_and_exist` to assert WebP `srcset` files on disk, hero `fetchpriority="high"` + dimensions, and `:target` lightbox markup.
+6. Verified clean build (`19.81s`), incremental build (`0.25s`), `pytest` (`35 passed in 7.88s`), and viewport-only composite contact sheet (`index.html`, gallery grid at `390x844`/`1180x820`/`1920x1080`, and `#photo-1` lightbox).

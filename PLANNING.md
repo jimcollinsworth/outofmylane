@@ -153,6 +153,14 @@ Active backlog and task tracking for `outofmylane`.
 - [x] Add `gallery_dir:` to `.obsidian/templates/photo-gallery.md`
 - [x] Run Pelican build (`19.85s`), `pytest` (`35 passed in 22.40s`), and capture `full_page=False` 3×2 viewport contact sheet (`index.html` + `posts/photos-chicago-sunrises.html`)
 
+## Active Sprint: Gallery Responsive WebP, Adaptive Grid & Zero-JS Lightbox (v0.8.11)
+
+- [x] Emit `480w`/`900w`/`1400w` WebP derivatives alongside `1400px` JPEG fallback in `pelicanconf.py` with mtime skip check (`0.25s` incremental rebuilds)
+- [x] Attach EXIF-oriented `lead_image_width`/`lead_image_height`, `is_portrait`, and `is_pano` metadata in `pelicanconf.py`
+- [x] Update `gallery.html` and `photo.html`: hero `fetchpriority="high"` + explicit `width`/`height` (removed `loading="lazy"`), `<picture>` WebP `srcset` matching `640px`/`1080px` breakpoints, and `:target` lightbox dialogs with wrap-around prev/close/next links
+- [x] Update `style.css`: Option A dense grid (`grid-auto-rows: 260px`, `.is-portrait` `grid-row: span 2`, `.is-pano` `grid-column: span 2`), `content-visibility: auto`, `@media (hover: hover) and (pointer: fine)` scale, `prefers-reduced-motion`, and `:target` lightbox with `44px` nav targets
+- [x] Expand `tests/test_pelican_e2e.py`, verify `35 passed in 7.88s`, and capture viewport-only composite contact sheet (`index.html`, gallery grid, and `#photo-1` lightbox)
+
 ---
 
 ## Near-Term Backlog

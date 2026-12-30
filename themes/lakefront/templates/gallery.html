@@ -33,7 +33,7 @@ Author: Jim Collinsworth, LLM-Neon
   <div class="post-content gallery-content">
     {% if article.photo_url or article.featured_image %}
     <figure class="single-photo-figure gallery-lead-figure">
-      <img src="{{ SITEURL }}/{{ article.photo_url or article.featured_image }}" alt="{{ article.title }}" loading="lazy" class="single-photo-img">
+      <img src="{{ SITEURL }}/{{ article.photo_url or article.featured_image }}" alt="{{ article.title }}"{% if article.lead_image_width and article.lead_image_height %} width="{{ article.lead_image_width }}" height="{{ article.lead_image_height }}"{% endif %} fetchpriority="high" decoding="async" class="single-photo-img">
       {% if article.caption %}
       <figcaption class="photo-caption">{{ article.caption }}</figcaption>
       {% endif %}
@@ -45,14 +45,45 @@ Author: Jim Collinsworth, LLM-Neon
     {% if article.gallery_images %}
     <section class="gallery-grid" aria-label="{{ article.title }} photos">
       {% for img in article.gallery_images %}
-      <figure class="gallery-card">
-        <img src="{{ SITEURL }}/{{ img.url }}" alt="{{ img.alt }}" width="{{ img.width }}" height="{{ img.height }}" loading="lazy" class="gallery-card-img">
+      <figure class="gallery-card{% if img.is_portrait %} is-portrait{% elif img.is_pano %} is-pano{% endif %}">
+        <a href="#photo-{{ loop.index }}" class="gallery-zoom-link" aria-label="View full size: {{ img.caption or img.alt }}">
+          <picture>
+            {% if img.webp_variants %}
+            <source type="image/webp" srcset="{% for v in img.webp_variants %}{{ SITEURL }}/{{ v.url }} {{ v.width }}w{% if not loop.last %}, {% endif %}{% endfor %}" sizes="(max-width: 640px) 100vw, (max-width: 1080px) 50vw, 33vw">
+            {% endif %}
+            <img src="{{ SITEURL }}/{{ img.url }}" alt="{{ img.alt }}" width="{{ img.width }}" height="{{ img.height }}" loading="lazy" decoding="async" class="gallery-card-img">
+          </picture>
+        </a>
         {% if img.caption %}
         <figcaption class="photo-caption">{{ img.caption }}</figcaption>
         {% endif %}
       </figure>
       {% endfor %}
     </section>
+    {% set total_photos = article.gallery_images|length %}
+    {% for img in article.gallery_images %}
+    {% set prev_idx = total_photos if loop.first else loop.index - 1 %}
+    {% set next_idx = 1 if loop.last else loop.index + 1 %}
+    <div id="photo-{{ loop.index }}" class="css-lightbox" role="dialog" aria-modal="true" aria-label="{{ img.caption or img.alt }} full view">
+      <a href="#_" class="lightbox-backdrop" aria-label="Close photo"></a>
+      <figure class="lightbox-content">
+        <picture>
+          {% if img.webp_full %}
+          <source type="image/webp" srcset="{{ SITEURL }}/{{ img.webp_full }}">
+          {% endif %}
+          <img src="{{ SITEURL }}/{{ img.url }}" alt="{{ img.alt }}" width="{{ img.width }}" height="{{ img.height }}" loading="lazy" decoding="async" class="lightbox-img">
+        </picture>
+        <figcaption class="lightbox-bar">
+          <span class="lightbox-caption">{{ img.caption or img.alt }} ({{ loop.index }}/{{ total_photos }})</span>
+          <nav class="lightbox-nav" aria-label="Photo navigation">
+            <a href="#photo-{{ prev_idx }}" aria-label="Previous photo">&larr; prev</a>
+            <a href="#_" aria-label="Close photo">&times; close</a>
+            <a href="#photo-{{ next_idx }}" aria-label="Next photo">next &rarr;</a>
+          </nav>
+        </figcaption>
+      </figure>
+    </div>
+    {% endfor %}
     {% endif %}
   </div>
 

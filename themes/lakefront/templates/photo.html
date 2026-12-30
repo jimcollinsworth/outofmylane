@@ -26,7 +26,7 @@
   <div class="post-content photo-content">
     {% if article.photo_url or article.featured_image %}
     <figure class="single-photo-figure">
-      <img src="{{ SITEURL }}/{{ article.photo_url or article.featured_image }}" alt="{{ article.title }}" loading="lazy" class="single-photo-img">
+      <img src="{{ SITEURL }}/{{ article.photo_url or article.featured_image }}" alt="{{ article.title }}"{% if article.lead_image_width and article.lead_image_height %} width="{{ article.lead_image_width }}" height="{{ article.lead_image_height }}"{% endif %} fetchpriority="high" decoding="async" class="single-photo-img">
       {% if article.caption %}
       <figcaption class="photo-caption">{{ article.caption }}</figcaption>
       {% endif %}

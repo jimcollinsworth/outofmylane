@@ -2,7 +2,7 @@
 pelicanconf.py — Pelican Static Site Generator Configuration
 for out of my lane (outofmylane)
 Author: Jim Collinsworth & LLM-Gemini3.8, LLM-Argon, LLM-Hydrogen, LLM-Carbon, LLM-Neon
-Version: 0.8.10
+Version: 0.8.11
 """
 
 from pathlib import Path
@@ -340,7 +340,8 @@ signals.content_object_init.connect(route_projects_to_root)
 
 GALLERY_IMAGE_EXTENSIONS = {'.jpg', '.jpeg', '.png', '.webp', '.gif'}
 GALLERY_MAX_EDGE = 1400
-_GALLERY_RESIZE_TASKS: list[tuple[Path, str]] = []
+GALLERY_WEBP_EDGES = (480, 900, 1400)
+_GALLERY_RESIZE_TASKS: dict[Path, list[tuple[str, int, str]]] = {}
 
 
 def _extract_photo_caption(img_path: Path, im: Image.Image) -> str:
@@ -367,15 +368,35 @@ def _compute_resized_dims(width: int, height: int, max_edge: int) -> tuple[int, 
     return max(1, round(width * scale)), max(1, round(height * scale))
 
 
+def _read_oriented_size(img_path: Path) -> tuple[int, int] | None:
+    """Return EXIF-oriented (width, height) for a local image file, or None."""
+    try:
+        with Image.open(img_path) as im:
+            orientation = im.getexif().get(274, 1)
+            w, h = im.size
+            if orientation in (5, 6, 7, 8):
+                w, h = h, w
+            return w, h
+    except Exception:
+        return None
+
+
 def collect_gallery_images(generator):
     """
-    Discover browser-displayable images from article `gallery_dir` frontmatter
-    and schedule Pillow web-sized JPEG derivatives for `signals.finalized`.
+    Discover browser-displayable images from article `gallery_dir` frontmatter,
+    attach lead-image dimensions for hero images, and schedule Pillow WebP/JPEG
+    derivatives for `signals.finalized`.
     """
     content_path = Path(generator.settings.get('PATH', 'jim-blog'))
     _GALLERY_RESIZE_TASKS.clear()
 
     for art in getattr(generator, 'articles', []):
+        lead_raw = str(art.metadata.get('photo_url') or art.metadata.get('featured_image') or '').strip().lstrip('/')
+        if lead_raw and not lead_raw.startswith(('http://', 'https://')):
+            lead_dims = _read_oriented_size(content_path / lead_raw)
+            if lead_dims:
+                art.lead_image_width, art.lead_image_height = lead_dims
+
         gallery_dir_raw = str(art.metadata.get('gallery_dir', '')).strip().strip('/')
         if not gallery_dir_raw:
             art.gallery_images = []
@@ -408,31 +429,74 @@ def collect_gallery_images(generator):
             except Exception:
                 continue
 
-            _GALLERY_RESIZE_TASKS.append((img_path, web_rel))
+            tasks = _GALLERY_RESIZE_TASKS.setdefault(img_path, [])
+            tasks.append((web_rel, GALLERY_MAX_EDGE, 'JPEG'))
+
+            webp_variants: list[dict[str, object]] = []
+            seen_widths: set[int] = set()
+            for edge in GALLERY_WEBP_EDGES:
+                vw, _vh = _compute_resized_dims(w, h, edge)
+                if vw in seen_widths:
+                    continue
+                seen_widths.add(vw)
+                webp_rel = f"media/gallery-web/{rel_subdir}/{img_path.stem}-{vw}w.webp"
+                tasks.append((webp_rel, edge, 'WEBP'))
+                webp_variants.append({'url': webp_rel, 'width': vw})
+
+            is_portrait = rh > rw
+            is_pano = (rw / rh) > 1.7 if rh > 0 else False
+
             items.append({
                 'url': web_rel,
+                'webp_variants': webp_variants,
+                'webp_full': webp_variants[-1]['url'] if webp_variants else web_rel,
                 'alt': f"{art.title} — {caption}",
                 'caption': caption,
                 'width': rw,
                 'height': rh,
+                'is_portrait': is_portrait,
+                'is_pano': is_pano,
             })
 
         art.gallery_images = items
 
 
 def write_gallery_web_derivatives(pelican_obj):
-    """Emit EXIF-transposed, web-sized JPEG derivatives into OUTPUT_PATH."""
+    """Emit EXIF-transposed WebP and JPEG derivatives into OUTPUT_PATH, skipping up-to-date files."""
     output_path = Path(pelican_obj.settings.get('OUTPUT_PATH', 'output'))
-    for src_path, web_rel in _GALLERY_RESIZE_TASKS:
-        dst_path = output_path / web_rel
-        dst_path.parent.mkdir(parents=True, exist_ok=True)
+    for src_path, targets in _GALLERY_RESIZE_TASKS.items():
+        try:
+            src_mtime = src_path.stat().st_mtime
+        except OSError:
+            continue
+
+        stale_targets = []
+        for web_rel, max_edge, fmt in targets:
+            dst_path = output_path / web_rel
+            if dst_path.exists():
+                try:
+                    if dst_path.stat().st_mtime >= src_mtime:
+                        continue
+                except OSError:
+                    pass
+            stale_targets.append((dst_path, max_edge, fmt))
+
+        if not stale_targets:
+            continue
+
         try:
             with Image.open(src_path) as im:
-                im = ImageOps.exif_transpose(im)
-                if im.mode not in ('RGB', 'L'):
-                    im = im.convert('RGB')
-                im.thumbnail((GALLERY_MAX_EDGE, GALLERY_MAX_EDGE), Image.Resampling.LANCZOS)
-                im.save(dst_path, format='JPEG', quality=82, optimize=True)
+                base_im = ImageOps.exif_transpose(im)
+                if base_im.mode not in ('RGB', 'L'):
+                    base_im = base_im.convert('RGB')
+                for dst_path, max_edge, fmt in stale_targets:
+                    dst_path.parent.mkdir(parents=True, exist_ok=True)
+                    variant = base_im.copy()
+                    variant.thumbnail((max_edge, max_edge), Image.Resampling.LANCZOS)
+                    if fmt == 'WEBP':
+                        variant.save(dst_path, format='WEBP', quality=80, method=4)
+                    else:
+                        variant.save(dst_path, format='JPEG', quality=82, optimize=True)
         except Exception:
             continue
 
