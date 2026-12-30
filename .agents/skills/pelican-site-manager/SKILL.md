@@ -67,3 +67,12 @@ uv run --no-sync pytest -v                                        # Run all 31 T
 1. **Branching**: Develop on `feature/*` or `bug/*`; merge and push `main` (`jimcollinsworth/outofmylane`, serving `https://jimcollinsworth.com/`) **only** when explicitly instructed by Jim.
 2. **Versioning**: Increment version in `pyproject.toml` and `pelicanconf.py` on every commit set, and update `PLANNING.md` and `JOURNAL.md`.
 3. **Visual Verification**: For UI/layout edits, capture **viewport-only (`full_page=False`)** Playwright screenshots across 3+ viewport variations (e.g., `390x844`, `844x390` / `1180x820`, `1920x1080`) for 2 pages, framed with browser headers (`object-fit: contain`) on a composite contact sheet before merging to `main`.
+
+
+---
+
+## 4. Durable CSS & Build Patterns (`/learn`)
+
+- **Automatic CSS Cache-Busting (`CSS_VERSION`)**: `pelicanconf.py` computes an 8-character SHA-256 hash of `themes/lakefront/static/css/style.css` (`Path(__file__).resolve().parent / THEME / ...`) and `base.html` links `theme/css/style.css?v={{ CSS_VERSION }}` so Chrome and GitHub Pages never serve stale cached CSS alongside updated HTML.
+- **Selector Specificity in `style.css`**: `.post-content figure` (`max-width: 640px`), `.post-content figure img` (`height: auto`), and `article p` (`max-width: 76ch`) have higher specificity than bare class selectors; qualify gallery/layout overrides under `.gallery-content` or `.gallery-body`.
+- **High-Contrast Mode (`#contrast-toggle:checked`) & `.sr-only` Toggles**: `style.css` reveals `.sr-only` elements in assistive high-contrast mode (`body:has(#contrast-toggle:checked) .sr-only:not(.mode-toggle-input)...`). Any new `.sr-only` `<input>` toggle added to templates must be excluded with `:not(.<class>)` and hidden under `#contrast-toggle:checked`.

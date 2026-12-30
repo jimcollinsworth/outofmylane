@@ -2977,7 +2977,7 @@ body:has(#contrast-toggle:checked) a[target="_blank"]::after {
 }
 
 /* Reveal Screen Reader context visually for editorial content, but keep button labels inside controls clean */
-body:has(#contrast-toggle:checked) .sr-only:not(.mode-toggle-input):not(.control-btn .sr-only) {
+body:has(#contrast-toggle:checked) .sr-only:not(.mode-toggle-input):not(.gallery-zoom-toggle):not(.control-btn .sr-only) {
   position: static !important;
   width: auto !important;
   height: auto !important;
@@ -3578,8 +3578,10 @@ li .category-badge {
 
 body:has(#contrast-toggle:checked) .gallery-lead-figure img,
 body:has(#contrast-toggle:checked) .gallery-entries img,
-body:has(#contrast-toggle:checked) .gallery-card-img {
-  display: none;
+body:has(#contrast-toggle:checked) .gallery-card-img,
+body:has(#contrast-toggle:checked) .gallery-zoom-toggle,
+body:has(#contrast-toggle:checked) .gallery-zoom-label {
+  display: none !important;
 }
 
 .gallery-grid {
@@ -3696,6 +3698,23 @@ body:has(#contrast-toggle:checked) .gallery-card-img {
   padding: clamp(0.5rem, 3vw, 2rem);
   border-radius: 0;
   cursor: zoom-out;
+}
+
+.gallery-zoom-toggle:checked + .gallery-zoom-label::after {
+  content: "\00d7";
+  position: fixed;
+  top: 1rem;
+  right: 1.25rem;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #e5e7eb;
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 50%;
+  font-size: 1.5rem;
+  line-height: 1;
 }
 
 .gallery-zoom-toggle:checked + .gallery-zoom-label picture {

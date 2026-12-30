@@ -464,3 +464,17 @@ Chronological record of milestones, architectural decisions, user steering, and 
 1. Computed an 8-character SHA-256 `CSS_VERSION` of `themes/lakefront/static/css/style.css` in `pelicanconf.py` and updated `themes/lakefront/templates/base.html` to load `{{ SITEURL }}/theme/css/style.css?v={{ CSS_VERSION }}`.
 2. Added `sr-only` alongside `gallery-zoom-toggle` in `themes/lakefront/templates/gallery.html`.
 3. Bumped version to `0.8.11.03` in `pyproject.toml` and `pelicanconf.py`, rebuilt Pelican, and verified all 35 `pytest` checks.
+
+
+---
+
+## 2026-12-30 — Pre-Merge Code Review Fixes, `/learn` & Merge to `main` (`v0.8.11.04`)
+
+> [!NOTE] User Instructions & Guidance:
+> - "ok now we got it, do all the merging /learn /requesting-code-review"
+
+### Review Findings & Fixes
+1. **Critical (`#contrast-toggle:checked` regression)**: Excluded `.gallery-zoom-toggle` from the assistive `.sr-only` reveal selector in `themes/lakefront/static/css/style.css` and hid `.gallery-zoom-toggle`/`.gallery-zoom-label` under `#contrast-toggle:checked` so high-contrast mode cannot expose raw checkboxes or open an empty overlay.
+2. **Important (`sizes` & test coverage)**: Added conditional `sizes` for `.is-pano` (`(max-width: 1080px) 100vw, 66vw`) and raised desktop card `sizes` to `50vw` in `themes/lakefront/templates/gallery.html` so 1x desktop full-screen zoom uses `900w`+ WebP; added a `style.css?v=<8-hex>` assertion in `tests/test_pelican_e2e.py`.
+3. **Minor**: Resolved `_STYLE_CSS_PATH` relative to `Path(__file__).resolve().parent` in `pelicanconf.py` and added a `44px` `×` close indicator (`::after`) on `.gallery-zoom-toggle:checked + .gallery-zoom-label`.
+4. **`/learn`**: Recorded the `CSS_VERSION` cache-buster, `.post-content figure` / `article p` specificity, and `#contrast-toggle:checked` `.sr-only` exclusion patterns in `.agents/skills/pelican-site-manager/SKILL.md`.

@@ -2,7 +2,7 @@
 pelicanconf.py — Pelican Static Site Generator Configuration
 for out of my lane (outofmylane)
 Author: Jim Collinsworth & LLM-Gemini3.8, LLM-Argon, LLM-Hydrogen, LLM-Carbon, LLM-Neon
-Version: 0.8.11.03
+Version: 0.8.11.04
 """
 
 import hashlib
@@ -69,7 +69,7 @@ AUTHOR_SAVE_AS = ''
 
 # Custom Theme
 THEME = 'themes/lakefront'
-_STYLE_CSS_PATH = Path(THEME) / 'static' / 'css' / 'style.css'
+_STYLE_CSS_PATH = Path(__file__).resolve().parent / THEME / 'static' / 'css' / 'style.css'
 CSS_VERSION = hashlib.sha256(_STYLE_CSS_PATH.read_bytes()).hexdigest()[:8] if _STYLE_CSS_PATH.is_file() else '1'
 
 # Feed generation disabled for development

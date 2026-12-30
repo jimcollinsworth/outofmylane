@@ -143,6 +143,11 @@ def test_gallery_dir_images_rendered_and_exist():
     assert 'loading="lazy"' not in hero_tag, "Gallery hero image must not use loading=\"lazy\""
     assert 'width="' in hero_tag and 'height="' in hero_tag, "Gallery hero image must include width and height"
 
+    # Verify stylesheet cache-busting query string is rendered
+    assert re.search(r'theme/css/style\.css\?v=[0-9a-f]{8}', html), (
+        "Built HTML must include 8-char SHA-256 CSS_VERSION cache-buster on style.css"
+    )
+
     # Verify no duplicate lightbox DOM, no date captions in grid, and in-place checkbox zoom toggles
     assert 'class="css-lightbox"' not in html, "Gallery must not emit duplicate lightbox DOM"
     grid_match = re.search(r'<section class="gallery-grid"[^>]*>(.*?)</section>', html, re.S)

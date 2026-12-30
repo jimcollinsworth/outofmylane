@@ -50,7 +50,7 @@ Author: Jim Collinsworth, LLM-Neon
         <label for="zoom-{{ loop.index }}" class="gallery-zoom-label">
           <picture>
             {% if img.webp_variants %}
-            <source type="image/webp" srcset="{% for v in img.webp_variants %}{{ SITEURL }}/{{ v.url }} {{ v.width }}w{% if not loop.last %}, {% endif %}{% endfor %}" sizes="(max-width: 640px) 100vw, (max-width: 1080px) 50vw, 33vw">
+            <source type="image/webp" srcset="{% for v in img.webp_variants %}{{ SITEURL }}/{{ v.url }} {{ v.width }}w{% if not loop.last %}, {% endif %}{% endfor %}" sizes="{% if img.is_pano %}(max-width: 1080px) 100vw, 66vw{% else %}(max-width: 640px) 100vw, (max-width: 1080px) 60vw, 50vw{% endif %}">
             {% endif %}
             <img src="{{ SITEURL }}/{{ img.url }}" alt="{{ img.alt }}" width="{{ img.width }}" height="{{ img.height }}" loading="lazy" decoding="async" class="gallery-card-img">
           </picture>
