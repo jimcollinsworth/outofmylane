@@ -162,6 +162,14 @@ Active backlog and task tracking for `outofmylane`.
 - [x] Add automatic SHA-256 `CSS_VERSION` query parameter (`style.css?v={{ CSS_VERSION }}`) in `pelicanconf.py` + `base.html` to prevent stale browser-cached CSS (`v0.8.11.03`)
 - [x] Expand `tests/test_pelican_e2e.py`, verify `35 passed` + Playwright click-to-open/click-to-close zoom toggle, and capture viewport-only composite contact sheet (`index.html`, gallery hero/text, gallery grid, and full-screen zoom)
 
+## Active Sprint: Standard Pelican Categories Loader (`v0.8.12`)
+
+- [x] Create `feature/standard-categories` branch and verify merge status of all local/remote branches
+- [x] Point `pelicanconf.py` category loader to `jim-blog/categories/`, switch to standard Pelican `CATEGORY_URL = 'category/{slug}.html'` and `CATEGORIES_URL = 'categories.html'`, and remove custom lane whitelist/featured-lane metadata hooks
+- [x] Update Lakefront templates (`category.html`, `article.html`, `chat.html`, `gallery.html`, `idea.html`, `link.html`, `photo.html`, `project.html`, `read.html`, `wip.html`) to use `{{ SITEURL }}/{{ article.category.url }}` and `{{ SITEURL }}/{{ CATEGORIES_URL }}`
+- [x] Update `tests/test_pelican_e2e.py` and `tests/test_playwright_responsive.py` for `categories.html` and `output/category/`
+- [x] Bump version to `0.8.12` in `pyproject.toml` and `pelicanconf.py`, rebuild (`21.60s`), and verify `37 passed in 8.19s`
+
 ---
 
 ## Near-Term Backlog

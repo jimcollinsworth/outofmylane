@@ -2,7 +2,7 @@
 pelicanconf.py — Pelican Static Site Generator Configuration
 for out of my lane (outofmylane)
 Author: Jim Collinsworth & LLM-Gemini3.8, LLM-Argon, LLM-Hydrogen, LLM-Carbon, LLM-Neon
-Version: 0.8.11.06
+Version: 0.8.12
 """
 
 import hashlib
@@ -48,13 +48,13 @@ PAGE_SAVE_AS = '{slug}.html'
 PAGE_HIDDEN_SAVE_AS = ''
 INDEX_SAVE_AS = 'index.html'
 
-# Category renamed to Lanes throughout the site
+# Standard Pelican categories (landing pages in jim-blog/categories/)
 USE_FOLDER_AS_CATEGORY = False
 DEFAULT_CATEGORY = ''
-CATEGORY_URL = 'lanes/{slug}.html'
-CATEGORY_SAVE_AS = 'lanes/{slug}.html'
-CATEGORIES_URL = 'lanes.html'
-CATEGORIES_SAVE_AS = 'lanes.html'
+CATEGORY_URL = 'category/{slug}.html'
+CATEGORY_SAVE_AS = 'category/{slug}.html'
+CATEGORIES_URL = 'categories.html'
+CATEGORIES_SAVE_AS = 'categories.html'
 
 # Tags for provenance and topics
 TAG_URL = 'tags/{slug}.html'
@@ -105,28 +105,29 @@ PLUGINS = [
     "obsidian",
 ]
 
-def merge_lane_and_tag_metadata(generator):
+def load_category_and_tag_metadata(generator):
     """
-    Merge Markdown prose and YAML frontmatter from jim-blog/lanes/<lane>.md
-    and jim-blog/tags/<tag>.md into Pelican Category and Tag objects.
-    Lanes are strictly defined by files present in jim-blog/lanes/.
-    Zero phantom or starter categories are injected.
+    Load Markdown prose and YAML frontmatter from jim-blog/categories/<slug>.md
+    and jim-blog/tags/<slug>.md into standard Pelican Category and Tag objects.
     """
     content_path = Path(generator.settings.get('PATH', 'jim-blog'))
-    lanes_dir = content_path / 'lanes'
-    if not lanes_dir.exists():
-        lanes_dir = content_path / 'categories'
+    categories_dir = content_path / 'categories'
     tags_dir = content_path / 'tags'
 
-    # Build category lookup from current generator categories
-    cat_dict = {}
-    for cat, arts in generator.categories:
-        cat_dict[cat.slug] = (cat, arts)
+    # Drop empty placeholder category created when DEFAULT_CATEGORY = ''
+    generator.categories[:] = [
+        (cat, arts) for cat, arts in generator.categories if cat.slug.strip()
+    ]
+    for art in getattr(generator, 'articles', []):
+        if hasattr(art, 'category') and art.category and not art.category.slug.strip():
+            art.category = None
 
-    valid_lanes = set()
-    if lanes_dir.exists():
-        for lane_file in lanes_dir.glob('**/*.md'):
-            raw = lane_file.read_text(encoding='utf-8')
+    # Build case-insensitive lookup from current generator categories
+    cat_dict = {cat.slug.lower(): (cat, arts) for cat, arts in generator.categories}
+
+    if categories_dir.exists():
+        for cat_file in sorted(categories_dir.glob('**/*.md')):
+            raw = cat_file.read_text(encoding='utf-8')
             meta = {}
             body = raw
             if raw.startswith('---'):
@@ -138,45 +139,32 @@ def merge_lane_and_tag_metadata(generator):
                         meta = {}
                     body = parts[2].strip()
 
-            slug = meta.get('slug', lane_file.stem)
+            slug = str(meta.get('slug', cat_file.stem)).strip()
             title = meta.get('title', slug.replace('-', ' ').title())
             summary = meta.get('summary', '')
             if isinstance(summary, list):
                 summary = ' '.join(str(s) for s in summary)
             intro_html = markdown.markdown(body) if body else ''
 
-            valid_lanes.add(slug)
-
-            if slug in cat_dict:
-                cat, _ = cat_dict[slug]
+            key = slug.lower()
+            if key in cat_dict:
+                cat, _ = cat_dict[key]
             else:
-                cat = Category(slug, generator.settings)
-                cat_dict[slug] = (cat, [])
+                cat = Category(title, generator.settings)
+                cat_dict[key] = (cat, [])
                 generator.categories.append((cat, []))
 
-            cat.slug = slug
             cat.name = title
-            cat.title = title
+            cat.slug = slug
             cat.summary = summary
             cat.intro_html = intro_html
-            cat.meta = meta
 
-            valid_lanes.add(slug)
-            valid_lanes.add(cat.slug)
-
-    # Strictly retain only categories that exist in jim-blog/lanes/
-    generator.categories = [(cat, arts) for cat, arts in generator.categories if cat.slug in valid_lanes]
-
-    # For any article whose category is not a valid lane, clear article.category to prevent 404 links
-    if hasattr(generator, 'articles'):
-        for art in generator.articles:
-            if hasattr(art, 'category') and art.category and art.category.slug not in valid_lanes:
-                art.category = None
+    generator.context['categories'] = generator.categories
 
     # Process tags similarly
     if hasattr(generator, 'tags') and tags_dir.exists():
-        tag_dict = {tag.slug: tag for tag in generator.tags.keys()}
-        for tag_file in tags_dir.glob('**/*.md'):
+        tag_dict = {tag.slug.lower(): tag for tag in generator.tags.keys()}
+        for tag_file in sorted(tags_dir.glob('**/*.md')):
             raw = tag_file.read_text(encoding='utf-8')
             meta = {}
             body = raw
@@ -189,34 +177,34 @@ def merge_lane_and_tag_metadata(generator):
                         meta = {}
                     body = parts[2].strip()
 
-            slug = meta.get('slug', tag_file.stem)
+            slug = str(meta.get('slug', tag_file.stem)).strip()
             title = meta.get('title', slug.replace('-', ' ').title())
             summary = meta.get('summary', '')
             if isinstance(summary, list):
                 summary = ' '.join(str(s) for s in summary)
             intro_html = markdown.markdown(body) if body else ''
 
-            if slug in tag_dict:
-                tag = tag_dict[slug]
+            key = slug.lower()
+            if key in tag_dict:
+                tag = tag_dict[key]
             else:
-                tag = Tag(slug, generator.settings)
-                tag_dict[slug] = tag
+                tag = Tag(title, generator.settings)
+                tag_dict[key] = tag
                 generator.tags[tag] = []
 
-            tag.slug = slug
             tag.name = title
-            tag.title = title
+            tag.slug = slug
             tag.summary = summary
             tag.intro_html = intro_html
             tag.meta = meta
 
 
-signals.article_generator_finalized.connect(merge_lane_and_tag_metadata)
+signals.article_generator_finalized.connect(load_category_and_tag_metadata)
 
 
 def collect_featured_items(generators):
     """
-    Collect featured items across articles, pages, lanes (categories), and tags.
+    Collect featured items across articles, pages, and tags.
     Selects up to 3 items and injects featured_items and featured_slugs into template context.
     """
     featured_list = []
@@ -264,28 +252,6 @@ def collect_featured_items(generators):
                         'author': pg.author,
                         'order': int(feat) if isinstance(feat, int) or (isinstance(feat, str) and str(feat).isdigit()) else 999,
                         'raw': pg,
-                    })
-
-        # Check categories (lanes)
-        if hasattr(gen, 'categories'):
-            for cat, _ in gen.categories:
-                meta = getattr(cat, 'meta', {})
-                feat = meta.get('featured')
-                if feat and str(feat).lower() not in ('false', '0', 'none', ''):
-                    featured_list.append({
-                        'type': 'lane',
-                        'title': cat.name,
-                        'slug': cat.slug,
-                        'url': cat.url,
-                        'date': None,
-                        'template': 'lane',
-                        'summary': getattr(cat, 'summary', ''),
-                        'photo_url': meta.get('featured_image', meta.get('photo_url', '')),
-                        'caption': '',
-                        'provenance': '',
-                        'author': None,
-                        'order': int(feat) if isinstance(feat, int) or (isinstance(feat, str) and str(feat).isdigit()) else 999,
-                        'raw': cat,
                     })
 
         # Check tags

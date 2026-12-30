@@ -509,3 +509,28 @@ Chronological record of milestones, architectural decisions, user steering, and 
 2. Updated `themes/lakefront/templates/gallery.html` to apply `.is-wide` and matching `sizes` (`(max-width: 1080px) 100vw, 66vw`).
 3. Updated `themes/lakefront/static/css/style.css` to use finer base rows (`grid-auto-rows: 160px` at `>= 640px`, `175px` at `>= 1080px`) with `1 col × 2 rows` small cards, `1 col × 3 rows` portrait cards, and `2 cols × 3 rows` wide feature cards (`~1.68:1` box ratio on desktop, `< 6%` crop on `16:9`/`3:2`).
 4. Bumped version to `0.8.11.06` in `pyproject.toml` and `pelicanconf.py`, rebuilt in `0.27s`, verified `35 passed in 7.53s`, and captured the updated viewport contact sheet.
+
+
+
+---
+
+## 2026-12-30 — Standard Pelican Categories Loader & Branch Audit (`v0.8.12`)
+
+> [!NOTE] User Instructions & Guidance:
+> - "Point the category loader in pelicanconf.py from jim-blog/lanes/ to jim-blog/categories/ (using standard Pelican CATEGORY_URL / CATEGORIES_URL or keeping reader-facing \"Lanes\" wording as you prefer)."
+> - "Drop any extra custom lane metadata/routing so categories work as standard Pelican categories with your predefined category landing pages in jim-blog/categories/."
+> - "Update templates and tests to match."
+> - "also confirm/merge/check other branches"
+
+### Problem & Diagnosis
+- `jim-blog/lanes/` was moved to `jim-blog/categories/`, while `pelicanconf.py` still emitted custom `lanes/{slug}.html` / `lanes.html` URLs, pruned categories not in `jim-blog/lanes/`, and attached custom `cat.meta` / featured-lane handling.
+- Article templates hardcoded `{{ SITEURL }}/lanes/{{ article.category.slug }}.html` and `category.html` hardcoded `{{ SITEURL }}/lanes.html`.
+- During verification, reassigning `generator.categories = [...]` inside `article_generator_finalized` desynchronized `generator.context['categories']`, causing `output/categories.html` to render an empty grid.
+
+### Solution & Standard Procedure
+1. Created working branch `feature/standard-categories` from `main` without modifying `jim-blog/`.
+2. Audited all local and remote branches: `bug/fix-social-links`, `feature/gallery-dir-loader`, `feature/obsidian-images-update`, `feature/project-root-urls`, `feature/templates-lanes-gallery`, and `origin/feature/update-pelican-skills` are already merged into `main`; `feature/lakefront-theme-cleanup` (`6654e8b`, v0.8.03) is already present in `main` as `4207052` (no unmerged work remains).
+3. Updated `pelicanconf.py`: switched to `CATEGORY_URL = 'category/{slug}.html'`, `CATEGORY_SAVE_AS = 'category/{slug}.html'`, `CATEGORIES_URL = 'categories.html'`, `CATEGORIES_SAVE_AS = 'categories.html'`; replaced `merge_lane_and_tag_metadata` with `load_category_and_tag_metadata` reading `jim-blog/categories/*.md`, mutating `generator.categories[:]` in place, syncing `generator.context['categories']`, and dropping only empty `DEFAULT_CATEGORY = ''` placeholders; removed custom `cat.meta` featured-lane logic from `collect_featured_items`.
+4. Updated 10 Lakefront templates (`category.html`, `article.html`, `chat.html`, `gallery.html`, `idea.html`, `link.html`, `photo.html`, `project.html`, `read.html`, `wip.html`) to use `{{ SITEURL }}/{{ article.category.url }}` and `{{ SITEURL }}/{{ CATEGORIES_URL }}` while keeping reader-facing "Lanes" wording.
+5. Updated `tests/test_pelican_e2e.py` (verifying `categories.html`, `output/category/*.html`, non-existence of `lanes.html`, and links in `categories.html`) and `tests/test_playwright_responsive.py` (`categories.html` and `category/taichi.html`).
+6. Bumped version to `0.8.12` in `pyproject.toml` and `pelicanconf.py`, rebuilt `output/` (`21.60s`), and verified `37 passed in 8.19s`.

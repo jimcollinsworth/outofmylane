@@ -20,7 +20,8 @@ def test_core_pages_exist():
     assert (OUTPUT_DIR / "sensor-net.html").exists(), "sensor-net.html must exist at root"
     assert not (OUTPUT_DIR / "posts" / "ai-metronome.html").exists(), "posts/ai-metronome.html must not exist"
     assert not (OUTPUT_DIR / "posts" / "sensor-net.html").exists(), "posts/sensor-net.html must not exist"
-    assert (OUTPUT_DIR / "lanes.html").exists(), "lanes.html must exist"
+    assert (OUTPUT_DIR / "categories.html").exists(), "categories.html must exist"
+    assert not (OUTPUT_DIR / "lanes.html").exists(), "legacy lanes.html must not exist"
     assert (OUTPUT_DIR / "tags.html").exists(), "tags.html must exist"
     assert (OUTPUT_DIR / "theme" / "css" / "style.css").exists(), "style.css must exist"
 
@@ -32,7 +33,7 @@ def test_no_unauthored_or_corrupt_pages():
     posts_dir = content_dir / "posts"
     authored_pages = {f"{p.stem}.html" for p in pages_dir.rglob("*.md")} if pages_dir.exists() else set()
     authored_posts = {f"{p.stem}.html" for p in posts_dir.rglob("*.md")} if posts_dir.exists() else set()
-    standard_entry_points = {"index.html", "lanes.html", "tags.html", "404.html"}
+    standard_entry_points = {"index.html", "categories.html", "tags.html", "404.html"}
     expected_root_html = authored_pages | authored_posts | standard_entry_points
 
     # 1. Corrupt artifact check
@@ -73,27 +74,36 @@ def test_internal_links_resolve():
             )
 
 
-def test_lanes_strictly_from_content():
-    """Verify that output/lanes/ matches exactly the lanes authored in jim-blog/lanes/."""
+def test_categories_from_content():
+    """Verify that every predefined category in jim-blog/categories/ is emitted in output/category/."""
     import yaml
 
-    lanes_content_dir = REPO_ROOT / "jim-blog" / "lanes"
-    lanes_output_dir = OUTPUT_DIR / "lanes"
-    assert lanes_output_dir.exists(), "output/lanes/ directory must exist"
-    expected_lanes = set()
-    for p in lanes_content_dir.glob("*.md"):
+    categories_content_dir = REPO_ROOT / "jim-blog" / "categories"
+    categories_output_dir = OUTPUT_DIR / "category"
+    assert categories_output_dir.exists(), "output/category/ directory must exist"
+    expected_categories = set()
+    for p in categories_content_dir.glob("*.md"):
         raw = p.read_text(encoding="utf-8")
         slug = p.stem
         if raw.startswith("---"):
             parts = raw.split("---", 2)
             if len(parts) >= 3:
                 meta = yaml.safe_load(parts[1]) or {}
-                slug = meta.get("slug", p.stem)
-        expected_lanes.add(f"{slug}.html")
-    actual_lanes = {p.name for p in lanes_output_dir.glob("*.html")}
-    assert actual_lanes == expected_lanes, (
-        f"Lane output mismatch: expected {sorted(expected_lanes)}, found {sorted(actual_lanes)}"
+                slug = str(meta.get("slug", p.stem)).strip()
+        expected_categories.add(f"{slug}.html")
+    actual_categories = {p.name for p in categories_output_dir.glob("*.html")}
+    missing = expected_categories - actual_categories
+    assert not missing, (
+        f"Missing category landing pages in output/category/: {sorted(missing)}"
     )
+    assert ".html" not in actual_categories, "Empty category '.html' must not be generated"
+
+    # Verify categories.html lists links to every predefined category landing page
+    categories_index_html = (OUTPUT_DIR / "categories.html").read_text(encoding="utf-8")
+    for fname in expected_categories:
+        assert f"category/{fname}" in categories_index_html, (
+            f"categories.html missing link to category/{fname}"
+        )
 
 
 def test_obsidian_templates_configured():

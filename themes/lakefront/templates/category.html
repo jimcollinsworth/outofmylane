@@ -6,7 +6,7 @@
 {% block content %}
 <header class="lane-header">
   <div class="lane-title-row">
-    <a href="{{ SITEURL }}/lanes.html" class="post-back-arrow" title="All Lanes" aria-label="All Lanes">&larr;</a>
+    <a href="{{ SITEURL }}/{{ CATEGORIES_URL }}" class="post-back-arrow" title="All Lanes" aria-label="All Lanes">&larr;</a>
     <h1 class="lane-title">Lane: {{ category.name }}</h1>
   </div>
   {% if category.intro_html %}

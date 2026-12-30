@@ -13,7 +13,7 @@ Author: Jim Collinsworth & LLM-Gemini3.8, LLM-Argon
     <div class="post-header-row">
       <div class="post-header-left">
         {% if article.category %}
-        <a href="{{ SITEURL }}/lanes/{{ article.category.slug }}.html" class="post-back-arrow" title="Back to Lane: {{ article.category.name }}" aria-label="Back to Lane: {{ article.category.name }}">&larr;</a>
+        <a href="{{ SITEURL }}/{{ article.category.url }}" class="post-back-arrow" title="Back to Lane: {{ article.category.name }}" aria-label="Back to Lane: {{ article.category.name }}">&larr;</a>
         {% else %}
         <a href="{{ SITEURL }}/index.html" class="post-back-arrow" title="Back to Home" aria-label="Back to Home">&larr;</a>
         {% endif %}
@@ -39,7 +39,7 @@ Author: Jim Collinsworth & LLM-Gemini3.8, LLM-Argon
   {% if article.category or article.tags %}
   <footer class="post-footer">
     {% if article.category %}
-    <span class="post-lane-tag">Lane: <a href="{{ SITEURL }}/lanes/{{ article.category.slug }}.html">{{ article.category.name }}</a></span>
+    <span class="post-lane-tag">Lane: <a href="{{ SITEURL }}/{{ article.category.url }}">{{ article.category.name }}</a></span>
     {% endif %}
     {% if article.tags %}
     <span class="post-tags-list">
