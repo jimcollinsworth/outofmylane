@@ -447,3 +447,20 @@ Chronological record of milestones, architectural decisions, user steering, and 
    - Removed `.gallery-card` padding/background, tightened `.gallery-grid` gap to `clamp(0.4rem, 1vw, 0.65rem)`, and removed `content-visibility: auto` on `.gallery-card` so `position: fixed` spans the viewport when checked.
    - Styled `.gallery-zoom-toggle:checked + .gallery-zoom-label` as a `position: fixed; inset: 0` dark full-screen overlay (`cursor: zoom-out`) so clicking once opens full screen and clicking anywhere closes back to the exact scroll position.
 3. Updated `tests/test_pelican_e2e.py`, bumped version to `0.8.11.02` in `pyproject.toml` and `pelicanconf.py`, rebuilt in `0.83s`, verified `35 passed` plus Playwright click-to-open / click-to-close check, and captured an 8-panel viewport contact sheet.
+
+
+---
+
+## 2026-12-30 — Automatic CSS Cache-Busting (`CSS_VERSION`) for Local & Production Browsers (`v0.8.11.03`)
+
+> [!NOTE] User Instructions & Guidance:
+> - "there are now checkboxes on each photo, remove that, click doesn't work. still see lots of whitespace between rows.  gallery viewport contact sheet doesn't match my view, does the layout much better. im on chrome windows"
+> - "and hero image is not full width"
+
+### Problem & Diagnosis
+- `output/theme/css/style.css` contained all new gallery/hero/zoom rules, but `themes/lakefront/templates/base.html` linked `theme/css/style.css` with no cache-busting query string, so Chrome on Windows served a cached pre-edit `style.css` alongside the new HTML (showing unstyled checkboxes, old `640px` hero width, old `76ch` text width, and old `0.6rem` card padding).
+
+### Solution & Standard Procedure
+1. Computed an 8-character SHA-256 `CSS_VERSION` of `themes/lakefront/static/css/style.css` in `pelicanconf.py` and updated `themes/lakefront/templates/base.html` to load `{{ SITEURL }}/theme/css/style.css?v={{ CSS_VERSION }}`.
+2. Added `sr-only` alongside `gallery-zoom-toggle` in `themes/lakefront/templates/gallery.html`.
+3. Bumped version to `0.8.11.03` in `pyproject.toml` and `pelicanconf.py`, rebuilt Pelican, and verified all 35 `pytest` checks.

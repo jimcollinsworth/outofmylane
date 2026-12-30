@@ -159,6 +159,7 @@ Active backlog and task tracking for `outofmylane`.
 - [x] Attach EXIF-oriented `lead_image_width`/`lead_image_height`, `is_portrait`, and `is_pano` metadata in `pelicanconf.py`
 - [x] Update `gallery.html` and `photo.html`: hero `fetchpriority="high"` + explicit `width`/`height` (removed `loading="lazy"`), `<picture>` WebP `srcset` matching `640px`/`1080px` breakpoints, in-place checkbox full-screen zoom (click to open, click anywhere to close, zero duplicate DOM), and removed date figcaptions from gallery grid (`v0.8.11.02`)
 - [x] Update `style.css`: full-width `.gallery-lead-figure` hero and full-width `.gallery-entries p`, zero card padding + tight `0.4rem–0.65rem` grid gaps, Option A dense grid (`grid-auto-rows: 260px`, `.is-portrait` `grid-row: span 2`, `.is-pano` `grid-column: span 2`), hover scale, `prefers-reduced-motion`, and in-place fixed full-screen zoom overlay
+- [x] Add automatic SHA-256 `CSS_VERSION` query parameter (`style.css?v={{ CSS_VERSION }}`) in `pelicanconf.py` + `base.html` to prevent stale browser-cached CSS (`v0.8.11.03`)
 - [x] Expand `tests/test_pelican_e2e.py`, verify `35 passed` + Playwright click-to-open/click-to-close zoom toggle, and capture viewport-only composite contact sheet (`index.html`, gallery hero/text, gallery grid, and full-screen zoom)
 
 ---

@@ -59,8 +59,9 @@ def test_internal_links_resolve():
             if link.startswith(("http://", "https://", "mailto:", "tel:", "javascript:")):
                 continue
 
-            # Resolve relative link relative to the current file's parent directory
-            target_path = (html_file.parent / link).resolve()
+            # Resolve relative link relative to the current file's parent directory (strip query string)
+            clean_link = link.split("?", 1)[0]
+            target_path = (html_file.parent / clean_link).resolve()
 
             # Ignore missing favicon if not provided yet
             if "favicon" in link:
@@ -147,7 +148,7 @@ def test_gallery_dir_images_rendered_and_exist():
     grid_match = re.search(r'<section class="gallery-grid"[^>]*>(.*?)</section>', html, re.S)
     assert grid_match, "Gallery grid section not found"
     assert "<figcaption" not in grid_match.group(1), "Gallery grid cards must not render date figcaptions"
-    zoom_toggles = re.findall(r'class="gallery-zoom-toggle"', grid_match.group(1))
+    zoom_toggles = re.findall(r'class="[^"]*gallery-zoom-toggle[^"]*"', grid_match.group(1))
     assert len(zoom_toggles) == expected_count, (
         f"Expected {expected_count} in-place zoom toggles, found {len(zoom_toggles)}"
     )

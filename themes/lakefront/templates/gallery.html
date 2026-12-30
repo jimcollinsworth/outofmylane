@@ -46,7 +46,7 @@ Author: Jim Collinsworth, LLM-Neon
     <section class="gallery-grid" aria-label="{{ article.title }} photos">
       {% for img in article.gallery_images %}
       <figure class="gallery-card{% if img.is_portrait %} is-portrait{% elif img.is_pano %} is-pano{% endif %}">
-        <input type="checkbox" id="zoom-{{ loop.index }}" class="gallery-zoom-toggle" aria-label="Toggle full screen: {{ img.alt }}">
+        <input type="checkbox" id="zoom-{{ loop.index }}" class="sr-only gallery-zoom-toggle" aria-label="Toggle full screen: {{ img.alt }}">
         <label for="zoom-{{ loop.index }}" class="gallery-zoom-label">
           <picture>
             {% if img.webp_variants %}
