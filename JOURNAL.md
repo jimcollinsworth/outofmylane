@@ -478,3 +478,19 @@ Chronological record of milestones, architectural decisions, user steering, and 
 2. **Important (`sizes` & test coverage)**: Added conditional `sizes` for `.is-pano` (`(max-width: 1080px) 100vw, 66vw`) and raised desktop card `sizes` to `50vw` in `themes/lakefront/templates/gallery.html` so 1x desktop full-screen zoom uses `900w`+ WebP; added a `style.css?v=<8-hex>` assertion in `tests/test_pelican_e2e.py`.
 3. **Minor**: Resolved `_STYLE_CSS_PATH` relative to `Path(__file__).resolve().parent` in `pelicanconf.py` and added a `44px` `×` close indicator (`::after`) on `.gallery-zoom-toggle:checked + .gallery-zoom-label`.
 4. **`/learn`**: Recorded the `CSS_VERSION` cache-buster, `.post-content figure` / `article p` specificity, and `#contrast-toggle:checked` `.sr-only` exclusion patterns in `.agents/skills/pelican-site-manager/SKILL.md`.
+
+
+---
+
+## 2026-12-30 — Reduce Vertical Cropping on Gallery Grid Rows (`v0.8.11.05`)
+
+> [!NOTE] User Instructions & Guidance:
+> - "too much cropping on height of photos, need to back off"
+
+### Problem & Diagnosis
+- Measured aspect ratios across the 28 photos in `jim-blog/media/blog-chicago-sunrises/` (`0.76` to `1.79`). With `is_pano` set to `> 1.7` and `grid-auto-rows: 260px`, every `16:9` (`1.76–1.79`) photo spanned 2 columns (`~910×260px`, `3.5:1`), cropping roughly half of its height, and `4:3` (`1.33`) photos in `450×260px` lost ~23% vertically.
+
+### Solution & Standard Procedure
+1. Raised `is_pano` threshold in `pelicanconf.py` from `> 1.7` to `> 2.0` so `16:9` photos stay in a single column and only true panoramas span 2 columns.
+2. Raised `grid-auto-rows` in `themes/lakefront/static/css/style.css` from `260px` to `340px` (`>= 640px`) and `360px` (`>= 1080px`).
+3. Bumped version to `0.8.11.05` in `pyproject.toml` and `pelicanconf.py`, rebuilt in `0.74s`, verified `35 passed in 21.13s`, and recaptured the viewport contact sheet.
