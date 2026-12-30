@@ -2,7 +2,7 @@
 pelicanconf.py — Pelican Static Site Generator Configuration
 for out of my lane (outofmylane)
 Author: Jim Collinsworth & LLM-Gemini3.8, LLM-Argon, LLM-Hydrogen, LLM-Carbon, LLM-Neon
-Version: 0.8.11.01
+Version: 0.8.11.02
 """
 
 from pathlib import Path

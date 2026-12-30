@@ -426,3 +426,24 @@ Chronological record of milestones, architectural decisions, user steering, and 
 2. Removed all `.css-lightbox` / `.lightbox-*` rules from `themes/lakefront/static/css/style.css` and dropped unused `webp_full` metadata from `pelicanconf.py`.
 3. Updated `tests/test_pelican_e2e.py` to assert `class="css-lightbox"` is absent and every `.gallery-zoom-link` points to an existing generated image file.
 4. Bumped version to `0.8.11.01` in `pyproject.toml` and `pelicanconf.py`, rebuilt in `0.76s`, verified `35 passed`, and recaptured the 3×2 viewport contact sheet.
+
+
+---
+
+## 2026-12-30 — Gallery In-Place Click-to-Close Zoom, Full-Width Hero/Text & Tighter Grid (`v0.8.11.02`)
+
+> [!NOTE] User Instructions & Guidance:
+> - "click to open photo is good, does full screen,  but then needs a click to close and return to gallery. lets remove some of the whitespace around the photos, and remove the dates in gallery. the hero photo needs to fill width also. and the text looks a little funny left aligng with dead space on right (at least for desktop view)"
+
+### Problem & Diagnosis
+- Direct image links opened full screen in the browser tab without an in-page click-to-close action.
+- `.post-content figure` (`max-width: 640px`) constrained `.gallery-lead-figure`, and `article p` (`max-width: 76ch`) left dead space to the right of intro prose on desktop.
+- `.gallery-card` padding (`0.6rem`), grid gaps (`1.25rem`), and `<figcaption>` dates added extra whitespace around grid photos.
+
+### Solution & Standard Procedure
+1. Replaced `<a class="gallery-zoom-link">` with an in-place hidden `<input type="checkbox" class="gallery-zoom-toggle">` + `<label class="gallery-zoom-label">` wrapping the single `<picture>` per card in `themes/lakefront/templates/gallery.html`, and removed `<figcaption>` dates from `.gallery-grid`.
+2. Updated `themes/lakefront/static/css/style.css`:
+   - Set `.gallery-content .gallery-lead-figure` to `max-width: none; width: 100%; padding: 0; background: transparent;` and `.gallery-body .gallery-entries p` to `max-width: none;`.
+   - Removed `.gallery-card` padding/background, tightened `.gallery-grid` gap to `clamp(0.4rem, 1vw, 0.65rem)`, and removed `content-visibility: auto` on `.gallery-card` so `position: fixed` spans the viewport when checked.
+   - Styled `.gallery-zoom-toggle:checked + .gallery-zoom-label` as a `position: fixed; inset: 0` dark full-screen overlay (`cursor: zoom-out`) so clicking once opens full screen and clicking anywhere closes back to the exact scroll position.
+3. Updated `tests/test_pelican_e2e.py`, bumped version to `0.8.11.02` in `pyproject.toml` and `pelicanconf.py`, rebuilt in `0.83s`, verified `35 passed` plus Playwright click-to-open / click-to-close check, and captured an 8-panel viewport contact sheet.

@@ -157,9 +157,9 @@ Active backlog and task tracking for `outofmylane`.
 
 - [x] Emit `480w`/`900w`/`1400w` WebP derivatives alongside `1400px` JPEG fallback in `pelicanconf.py` with mtime skip check (`0.25s` incremental rebuilds)
 - [x] Attach EXIF-oriented `lead_image_width`/`lead_image_height`, `is_portrait`, and `is_pano` metadata in `pelicanconf.py`
-- [x] Update `gallery.html` and `photo.html`: hero `fetchpriority="high"` + explicit `width`/`height` (removed `loading="lazy"`), `<picture>` WebP `srcset` matching `640px`/`1080px` breakpoints, and direct full-size image links (`v0.8.11.01`, removed duplicate `:target` lightbox DOM)
-- [x] Update `style.css`: Option A dense grid (`grid-auto-rows: 260px`, `.is-portrait` `grid-row: span 2`, `.is-pano` `grid-column: span 2`), `content-visibility: auto`, `@media (hover: hover) and (pointer: fine)` scale, and `prefers-reduced-motion`
-- [x] Expand `tests/test_pelican_e2e.py`, verify `35 passed`, and capture 3×2 viewport-only composite contact sheet (`index.html` and `posts/photos-chicago-sunrises.html`)
+- [x] Update `gallery.html` and `photo.html`: hero `fetchpriority="high"` + explicit `width`/`height` (removed `loading="lazy"`), `<picture>` WebP `srcset` matching `640px`/`1080px` breakpoints, in-place checkbox full-screen zoom (click to open, click anywhere to close, zero duplicate DOM), and removed date figcaptions from gallery grid (`v0.8.11.02`)
+- [x] Update `style.css`: full-width `.gallery-lead-figure` hero and full-width `.gallery-entries p`, zero card padding + tight `0.4rem–0.65rem` grid gaps, Option A dense grid (`grid-auto-rows: 260px`, `.is-portrait` `grid-row: span 2`, `.is-pano` `grid-column: span 2`), hover scale, `prefers-reduced-motion`, and in-place fixed full-screen zoom overlay
+- [x] Expand `tests/test_pelican_e2e.py`, verify `35 passed` + Playwright click-to-open/click-to-close zoom toggle, and capture viewport-only composite contact sheet (`index.html`, gallery hero/text, gallery grid, and full-screen zoom)
 
 ---
 

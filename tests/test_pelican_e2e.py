@@ -142,13 +142,13 @@ def test_gallery_dir_images_rendered_and_exist():
     assert 'loading="lazy"' not in hero_tag, "Gallery hero image must not use loading=\"lazy\""
     assert 'width="' in hero_tag and 'height="' in hero_tag, "Gallery hero image must include width and height"
 
-    # Verify no duplicate lightbox DOM and every card links directly to full-size image
+    # Verify no duplicate lightbox DOM, no date captions in grid, and in-place checkbox zoom toggles
     assert 'class="css-lightbox"' not in html, "Gallery must not emit duplicate lightbox DOM"
-    zoom_links = re.findall(r'<a\s+href="([^"]+)"\s+class="gallery-zoom-link"', html)
-    assert len(zoom_links) == expected_count, (
-        f"Expected {expected_count} full-size zoom links, found {len(zoom_links)}"
+    grid_match = re.search(r'<section class="gallery-grid"[^>]*>(.*?)</section>', html, re.S)
+    assert grid_match, "Gallery grid section not found"
+    assert "<figcaption" not in grid_match.group(1), "Gallery grid cards must not render date figcaptions"
+    zoom_toggles = re.findall(r'class="gallery-zoom-toggle"', grid_match.group(1))
+    assert len(zoom_toggles) == expected_count, (
+        f"Expected {expected_count} in-place zoom toggles, found {len(zoom_toggles)}"
     )
-    for rel_href in zoom_links:
-        link_target = (gallery_html.parent / rel_href).resolve()
-        assert link_target.exists(), f"Missing full-size gallery link target: {link_target}"
 
