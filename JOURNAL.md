@@ -494,3 +494,18 @@ Chronological record of milestones, architectural decisions, user steering, and 
 1. Raised `is_pano` threshold in `pelicanconf.py` from `> 1.7` to `> 2.0` so `16:9` photos stay in a single column and only true panoramas span 2 columns.
 2. Raised `grid-auto-rows` in `themes/lakefront/static/css/style.css` from `260px` to `340px` (`>= 640px`) and `360px` (`>= 1080px`).
 3. Bumped version to `0.8.11.05` in `pyproject.toml` and `pelicanconf.py`, rebuilt in `0.74s`, verified `35 passed in 21.13s`, and recaptured the viewport contact sheet.
+
+
+---
+
+## 2026-12-30 — Rhythmic Wide (`2×3`) & Small (`1×2`) Interlocking Gallery Grid (`v0.8.11.06`)
+
+> [!NOTE] User Instructions & Guidance:
+> - "better but not as interesting, would like mix of landscape wide and small. should go from one column, to 2 to 3. cropping seemed agressive. do i need to precrop, what can pelican do, or more css, do we need javascript"
+> - "sure"
+
+### Solution & Standard Procedure
+1. Updated `collect_gallery_images` in `pelicanconf.py` to assign `is_wide` to true panoramas (`ratio > 2.0`) and rhythmically promote landscape photos (`ratio >= 1.5`) spaced at least 4 cards apart (`since_last_wide >= 4`, starting at `2`).
+2. Updated `themes/lakefront/templates/gallery.html` to apply `.is-wide` and matching `sizes` (`(max-width: 1080px) 100vw, 66vw`).
+3. Updated `themes/lakefront/static/css/style.css` to use finer base rows (`grid-auto-rows: 160px` at `>= 640px`, `175px` at `>= 1080px`) with `1 col × 2 rows` small cards, `1 col × 3 rows` portrait cards, and `2 cols × 3 rows` wide feature cards (`~1.68:1` box ratio on desktop, `< 6%` crop on `16:9`/`3:2`).
+4. Bumped version to `0.8.11.06` in `pyproject.toml` and `pelicanconf.py`, rebuilt in `0.27s`, verified `35 passed in 7.53s`, and captured the updated viewport contact sheet.

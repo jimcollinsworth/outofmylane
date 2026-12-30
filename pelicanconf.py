@@ -2,7 +2,7 @@
 pelicanconf.py — Pelican Static Site Generator Configuration
 for out of my lane (outofmylane)
 Author: Jim Collinsworth & LLM-Gemini3.8, LLM-Argon, LLM-Hydrogen, LLM-Carbon, LLM-Neon
-Version: 0.8.11.05
+Version: 0.8.11.06
 """
 
 import hashlib
@@ -415,6 +415,7 @@ def collect_gallery_images(generator):
             rel_subdir = rel_subdir[len('media/'):]
 
         items = []
+        since_last_wide = 2
         image_files = sorted(
             (p for p in src_dir.iterdir() if p.is_file() and p.suffix.lower() in GALLERY_IMAGE_EXTENSIONS),
             key=lambda p: p.name.lower(),
@@ -447,7 +448,13 @@ def collect_gallery_images(generator):
                 webp_variants.append({'url': webp_rel, 'width': vw})
 
             is_portrait = rh > rw
-            is_pano = (rw / rh) > 2.0 if rh > 0 else False
+            ratio = (rw / rh) if rh > 0 else 1.0
+            is_pano = ratio > 2.0
+            is_wide = is_pano or (not is_portrait and ratio >= 1.5 and since_last_wide >= 4)
+            if is_wide:
+                since_last_wide = 0
+            else:
+                since_last_wide += 1
 
             items.append({
                 'url': web_rel,
@@ -457,7 +464,7 @@ def collect_gallery_images(generator):
                 'width': rw,
                 'height': rh,
                 'is_portrait': is_portrait,
-                'is_pano': is_pano,
+                'is_wide': is_wide,
             })
 
         art.gallery_images = items

@@ -3660,17 +3660,22 @@ body:has(#contrast-toggle:checked) .gallery-zoom-label {
 @media (min-width: 640px) {
   .gallery-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-auto-rows: 340px;
+    grid-auto-rows: 160px;
     grid-auto-flow: dense;
     align-items: stretch;
   }
 
-  .gallery-content .gallery-card.is-portrait {
+  .gallery-content .gallery-card {
     grid-row: span 2;
   }
 
-  .gallery-content .gallery-card.is-pano {
+  .gallery-content .gallery-card.is-portrait {
+    grid-row: span 3;
+  }
+
+  .gallery-content .gallery-card.is-wide {
     grid-column: span 2;
+    grid-row: span 3;
   }
 
   .gallery-content .gallery-card-img {
@@ -3683,7 +3688,7 @@ body:has(#contrast-toggle:checked) .gallery-zoom-label {
 @media (min-width: 1080px) {
   .gallery-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    grid-auto-rows: 360px;
+    grid-auto-rows: 175px;
   }
 }
 
