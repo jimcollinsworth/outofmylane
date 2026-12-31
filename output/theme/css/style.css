@@ -3520,19 +3520,33 @@ li .category-badge {
 }
 
 /* Photo Gallery template */
-.gallery-content .gallery-lead-figure {
+.site-container:has(.gallery-body) header.site-header {
+  margin-bottom: 0.25rem !important;
+}
+
+.gallery-body {
+  margin-top: 0;
+}
+
+.gallery-body .gallery-lead-figure {
   max-width: none;
   width: 100%;
-  margin: 1rem 0 1.25rem;
+  margin: 0 0 0.85rem;
   padding: 0;
   background: transparent;
 }
 
-.gallery-content .gallery-lead-figure img {
+.gallery-body .gallery-lead-figure img {
+  display: block;
   width: 100%;
   height: auto;
   border: none;
   box-shadow: none;
+}
+
+.gallery-body .post-header-full {
+  margin-bottom: 1rem;
+  padding-bottom: 0.6rem;
 }
 
 .gallery-entries {

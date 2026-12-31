@@ -534,3 +534,18 @@ Chronological record of milestones, architectural decisions, user steering, and 
 4. Updated 10 Lakefront templates (`category.html`, `article.html`, `chat.html`, `gallery.html`, `idea.html`, `link.html`, `photo.html`, `project.html`, `read.html`, `wip.html`) to use `{{ SITEURL }}/{{ article.category.url }}` and `{{ SITEURL }}/{{ CATEGORIES_URL }}` while keeping reader-facing "Lanes" wording.
 5. Updated `tests/test_pelican_e2e.py` (verifying `categories.html`, `output/category/*.html`, non-existence of `lanes.html`, and links in `categories.html`) and `tests/test_playwright_responsive.py` (`categories.html` and `category/taichi.html`).
 6. Bumped version to `0.8.12` in `pyproject.toml` and `pelicanconf.py`, rebuilt `output/` (`21.60s`), and verified `37 passed in 8.19s`.
+
+
+---
+
+## 2026-12-30 — Gallery Hero-First Layout (`v0.8.12.01`)
+
+> [!NOTE] User Instructions & Guidance:
+> - "move the hero photo to first spot, even before the title/nav line, to right under the nav bar bottom border."
+> - "move the title/nav line (chicago lakefront studies) down below the hero photo, remove the back arrow, icons, sunrise chicago july 11,  2022 and chicago sunrise photo title. just the gallery title on left"
+
+### Solution & Standard Procedure
+1. Created working branch `feature/gallery-hero-first` from `main`.
+2. Updated `themes/lakefront/templates/gallery.html` to place `<figure class="single-photo-figure gallery-lead-figure">` as the first element inside `<article class="post-body gallery-body">` without `<figcaption>`, followed by `<header class="post-header-full">` containing only `<h1 class="post-title">{{ article.title }}</h1>` on the left and `GALLERY` + date on the right (removed back arrow, `article_icons`, `article.summary`, and `article.caption`).
+3. Updated `themes/lakefront/static/css/style.css`: added `.site-container:has(.gallery-body) header.site-header { margin-bottom: 0.25rem !important; }`, `.gallery-body { margin-top: 0; }`, moved `.gallery-lead-figure` selectors from `.gallery-content` to `.gallery-body`, and set `.gallery-body .post-header-full` bottom margin/padding (`1rem` / `0.6rem`).
+4. Bumped version to `0.8.12.01` in `pyproject.toml` and `pelicanconf.py`, rebuilt in `0.36s`, verified `37 passed in 8.28s`, and captured a 3×2 viewport-only (`full_page=False`) contact sheet (`index.html` and `posts/photos-chicago-sunrises.html` across `390×844`, `844×390`, `1920×1080`).

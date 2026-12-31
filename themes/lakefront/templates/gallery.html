@@ -3,21 +3,20 @@ gallery.html — Lakefront theme photo gallery template
 Author: Jim Collinsworth, LLM-Neon
 #}
 {% extends "base.html" %}
-{% from "category_icon.html" import article_icons %}
 
 {% block title %}{{ article.title }} &mdash; {{ SITENAME }}{% endblock %}
 
 {% block content %}
 <article class="post-body gallery-body">
+  {% if article.photo_url or article.featured_image %}
+  <figure class="single-photo-figure gallery-lead-figure">
+    <img src="{{ SITEURL }}/{{ article.photo_url or article.featured_image }}" alt="{{ article.title }}"{% if article.lead_image_width and article.lead_image_height %} width="{{ article.lead_image_width }}" height="{{ article.lead_image_height }}"{% endif %} fetchpriority="high" decoding="async" class="single-photo-img">
+  </figure>
+  {% endif %}
+
   <header class="post-header-full">
     <div class="post-header-row">
       <div class="post-header-left">
-        {% if article.category %}
-        <a href="{{ SITEURL }}/{{ article.category.url }}" class="post-back-arrow" title="Back to Lane: {{ article.category.name }}" aria-label="Back to Lane: {{ article.category.name }}">&larr;</a>
-        {% else %}
-        <a href="{{ SITEURL }}/index.html" class="post-back-arrow" title="Back to Home" aria-label="Back to Home">&larr;</a>
-        {% endif %}
-        {{ article_icons(article) }}
         <h1 class="post-title">{{ article.title }}</h1>
       </div>
       <div class="post-header-right">
@@ -25,20 +24,9 @@ Author: Jim Collinsworth, LLM-Neon
         <time datetime="{{ article.date.strftime('%Y-%m-%d') }}">{{ article.date.strftime('%b %y')|upper }}</time>
       </div>
     </div>
-    {% if article.summary %}
-    <p class="post-meta-sub">{{ article.summary|striptags }}</p>
-    {% endif %}
   </header>
 
   <div class="post-content gallery-content">
-    {% if article.photo_url or article.featured_image %}
-    <figure class="single-photo-figure gallery-lead-figure">
-      <img src="{{ SITEURL }}/{{ article.photo_url or article.featured_image }}" alt="{{ article.title }}"{% if article.lead_image_width and article.lead_image_height %} width="{{ article.lead_image_width }}" height="{{ article.lead_image_height }}"{% endif %} fetchpriority="high" decoding="async" class="single-photo-img">
-      {% if article.caption %}
-      <figcaption class="photo-caption">{{ article.caption }}</figcaption>
-      {% endif %}
-    </figure>
-    {% endif %}
     <div class="gallery-entries">
       {{ article.content }}
     </div>
