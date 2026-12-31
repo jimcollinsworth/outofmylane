@@ -170,6 +170,13 @@ Active backlog and task tracking for `outofmylane`.
 - [x] Update `tests/test_pelican_e2e.py` and `tests/test_playwright_responsive.py` for `categories.html` and `output/category/`
 - [x] Bump version to `0.8.12` in `pyproject.toml` and `pelicanconf.py`, rebuild (`21.60s`), and verify `37 passed in 8.19s`
 
+## Active Sprint: Gallery Hero-First Header Layout (`v0.8.12.01`)
+
+- [x] Move hero `<figure class="single-photo-figure gallery-lead-figure">` above `<header class="post-header-full">` in `themes/lakefront/templates/gallery.html`
+- [x] Remove back arrow, `article_icons`, `article.summary`, and `article.caption` from `gallery.html`, leaving only `<h1 class="post-title">` on the left and `GALLERY` + date on the right
+- [x] Update `themes/lakefront/static/css/style.css` (`.site-container:has(.gallery-body) header.site-header` `margin-bottom: 0.25rem !important`, `.gallery-body` `margin-top: 0`, `.gallery-body .gallery-lead-figure` `margin: 0 0 0.85rem`)
+- [x] Bump version to `0.8.12.01`, rebuild (`0.36s`), verify `37 passed in 8.28s`, and capture 3×2 viewport-only contact sheet
+
 ---
 
 ## Near-Term Backlog
