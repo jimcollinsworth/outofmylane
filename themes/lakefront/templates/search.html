@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block title %}Search &mdash; {{ SITENAME }}{% endblock %}
+
+{% block content %}
+<div class="search-page">
+  <header class="page-header-inline">
+    <h1 class="page-title">Search</h1>
+  </header>
+
+  {% if tags %}
+  <section class="search-section" aria-label="Tags">
+    <h2 class="search-group-label">Tags</h2>
+    <div class="word-cloud">
+      {% for tag, _ in tags|sort(attribute='0.name') %}
+        <a href="{{ SITEURL }}/{{ tag.url }}" class="cloud-item">{{ tag.name }}</a>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+
+  {% if categories %}
+  <section class="search-section" aria-label="Lanes">
+    <h2 class="search-group-label">Lanes</h2>
+    <div class="word-cloud">
+      {% for category, _ in categories|sort(attribute='0.name') %}
+        <a href="{{ SITEURL }}/{{ category.url }}" class="cloud-item">{{ category.name }}</a>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+
+  {% if articles %}
+  <section class="search-section" aria-label="Dates">
+    <h2 class="search-group-label">Dates</h2>
+    <div class="word-cloud">
+      {% set seen_dates = [] %}
+      {% for article in articles %}
+        {% set ym_slug = article.date.strftime('%Y-%m') %}
+        {% if ym_slug not in seen_dates %}
+          {% set _ = seen_dates.append(ym_slug) %}
+          <a href="{{ SITEURL }}/dates/{{ ym_slug }}.html" class="cloud-item">{{ article.date.strftime('%b %y')|upper }}</a>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+</div>
+{% endblock %}

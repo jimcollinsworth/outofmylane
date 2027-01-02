@@ -1,5 +1,4 @@
 {% extends "base.html" %}
-{% from "category_icon.html" import article_icons, type_icon, provenance_icon %}
 
 {% block content %}
 <div class="home-layout{% if not featured_items %} home-layout-no-featured{% endif %}">
@@ -18,19 +17,12 @@
       <div class="featured-content">
         <div class="post-header-row">
           <div class="post-header-left">
-            <span class="article-lead-icons">
-              {% if item.template in ['project', 'app'] %}
-                {{ type_icon('project') }}
-              {% endif %}
-              {% if item.provenance %}
-                {{ provenance_icon(item.provenance, item.author) }}
-              {% else %}
-                {{ type_icon(item.template or 'post') }}
-              {% endif %}
-            </span>
             <h2 class="post-title"><a href="{{ SITEURL }}/{{ item.url }}">{{ item.title }}</a></h2>
           </div>
           <div class="post-header-right">
+            {% if item.category %}
+            <span class="post-type">{{ item.category.name }}</span>
+            {% endif %}
             {% if item.date %}
             <time datetime="{{ item.date.strftime('%Y-%m-%d') }}">{{ item.date.strftime('%b %y')|upper }}</time>
             {% endif %}
@@ -55,13 +47,16 @@
     <li class="post-item">
       <div class="post-header-row">
         <div class="post-header-left">
-          {{ article_icons(article) }}
           <h2 class="post-title"><a href="{{ SITEURL }}/{{ article.url }}">{{ article.title }}</a></h2>
         </div>
         <div class="post-header-right">
+          {% if article.category %}
+          <span class="post-type">{{ article.category.name }}</span>
+          {% else %}
           {% set t = article.template or article.type %}
           {% if t and t|lower != 'post' %}
           <span class="post-type">{{ TYPE_METADATA.get(t|lower, {}).get('code', t|upper) }}</span>
+          {% endif %}
           {% endif %}
           <time datetime="{{ article.date.strftime('%Y-%m-%d') }}">{{ article.date.strftime('%b %y')|upper }}</time>
         </div>

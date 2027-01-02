@@ -2,7 +2,7 @@
 pelicanconf.py — Pelican Static Site Generator Configuration
 for out of my lane (outofmylane)
 Author: Jim Collinsworth & LLM-Gemini3.8, LLM-Argon, LLM-Hydrogen, LLM-Carbon, LLM-Neon
-Version: 0.8.12.01
+Version: 0.8.13
 """
 
 import hashlib
@@ -36,9 +36,15 @@ DEFAULT_LANG = 'en'
 # Navigation Menu Configuration
 MENUITEMS = (
     ('Home', '/index.html', 'index.html'),
+    ('Lanes', '/categories.html', 'categories.html'),
     ('Reads', '/reads.html', 'reads'),
     ('About', '/about.html', 'about'),
+    ('Search', '/search.html', 'search.html'),
 )
+
+DIRECT_TEMPLATES = ['index', 'tags', 'categories', 'search']
+MONTH_ARCHIVE_URL = 'dates/{date:%Y}-{date:%m}.html'
+MONTH_ARCHIVE_SAVE_AS = 'dates/{date:%Y}-{date:%m}.html'
 
 # Clean URL structure
 ARTICLE_URL = 'posts/{slug}.html'

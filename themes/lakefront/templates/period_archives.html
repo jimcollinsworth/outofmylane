@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %}{{ period | reverse | join(' ') }} &mdash; {{ SITENAME }}{% endblock %}
+
+{% block content %}
+<header class="page-header-inline">
+  <h1 class="page-title">{{ period | reverse | join(' ') }}</h1>
+</header>
+
+<div class="posts-container responsive-columns">
+  <ul class="post-list">
+    {% for article in dates %}
+    <li class="post-item">
+      <div class="post-header-row">
+        <div class="post-header-left">
+          <h2 class="post-title"><a href="{{ SITEURL }}/{{ article.url }}">{{ article.title }}</a></h2>
+        </div>
+        <div class="post-header-right">
+          {% if article.category %}
+          <span class="post-type">{{ article.category.name }}</span>
+          {% endif %}
+          <time datetime="{{ article.date.strftime('%Y-%m-%d') }}">{{ article.date.strftime('%b %y')|upper }}</time>
+        </div>
+      </div>
+      {% if article.summary %}
+      <p class="post-teaser">{{ article.summary|striptags }}</p>
+      {% endif %}
+    </li>
+    {% endfor %}
+  </ul>
+</div>
+{% endblock %}
