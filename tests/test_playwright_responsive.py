@@ -109,7 +109,7 @@ def test_screenshot_script_execution(tmp_path):
 
 
 def test_in_page_mode_switchers_interactive(browser_context):
-    """Verify clicking theme switcher changes visual state in browser."""
+    """Verify default warm light theme is rendered without JS mode toggles."""
     index_file = OUTPUT_DIR / "index.html"
     assert index_file.exists()
 
@@ -117,17 +117,10 @@ def test_in_page_mode_switchers_interactive(browser_context):
     try:
         page.goto(f"file:///{index_file.as_posix()}")
 
-        # Initial Light Theme
+        # Default Light Theme (#faf8f5)
         initial_bg = page.evaluate("() => window.getComputedStyle(document.body).backgroundColor")
         assert "250, 248, 245" in initial_bg  # #faf8f5
-
-        # Click Theme Toggle -> switches to Dark
-        page.click('label[for="theme-toggle"]')
-        is_checked = page.evaluate("() => document.getElementById('theme-toggle').checked")
-        assert is_checked is True, f"theme-toggle was not checked: {is_checked}"
-        page.wait_for_function("() => window.getComputedStyle(document.body).backgroundColor.includes('20, 22, 23')")
-        dark_bg = page.evaluate("() => window.getComputedStyle(document.body).backgroundColor")
-        assert "20, 22, 23" in dark_bg, f"dark_bg was {dark_bg}"
+        assert page.query_selector('#theme-toggle') is None
     finally:
         page.close()
 

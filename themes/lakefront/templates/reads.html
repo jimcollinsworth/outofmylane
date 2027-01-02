@@ -1,27 +1,28 @@
 {% extends "base.html" %}
-{% from "category_icon.html" import article_icons %}
 
-{% block title %}{{ page.title }} &mdash; {{ SITENAME }}{% endblock %}
+{% set item = page if page is defined else article %}
+{% block title %}{{ item.title }} &mdash; {{ SITENAME }}{% endblock %}
 
 {% block content %}
 <article class="page-body reads-page-body">
-  <header class="lane-header">
-    <div class="lane-title-row">
-      <h1 class="lane-title">{{ page.title }}</h1>
-    </div>
+  <header class="page-header-inline">
+    <h1 class="page-title">{{ item.title }}</h1>
+    {% if item.summary %}
+    <span class="page-summary">{{ item.summary|striptags }}</span>
+    {% endif %}
   </header>
 
-  {% if page.photo_url or page.featured_image %}
+  {% if item.photo_url or item.featured_image %}
   <figure class="single-photo-figure">
-    <img src="{{ SITEURL }}/{{ page.photo_url or page.featured_image }}" alt="{{ page.title }}" loading="lazy" class="single-photo-img">
-    {% if page.caption %}
-    <figcaption class="photo-caption">{{ page.caption }}</figcaption>
+    <img src="{{ SITEURL }}/{{ item.photo_url or item.featured_image }}" alt="{{ item.title }}" loading="lazy" class="single-photo-img">
+    {% if item.caption %}
+    <figcaption class="photo-caption">{{ item.caption }}</figcaption>
     {% endif %}
   </figure>
   {% endif %}
 
   <div class="reads-intro">
-    {{ page.content }}
+    {{ item.content }}
   </div>
 
   {% set read_articles = [] %}
@@ -38,7 +39,6 @@
       <li class="post-item">
         <div class="post-header-row">
           <div class="post-header-left">
-            {{ article_icons(article) }}
             <h2 class="post-title"><a href="{{ SITEURL }}/{{ article.url }}">{{ article.title }}</a></h2>
           </div>
           <div class="post-header-right">
@@ -46,17 +46,6 @@
             <time datetime="{{ article.date.strftime('%Y-%m-%d') }}">{{ article.date.strftime('%b %y')|upper }}</time>
           </div>
         </div>
-        {% if (article.type and article.type|lower != 'read') or article.original_author %}
-        <p class="post-meta">
-          {% if article.type and article.type|lower != 'read' %}<span class="read-kind-badge">{{ article.type|upper }}</span>{% endif %}
-          {% if article.original_author %}{{ article.original_author }}{% endif %}
-        </p>
-        {% endif %}
-        {% if article.summary %}
-        <p class="post-teaser">
-          {{ article.summary|striptags }}
-        </p>
-        {% endif %}
       </li>
       {% endfor %}
     </ul>

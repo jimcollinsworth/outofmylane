@@ -1,28 +1,20 @@
 {% extends "base.html" %}
-{% from "category_icon.html" import article_icons %}
 
-{% block title %}Lane: {{ category.name }} &mdash; {{ SITENAME }}{% endblock %}
+{% block title %}{{ category.name }} &mdash; {{ SITENAME }}{% endblock %}
 
 {% block content %}
-<header class="lane-header">
-  <div class="lane-title-row">
-    <a href="{{ SITEURL }}/{{ CATEGORIES_URL }}" class="post-back-arrow" title="All Lanes" aria-label="All Lanes">&larr;</a>
-    <h1 class="lane-title">Lane: {{ category.name }}</h1>
-  </div>
-  {% if category.intro_html %}
-  <div class="lane-intro-prose">
-    {{ category.intro_html }}
-  </div>
-  {% elif category.summary %}
-  <div class="lane-intro-prose">
-    <p>{{ category.summary }}</p>
-  </div>
-  {% else %}
-  <div class="lane-intro-prose">
-    <p><em>[Lane notes in progress for {{ category.name }}]</em></p>
-  </div>
-  {% endif %}
+<header class="page-header-inline">
+  <h1 class="page-title">{{ category.name }}</h1>
 </header>
+{% if category.intro_html %}
+<div class="lane-intro-prose">
+  {{ category.intro_html }}
+</div>
+{% elif category.summary %}
+<div class="lane-intro-prose">
+  <p>{{ category.summary }}</p>
+</div>
+{% endif %}
 
 {% if articles %}
 <div class="posts-container responsive-columns">
@@ -31,7 +23,6 @@
     <li class="post-item">
       <div class="post-header-row">
         <div class="post-header-left">
-          {{ article_icons(article) }}
           <h2 class="post-title"><a href="{{ SITEURL }}/{{ article.url }}">{{ article.title }}</a></h2>
         </div>
         <div class="post-header-right">

@@ -5,7 +5,7 @@ date: 2026-12-17
 modified: 2026-12-17
 category: page
 tags: me
-summary: "Quick reviews on non-fiction books"
+summary: Quick reviews of favorite books and sites
 author: Jim Collinsworth
 template: reads
 status: published

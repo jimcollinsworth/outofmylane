@@ -1,9 +1,8 @@
 {#
 read.html — Lakefront theme reading note / review template
-Author: Jim Collinsworth, LLM-Hydrogen
+Author: Jim Collinsworth, LLM-Hydrogen, LLM-Neon
 #}
 {% extends "base.html" %}
-{% from "category_icon.html" import article_icons %}
 
 {% block title %}{{ article.title }} &mdash; {{ SITENAME }}{% endblock %}
 
@@ -12,8 +11,6 @@ Author: Jim Collinsworth, LLM-Hydrogen
   <header class="post-header-full">
     <div class="post-header-row">
       <div class="post-header-left">
-        <a href="{{ SITEURL }}/reads.html" class="post-back-arrow" title="Back to Reads" aria-label="Back to Reads">&larr;</a>
-        {{ article_icons(article) }}
         <h1 class="post-title">
           {% if article.external_url %}
           <a href="{{ article.external_url }}" target="_blank" rel="noopener" class="external-title-link">{{ article.title }} <span class="external-arrow">&nearr;</span></a>
@@ -27,15 +24,6 @@ Author: Jim Collinsworth, LLM-Hydrogen
         <time datetime="{{ article.date.strftime('%Y-%m-%d') }}">{{ article.date.strftime('%b %y')|upper }}</time>
       </div>
     </div>
-    {% if (article.type and article.type|lower != 'read') or article.original_author or article.isbn or article.doi or (article.author and article.author != AUTHOR) %}
-    <div class="post-meta-sub">
-      {% if article.type and article.type|lower != 'read' %}<span class="read-kind-badge">{{ article.type|upper }}</span>{% endif %}
-      {% if article.original_author %}<span class="original-author">Source / Author: {{ article.original_author }}</span>{% endif %}
-      {% if article.isbn %}<span class="book-isbn">ISBN: {{ article.isbn }}</span>{% endif %}
-      {% if article.doi %}<span class="paper-doi">DOI: {{ article.doi }}</span>{% endif %}
-      {% if article.author and article.author != AUTHOR %}<span class="post-author">By {{ article.author }}</span>{% endif %}
-    </div>
-    {% endif %}
   </header>
 
   <div class="post-content read-content">
@@ -50,8 +38,12 @@ Author: Jim Collinsworth, LLM-Hydrogen
     {{ article.content }}
   </div>
 
-  {% if article.category or article.tags %}
+  {% if article.category or article.tags or (article.type and article.type|lower != 'read') or article.original_author or article.isbn or article.doi or (article.author and article.author != AUTHOR) %}
   <footer class="post-footer">
+    {% if article.original_author %}<span class="original-author">Source / Author: {{ article.original_author }}</span>{% endif %}
+    {% if article.isbn %}<span class="book-isbn">ISBN: {{ article.isbn }}</span>{% endif %}
+    {% if article.doi %}<span class="paper-doi">DOI: {{ article.doi }}</span>{% endif %}
+    {% if article.author and article.author != AUTHOR %}<span class="post-author">By {{ article.author }}</span>{% endif %}
     {% if article.category %}
     <span class="post-lane-tag">Lane: <a href="{{ SITEURL }}/{{ article.category.url }}">{{ article.category.name }}</a></span>
     {% endif %}

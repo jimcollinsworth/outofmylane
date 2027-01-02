@@ -549,3 +549,24 @@ Chronological record of milestones, architectural decisions, user steering, and 
 2. Updated `themes/lakefront/templates/gallery.html` to place `<figure class="single-photo-figure gallery-lead-figure">` as the first element inside `<article class="post-body gallery-body">` without `<figcaption>`, followed by `<header class="post-header-full">` containing only `<h1 class="post-title">{{ article.title }}</h1>` on the left and `GALLERY` + date on the right (removed back arrow, `article_icons`, `article.summary`, and `article.caption`).
 3. Updated `themes/lakefront/static/css/style.css`: added `.site-container:has(.gallery-body) header.site-header { margin-bottom: 0.25rem !important; }`, `.gallery-body { margin-top: 0; }`, moved `.gallery-lead-figure` selectors from `.gallery-content` to `.gallery-body`, and set `.gallery-body .post-header-full` bottom margin/padding (`1rem` / `0.6rem`).
 4. Bumped version to `0.8.12.01` in `pyproject.toml` and `pelicanconf.py`, rebuilt in `0.36s`, verified `37 passed in 8.28s`, and captured a 3×2 viewport-only (`full_page=False`) contact sheet (`index.html` and `posts/photos-chicago-sunrises.html` across `390×844`, `844×390`, `1920×1080`).
+
+---
+
+## 2027-01-02 — v0.8.13: Favicon, Header & Nav Cleanup, Search Page, and Link Affordance
+
+> [!NOTE] User Instructions & Guidance:
+> - "add a favicon, getting an error, just a simple JC works as icon" / "change the background color to a chicago sunrise red, use smaller font"
+> - "move title/author to left side - Out of My Lane - Jim Collinsworth. and then the menu justified on right side. Menu will be Home, reads, About, search (with icon). We don't have text search yet so the search is tags/categories/dates, etc, could be word cloud type view"
+> - "too much styling stuff in home view should just be title, category/type, date (dec 26), no icons. same simplicity is carried to the next page with the post header. not sure about the light brown background color on some home page items, not clear or consistent. lets try without the color"
+> - "lets just use sans serif site wide. ... lets remove the light/dark/accessible support, doesn't make much sense yet without javascript, will consider it again later along with overal theming and accessible/agent access."
+> - "lanes page has too much stylining, should be more like home page. lets add lanes to the menu also"
+> - "on search the dates don't work, should be links just like the lanes/categories and tags. and split up the lists into tags, lanes and dates."
+> - "not clear what clickable links are here - only the post/read title is clickable, not even the text is clickable. ... still seeing some icons to the left of titles (indirect procedures) take all out or put in footer. all/any meta data can go after content along with tags, lanes. on the reads listing, just title, type and date, no summary"
+
+### Changes
+- Added `themes/lakefront/static/favicon.svg` (sunrise red `#c83e2b`, `JC` monogram) and updated `base.html` to reference `{{ SITEURL }}/theme/favicon.svg`.
+- Updated `base.html` and `style.css` to place `Out of My Lane - Jim Collinsworth` on the left (linking to Home and About) and right-aligned navigation (`Home`, `Lanes`, `Reads`, `About`, `Search`) with a sunrise-red mobile burger icon and fixed right-aligned dropdown positioning.
+- Removed `#theme-toggle`, `#contrast-toggle`, `#text-size-toggle`, and `.footer-controls`, locking the site to the `#faf8f5` light palette and unified system sans-serif stack.
+- Added `search.html` (split into Tags, Lanes, and Dates) and `period_archives.html` with `MONTH_ARCHIVE_SAVE_AS = 'dates/{date:%Y}-{date:%m}.html'` so date links resolve to monthly archive pages.
+- Simplified `index.html`, `categories.html`, `category.html`, `article.html`, `reads.html`, and `read.html`: removed title icons, back arrows, card backgrounds, and reads listing summaries; moved read metadata into `.post-footer`; made entire `.post-item` and `.featured-item` rows clickable via stretched links with subtle underlines on inline/cloud links.
+- Verified with `uv run pelican jim-blog -o output -s pelicanconf.py -d` and `uv run pytest -q --tb=short`.

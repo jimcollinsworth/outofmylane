@@ -3,27 +3,24 @@
 {% block title %}Lanes &mdash; {{ SITENAME }}{% endblock %}
 
 {% block content %}
-<header class="lane-header">
-  <div class="lane-title-row">
-    <a href="{{ SITEURL }}/index.html" class="post-back-arrow" title="Back to Home" aria-label="Back to Home">&larr;</a>
-    <h1 class="lane-title">Lanes</h1>
-  </div>
+<header class="page-header-inline">
+  <h1 class="page-title">Lanes</h1>
 </header>
 
-<div class="lanes-grid">
-  {% for cat, articles in categories %}
-  <div class="lane-card">
-    <h2 class="lane-card-title"><a href="{{ SITEURL }}/{{ cat.url }}">{{ cat.name }}</a></h2>
-    {% if cat.summary %}
-    <p class="lane-card-desc">{{ cat.summary }}</p>
-    {% else %}
-    <p class="lane-card-desc"><em>[Lane notes in progress for {{ cat.name }}]</em></p>
-    {% endif %}
-    <div class="lane-card-meta">
-      <span>{{ articles|length }} post{% if articles|length != 1 %}s{% endif %}</span>
-      <a href="{{ SITEURL }}/{{ cat.url }}" class="lane-card-link">Browse lane &rarr;</a>
-    </div>
-  </div>
-  {% endfor %}
+<div class="posts-container responsive-columns">
+  <ul class="post-list">
+    {% for cat, articles in categories|sort(attribute='0.name') %}
+    <li class="post-item">
+      <div class="post-header-row">
+        <div class="post-header-left">
+          <h2 class="post-title"><a href="{{ SITEURL }}/{{ cat.url }}">{{ cat.name }}</a></h2>
+        </div>
+      </div>
+      {% if cat.summary %}
+      <p class="post-teaser">{{ cat.summary }}</p>
+      {% endif %}
+    </li>
+    {% endfor %}
+  </ul>
 </div>
 {% endblock %}
